@@ -114,7 +114,7 @@ export function AboutView() {
         </div>
       )}
       <a
-        href="https://github.com/GODMODE25/oe-chess-v2-grok"
+        href="https://github.com/godmode25/oe-chess-v3"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="OE Chess on GitHub"
