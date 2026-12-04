@@ -20,3 +20,8 @@ probe.json
 scripts/.engine/
 # scratch output from `npm run make:banner`
 scripts/.banner/
+
+# local QA scratch and screenshots (not part of the app)
+qa-scratch/
+screenshots/
+illustrations/
