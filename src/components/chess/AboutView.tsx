@@ -1,11 +1,13 @@
-import { Github } from "lucide-react";
+import { Github, Mail } from "lucide-react";
 import { useState } from "react";
+import { ContactSection, DEVELOPER_CREDENTIALS } from "./ContactSection";
 import { cn, Panel } from "./ui";
 
 const TABS = [
   { id: "about", label: "About" },
   { id: "training", label: "How to train" },
   { id: "technical", label: "Offline & engine" },
+  { id: "contact", label: "Contact & feedback" },
 ] as const;
 
 type AboutTab = (typeof TABS)[number]["id"];
@@ -18,12 +20,12 @@ export function AboutView() {
       <div>
         <h2 className="text-3xl">About OE Chess</h2>
         <p className="mt-1 text-sm text-mist">
-          What the app is for, how to train, and how it works.
+          What the app is for, how to train, how it works, and how to send feedback.
         </p>
       </div>
       <nav
         aria-label="About sections"
-        className="flex gap-1 overflow-x-auto rounded-xl border border-line bg-surface p-1"
+        className="flex flex-wrap gap-1 rounded-xl border border-line bg-surface p-1"
       >
         {TABS.map((item) => (
           <button
@@ -113,16 +115,29 @@ export function AboutView() {
           </Panel>
         </div>
       )}
-      <a
-        href="https://github.com/godmode25/oe-chess-v3"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="OE Chess on GitHub"
-        title="OE Chess on GitHub"
-        className="mx-auto grid h-11 w-11 place-items-center rounded-lg border border-line bg-surface text-mist transition hover:border-brass hover:text-brass"
-      >
-        <Github className="h-5 w-5" aria-hidden="true" />
-      </a>
+      {tab === "contact" && <ContactSection />}
+      <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+        <a
+          href="https://github.com/godmode25/oe-chess-v3"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="OE Chess on GitHub"
+          title="OE Chess on GitHub"
+          className="grid h-11 w-11 place-items-center rounded-lg border border-line bg-surface text-mist transition hover:border-brass hover:text-brass"
+        >
+          <Github className="h-5 w-5" aria-hidden="true" />
+        </a>
+        {tab !== "contact" && (
+          <button
+            type="button"
+            onClick={() => setTab("contact")}
+            className="inline-flex h-11 items-center gap-2 rounded-lg border border-line bg-surface px-4 text-sm text-mist transition hover:border-brass hover:text-brass"
+          >
+            <Mail className="h-4 w-4" aria-hidden="true" />
+            <span>Contact {DEVELOPER_CREDENTIALS.name} / Feedback</span>
+          </button>
+        )}
+      </div>
     </div>
   );
 }
