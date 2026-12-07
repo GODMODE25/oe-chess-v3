@@ -1,7 +1,8 @@
 import { useState } from "react";
+import { assetUrl } from "@/lib/chess/asset-url";
 import { readDiag } from "@/lib/chess/diag";
 import { exportBackup, useOe } from "@/lib/chess/store";
-import { APP_THEME_LABELS, PIECE_SET_LABELS } from "@/lib/chess/types";
+import { APP_THEME_LABELS, PIECE_SET_LABELS, SHELL_ART_PRESETS } from "@/lib/chess/types";
 import type { AppTheme, BoardTheme, PieceSet } from "@/lib/chess/types";
 import { PieceGlyph } from "./pieces";
 import { Button, Panel, Pill } from "./ui";
@@ -257,57 +258,111 @@ export function SettingsView() {
                 squares follow too.
               </p>
               <div className="mt-4 border-t border-line pt-4">
-                <div className="flex items-baseline justify-between gap-2">
-                  <h3 className="text-sm">Background image</h3>
-                  <span className="text-xs text-mist">
-                    {settings.shellArt ? "Your image" : "None"}
-                  </span>
-                </div>
-                <p className="mt-1 text-xs text-mist">
-                  One upload sits behind all six themes, veiled in each theme&apos;s own colour so
-                  panels and text stay readable. It travels with your settings when you sync.
-                </p>
-                <div className="mt-3 flex flex-wrap items-center gap-3">
-                  <span
-                    className="h-16 w-28 shrink-0 overflow-hidden rounded-lg border border-line bg-surface-2"
-                    aria-hidden="true"
-                  >
-                    {settings.shellArt ? (
-                      <img src={settings.shellArt} alt="" className="h-full w-full object-cover" />
-                    ) : (
-                      <span className="flex h-full w-full items-center justify-center text-[10px] text-mist">
-                        No image
-                      </span>
-                    )}
-                  </span>
-                  <label
-                    className={`inline-flex h-11 items-center rounded-lg border border-line bg-surface-2 px-4 text-sm ${artBusy ? "opacity-60" : "cursor-pointer"}`}
-                  >
-                    {artBusy ? "Reading…" : settings.shellArt ? "Replace image" : "Upload image"}
-                    <input
-                      className="sr-only"
-                      type="file"
-                      accept="image/*"
-                      disabled={artBusy}
-                      onChange={(event) => {
-                        const file = event.target.files?.[0];
-                        event.target.value = "";
-                        if (file) void onBackdrop(file);
-                      }}
-                    />
-                  </label>
-                  {settings.shellArt && (
-                    <Button
-                      variant="quiet"
-                      onClick={() => {
-                        patchSettings({ shellArt: undefined });
-                        setArtNote("");
-                      }}
-                    >
-                      Remove
-                    </Button>
-                  )}
-                </div>
+                {(() => {
+                  const activePreset = SHELL_ART_PRESETS.find((preset) => preset.path === settings.shellArt);
+                  const isCustomUpload = Boolean(settings.shellArt?.startsWith("data:image/"));
+                  const previewSrc = isCustomUpload
+                    ? settings.shellArt
+                    : activePreset
+                      ? assetUrl(activePreset.path)
+                      : "";
+                  const artStatus = activePreset
+                    ? activePreset.label
+                    : isCustomUpload
+                      ? "Your image"
+                      : "Default";
+                  return (
+                    <>
+                      <div className="flex items-baseline justify-between gap-2">
+                        <h3 className="text-sm">Background image</h3>
+                        <span className="text-xs text-mist">{artStatus}</span>
+                      </div>
+                      <p className="mt-1 text-xs text-mist">
+                        Choose a built-in backdrop or upload your own. It sits behind all six themes,
+                        veiled in each theme&apos;s own colour so panels and text stay readable.
+                      </p>
+                      <div className="mt-3 grid grid-cols-3 gap-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            patchSettings({ shellArt: undefined });
+                            setArtNote("");
+                          }}
+                          aria-pressed={!settings.shellArt}
+                          className={`rounded-xl border p-2 text-left ${!settings.shellArt ? "border-brass" : "border-line"}`}
+                        >
+                          <span className="flex h-12 w-full items-center justify-center rounded-md border border-line bg-surface-2 text-[11px] text-mist">
+                            Theme
+                          </span>
+                          <span className="mt-1.5 block text-xs">Default</span>
+                        </button>
+                        {SHELL_ART_PRESETS.map((preset) => {
+                          const active = settings.shellArt === preset.path;
+                          return (
+                            <button
+                              key={preset.id}
+                              type="button"
+                              onClick={() => {
+                                patchSettings({ shellArt: preset.path });
+                                setArtNote("");
+                              }}
+                              aria-pressed={active}
+                              className={`rounded-xl border p-2 text-left ${active ? "border-brass" : "border-line"}`}
+                            >
+                              <img
+                                src={assetUrl(preset.path)}
+                                alt=""
+                                className="h-12 w-full rounded-md border border-line object-cover"
+                              />
+                              <span className="mt-1.5 block text-xs">{preset.label}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                      <div className="mt-3 flex flex-wrap items-center gap-3">
+                        <span
+                          className="h-16 w-28 shrink-0 overflow-hidden rounded-lg border border-line bg-surface-2"
+                          aria-hidden="true"
+                        >
+                          {previewSrc ? (
+                            <img src={previewSrc} alt="" className="h-full w-full object-cover" />
+                          ) : (
+                            <span className="flex h-full w-full items-center justify-center text-[10px] text-mist">
+                              Theme default
+                            </span>
+                          )}
+                        </span>
+                        <label
+                          className={`inline-flex h-11 items-center rounded-lg border border-line bg-surface-2 px-4 text-sm ${artBusy ? "opacity-60" : "cursor-pointer"}`}
+                        >
+                          {artBusy ? "Reading…" : isCustomUpload ? "Replace image" : "Upload image"}
+                          <input
+                            className="sr-only"
+                            type="file"
+                            accept="image/*"
+                            disabled={artBusy}
+                            onChange={(event) => {
+                              const file = event.target.files?.[0];
+                              event.target.value = "";
+                              if (file) void onBackdrop(file);
+                            }}
+                          />
+                        </label>
+                        {settings.shellArt && (
+                          <Button
+                            variant="quiet"
+                            onClick={() => {
+                              patchSettings({ shellArt: undefined });
+                              setArtNote("");
+                            }}
+                          >
+                            Remove
+                          </Button>
+                        )}
+                      </div>
+                    </>
+                  );
+                })()}
                 {artNote && <p className="mt-2 text-xs text-danger">{artNote}</p>}
                 <div className="mt-3">
                   <div className="flex items-baseline justify-between gap-2">

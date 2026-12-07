@@ -42,7 +42,7 @@ function Home() {
   if (!mounted || !booted || (!engineSettled && !pastDeadline)) {
     return (
       <main className="relative flex min-h-screen flex-col items-center justify-center gap-4 overflow-hidden bg-canvas px-6 text-ivory">
-        <img src={assetUrl("/banner.jpg")} alt="" className="banner-art pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35" />
+        <img src={assetUrl("/background.jpg")} alt="" className="banner-art pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35" />
         <div className="absolute inset-0 bg-gradient-to-b from-scrim/60 via-scrim/80 to-scrim" aria-hidden />
         <div className="relative z-10 flex w-full max-w-sm flex-col items-center gap-4">
           <img src={assetUrl("/logo-piece.svg")} alt="" className="h-16 w-16" />

@@ -239,12 +239,29 @@ export type Settings = {
   /** Slides, capture fades and the check flash on the board. Absent means on. */
   animations?: boolean;
   appTheme?: AppTheme;
-  /** An uploaded backdrop, as a JPEG data URL. Painted behind every theme when present. */
+  /** A backdrop preset path or uploaded JPEG data URL. Painted behind every theme when present. */
   shellArt?: string;
   /** How much of that backdrop shows through the theme's veil, 0–100. */
   shellArtStrength?: number;
   prefs?: Prefs;
 };
+
+export type ShellArtPreset = {
+  id: string;
+  label: string;
+  path: string;
+};
+
+export const SHELL_ART_PRESETS: readonly ShellArtPreset[] = [
+  { id: "walnut-study", label: "Walnut study", path: "/background.jpg" },
+  { id: "grand-hall", label: "Grand hall", path: "/banner.jpg" },
+];
+
+export function isValidShellArt(value: unknown): value is string {
+  if (typeof value !== "string") return false;
+  if (value.startsWith("data:image/")) return true;
+  return SHELL_ART_PRESETS.some((preset) => preset.path === value);
+}
 
 export type Repertoire = {
   id: string;

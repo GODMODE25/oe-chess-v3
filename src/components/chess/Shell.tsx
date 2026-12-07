@@ -4,7 +4,7 @@ import { assetUrl } from "@/lib/chess/asset-url";
 import { getEngine } from "@/lib/chess/engine";
 import { useEngineBoot } from "@/lib/chess/use-engine-boot";
 import { useOe } from "@/lib/chess/store";
-import type { NavId, SyncStatus } from "@/lib/chess/types";
+import { isValidShellArt, type NavId, type SyncStatus } from "@/lib/chess/types";
 import { AboutView } from "./AboutView";
 import { EndgamesView } from "./EndgamesView";
 import { LandingView } from "./LandingView";
@@ -73,7 +73,11 @@ export function Shell() {
   const bootError = useOe((s) => s.bootError);
   const shellArt = useOe((s) => s.settings.shellArt);
   const shellArtStrength = useOe((s) => s.settings.shellArtStrength ?? 38);
-  const customArt = shellArt?.startsWith("data:image/") ? shellArt : "";
+  const activeArt = isValidShellArt(shellArt)
+    ? shellArt.startsWith("data:image/")
+      ? shellArt
+      : assetUrl(shellArt)
+    : "";
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -109,10 +113,10 @@ export function Shell() {
     // the theme's own canvas colour so panels and text keep their contrast.
     <div
       className="app-shell flex h-dvh overflow-hidden bg-canvas text-ivory"
-      data-shell-art={customArt ? "custom" : "shipped"}
+      data-shell-art={activeArt ? "custom" : "shipped"}
       style={
         {
-          "--shell-art": `url("${customArt || assetUrl("/banner.jpg")}")`,
+          "--shell-art": `url("${activeArt || assetUrl("/background.jpg")}")`,
           "--shell-scrim": `color-mix(in oklab, var(--color-canvas) ${100 - shellArtStrength}%, transparent)`,
         } as CSSProperties
       }

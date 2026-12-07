@@ -15,7 +15,7 @@ import {
 } from "./firebase";
 import { REPLAY_TARGET, applyGrade, blankReview, nextStreak, reviewId } from "./srs";
 import { mergeEnvelopes } from "./sync-merge";
-import { APP_THEME_LABELS, PIECE_SET_LABELS } from "./types";
+import { APP_THEME_LABELS, PIECE_SET_LABELS, isValidShellArt } from "./types";
 import type {
   EndgameAttempt,
   EndgamePos,
@@ -726,7 +726,7 @@ export function bootStore(): Promise<void> {
             // Old snapshots can still name sets that no longer ship.
             pieceSet: loaded.pieceSet && loaded.pieceSet in PIECE_SET_LABELS ? loaded.pieceSet : "standard",
             appTheme: loaded.appTheme && loaded.appTheme in APP_THEME_LABELS ? loaded.appTheme : "glass",
-            shellArt: typeof loaded.shellArt === "string" && loaded.shellArt.startsWith("data:image/") ? loaded.shellArt : undefined,
+            shellArt: isValidShellArt(loaded.shellArt) ? loaded.shellArt : undefined,
             shellArtStrength: typeof loaded.shellArtStrength === "number" ? Math.max(0, Math.min(100, Math.round(loaded.shellArtStrength))) : 38,
           },
           games: snap.games.length ? snap.games : base.games,
