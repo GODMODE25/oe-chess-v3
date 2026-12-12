@@ -632,12 +632,13 @@ function Trainer({ pos, onExit, onNext, onSave }: { pos: EndgamePos; onExit: () 
       data-fen={played.chess.fen()}
     >
       <div className="flex min-h-0 flex-1 flex-col items-center gap-2 xl:gap-3">
-        <div className="flex min-h-0 w-full max-w-[40rem] flex-1 flex-col gap-2 lg:flex-row lg:items-stretch">
+        <div className="flex min-h-0 w-full max-w-[40rem] flex-1 flex-col gap-2 max-lg:justify-center lg:flex-row lg:items-stretch">
           <SeatColumn
+            className="shrink-0"
             top={seatProps(topColor)}
             bottom={seatProps(flipped ? "b" : "w")}
           />
-          <div className="flex min-h-0 min-w-0 flex-1 items-stretch gap-2">
+          <div className="flex min-h-0 min-w-0 flex-1 items-stretch gap-2 max-lg:aspect-square max-lg:max-h-full max-lg:flex-none">
             {analysis && <EvalBar info={evalAnalysis.info} stm={turn} flipped={flipped} />}
             {/* Below xl the board is square and fitted to the room, so it never scrolls the page;
                 desktop keeps its natural width-filled size. */}
@@ -675,36 +676,42 @@ function Trainer({ pos, onExit, onNext, onSave }: { pos: EndgamePos; onExit: () 
           />
           <ActionButton icon={Info} label="Theme" onClick={() => setThemeOpen(true)} className="xl:hidden" />
         </div>
-        {thinking && <p className="shrink-0 text-sm text-mist">Stockfish is thinking.</p>}
-        {engineError && (
-          <p className="shrink-0 text-sm text-danger">
-            {engineError}{" "}
-            <button type="button" className="underline" onClick={() => setEngineNonce((value) => value + 1)}>Try again</button>
-          </p>
-        )}
-        {premoves.length > 0 && (
-          <div className="flex shrink-0 flex-wrap items-center justify-center gap-1.5 text-xs">
-            <span className="text-mist">Queued:</span>
-            {premoves.map((move, index) => (
-              <span key={`${move.from}${move.to}${index}`} className="flex items-center gap-1 rounded-full border border-line bg-surface-2 py-1 pl-2 pr-1">
-                <span className="tabular-nums text-mist">{index + 1}</span>
-                <span className="text-ivory">{premoveLabel(move)}</span>
-                <button
-                  type="button"
-                  aria-label={`Remove ${premoveLabel(move)} from the queue`}
-                  className="grid h-5 w-5 place-items-center rounded-full text-mist hover:bg-surface hover:text-ivory"
-                  onClick={() => setPremoves((queue) => queue.filter((_, i) => i !== index))}
-                >
-                  ×
+        {/* One fixed-height status strip: the engine's thinking line, errors, notes and queued
+            premoves all live here, so the board never shifts when one of them appears. */}
+        <div className="scrollbar-hidden flex h-7 w-full max-w-[40rem] shrink-0 items-center overflow-x-auto">
+          <div className="mx-auto flex shrink-0 items-center justify-center gap-2 text-sm">
+            {thinking && <p className="shrink-0 text-mist">Stockfish is thinking.</p>}
+            {engineError && (
+              <p className="shrink-0 text-danger">
+                {engineError}{" "}
+                <button type="button" className="underline" onClick={() => setEngineNonce((value) => value + 1)}>Try again</button>
+              </p>
+            )}
+            {premoveNote && <p className="shrink-0 text-xs text-danger">{premoveNote}</p>}
+            {premoves.length > 0 && (
+              <>
+                <span className="shrink-0 text-mist">Queued:</span>
+                {premoves.map((move, index) => (
+                  <span key={`${move.from}${move.to}${index}`} className="flex shrink-0 items-center gap-1 rounded-full border border-line bg-surface-2 py-1 pl-2 pr-1">
+                    <span className="tabular-nums text-mist">{index + 1}</span>
+                    <span className="text-ivory">{premoveLabel(move)}</span>
+                    <button
+                      type="button"
+                      aria-label={`Remove ${premoveLabel(move)} from the queue`}
+                      className="grid h-5 w-5 place-items-center rounded-full text-mist hover:bg-surface hover:text-ivory"
+                      onClick={() => setPremoves((queue) => queue.filter((_, i) => i !== index))}
+                    >
+                      ×
+                    </button>
+                  </span>
+                ))}
+                <button type="button" className="shrink-0 rounded-full px-2 py-1 text-mist hover:bg-surface-2 hover:text-ivory" onClick={() => { setPremoves([]); setPremoveNote(""); }}>
+                  Clear
                 </button>
-              </span>
-            ))}
-            <button type="button" className="rounded-full px-2 py-1 text-mist hover:bg-surface-2 hover:text-ivory" onClick={() => { setPremoves([]); setPremoveNote(""); }}>
-              Clear
-            </button>
+              </>
+            )}
           </div>
-        )}
-        {premoveNote && <p className="text-xs text-danger">{premoveNote}</p>}
+        </div>
         {settled && (
           <div className="fixed inset-0 z-40 grid place-items-center bg-scrim/70 p-4">
             <Panel className="w-full max-w-md text-center">
