@@ -100,9 +100,8 @@ export function OpeningSession({
   const expected = phase === "repeat" && !offBook && ply < line.moves.length ? line.moves[ply] : "";
   const streak = review?.perfectStreak ?? 0;
   const sessionPct = line.moves.length ? Math.min(100, (Math.min(ply, line.moves.length) / line.moves.length) * 100) : 0;
-  const analysisOn = (phase === "watch" || analyze || browsePly !== null || offBook) && !prompt;
-  // The Analyze button owns the evaluation bar: it reads only when analysis is wanted.
-  const barVisible = analysisOn;
+  // The Analyze button owns the evaluation bar and the engine arrows: nothing shows until tapped.
+  const analysisOn = analyze && !prompt;
 
   const analysis = useEngineAnalysis({
     fen: START_FEN,
@@ -314,7 +313,7 @@ export function OpeningSession({
       {banner && !done && <p className="text-center text-sm text-brass-2">{banner}</p>}
       <div className="mt-2 border-t border-line pt-3">
         <p className="text-xs text-brass">Engine</p>
-        <EnginePanelBody info={analysis.info} enabled={phase === "watch" || analyze || browsePly !== null || offBook} />
+        <EnginePanelBody info={analysis.info} enabled={analyze} />
       </div>
     </div>
   );
@@ -336,8 +335,8 @@ export function OpeningSession({
         <div className="flex min-h-0 w-full max-w-[40rem] flex-1 flex-col gap-2 lg:flex-row lg:items-stretch">
           <SeatColumn top={seatFor(topColor)} bottom={seatFor(course.side)} />
           <div className="flex min-h-0 min-w-0 flex-1 items-stretch gap-2">
-            {/* The bar keeps its column whether or not it reads, so analysis can never pull squares from the board. */}
-            <EvalBar info={analysis.info} stm={shown.chess.turn()} flipped={course.side === "b"} active={barVisible} />
+            {/* Hidden until the Analyze button is tapped, like Play and the endgame trainer. */}
+            {analyze && <EvalBar info={analysis.info} stm={shown.chess.turn()} flipped={course.side === "b"} />}
             {/* Fitted square from phone to tablet: min(100cqw, 100cqh), so the board never resizes with the text around it. */}
             <div className="flex min-h-0 min-w-0 flex-1 items-center justify-center [container-type:size] xl:[container-type:normal]">
               <div className="aspect-square w-[min(100cqw,100cqh)] xl:aspect-auto xl:w-full">
@@ -369,7 +368,7 @@ export function OpeningSession({
                   ? watchPly >= line.moves.length
                     ? "That's the whole line. Now repeat it yourself."
                     : playing
-                      ? "Watch how the line runs — the bar tells you how each move scores."
+                      ? "Watch how the line runs — tap Analyze for the engine's take."
                       : "Paused. Step through it, or start the drill."
                   : offBook
                     ? thinking
@@ -403,6 +402,9 @@ export function OpeningSession({
               <Button variant="quiet" onClick={() => setSpeedMs(SPEEDS[(SPEEDS.indexOf(speedMs) + 1) % SPEEDS.length])}>
                 {speedMs === 400 ? "Fast" : speedMs === 800 ? "Normal" : "Slow"}
               </Button>
+              <Button variant="quiet" onClick={() => setAnalyze((value) => !value)}>
+                {analyze ? "Hide analysis" : "Analyze"}
+              </Button>
               <Button onClick={() => resetRun("repeat")}>Start the drill →</Button>
             </>
           ) : (
@@ -420,9 +422,14 @@ export function OpeningSession({
                   </Button>
                 </>
               ) : (
-                <Button variant="quiet" onClick={() => setBrowsePly(null)}>
-                  Back to the drill
-                </Button>
+                <>
+                  <Button variant="quiet" onClick={() => setBrowsePly(null)}>
+                    Back to the drill
+                  </Button>
+                  <Button variant="quiet" onClick={() => setAnalyze((value) => !value)}>
+                    {analyze ? "Hide analysis" : "Analyze"}
+                  </Button>
+                </>
               )}
               {hasProgress && (
                 <Button variant="quiet" onClick={() => resetRun("repeat")}>
@@ -450,6 +457,7 @@ export function OpeningSession({
                 label={`Demo speed: ${speedMs === 400 ? "fast" : speedMs === 800 ? "normal" : "slow"}`}
                 onClick={() => setSpeedMs(SPEEDS[(SPEEDS.indexOf(speedMs) + 1) % SPEEDS.length])}
               />
+              <IconButton icon={LineChart} label={analyze ? "Hide analysis" : "Analyze"} active={analyze} onClick={() => setAnalyze((value) => !value)} />
             </>
           ) : (
             <>

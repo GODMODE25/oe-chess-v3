@@ -4,7 +4,7 @@ import { COURSE_VARIATION_IDS, GENERATED_VARIATIONS } from "../data/course-extra
 import { OPENING_META } from "../data/openings-meta";
 import type { LineTier, OpeningLine, Review, Side } from "./types";
 
-export const TIER_LABEL: Record<LineTier, string> = { s: "S", a: "A", b: "B", c: "C", d: "D", trash: "Trash" };
+export const TIER_LABEL: Record<LineTier, string> = { s: "S", a: "A", b: "B", c: "C", d: "D", trash: "E" };
 
 export const TIER_RANK: Record<LineTier, number> = { s: 0, a: 1, b: 2, c: 3, d: 4, trash: 5 };
 

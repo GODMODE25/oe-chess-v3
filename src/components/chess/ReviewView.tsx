@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { X } from "lucide-react";
 import { analyzeGame } from "@/lib/chess/review";
 import { GRADE_LABEL, GRADE_MARK, moveRows, REVIEW_DEPTH, seatsOf, summarizeReview } from "@/lib/chess/review-math";
 import { gameToPgn, matchOpening, replay, START_FEN, statusOf } from "@/lib/chess/rules";
@@ -28,6 +29,13 @@ const GRADE_BG: Record<MoveGrade, string> = {
 };
 
 const GRADES: MoveGrade[] = ["best", "good", "inaccuracy", "mistake", "blunder"];
+
+const REVIEW_TABS = [
+  { id: "review", label: "Review" },
+  { id: "moves", label: "Moves" },
+  { id: "atmove", label: "At this move" },
+] as const;
+type ReviewTab = (typeof REVIEW_TABS)[number]["id"];
 
 function scoreText(cp: number, mate: number | null): string {
   if (mate != null) return `Mate in ${Math.abs(mate)}`;
@@ -71,6 +79,9 @@ export function ReviewView({ game }: { game: SavedGame }) {
   const [error, setError] = useState("");
   const [rerun, setRerun] = useState(0);
   const [detailsOpen, setDetailsOpen] = useState(false);
+  const [tab, setTab] = useState<ReviewTab>("review");
+  const [panelsOpen, setPanelsOpen] = useState(false);
+  const [showEval, setShowEval] = useState(false);
   const activeCellRef = useRef<HTMLButtonElement | null>(null);
 
   const seats = useMemo(() => seatsOf(game), [game]);
@@ -156,11 +167,14 @@ export function ReviewView({ game }: { game: SavedGame }) {
         event.preventDefault();
         setAutoplay((value) => !value);
       }
-      if (event.key === "Escape") closeReview();
+      if (event.key === "Escape") {
+        if (panelsOpen) setPanelsOpen(false);
+        else closeReview();
+      }
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [total, closeReview]);
+  }, [total, closeReview, panelsOpen]);
 
   const evalInfo = useMemo<EngineInfo | null>(() => {
     const cp = ply === 0 ? report?.startCp : moves[ply - 1]?.cp;
@@ -246,6 +260,184 @@ export function ReviewView({ game }: { game: SavedGame }) {
     URL.revokeObjectURL(url);
   }
 
+  // One tabbed panel serves both homes: the wide-screen card beside the board and the phone sheet.
+  const tabPanel = (
+    <div className="flex min-h-0 flex-1 flex-col gap-3">
+      <nav aria-label="Review panels" className="flex shrink-0 gap-1 rounded-lg border border-line bg-surface-2 p-1">
+        {REVIEW_TABS.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            aria-pressed={tab === item.id}
+            onClick={() => setTab(item.id)}
+            className={cn(
+              "h-9 flex-1 rounded-md px-3 text-sm transition",
+              tab === item.id ? "bg-brass text-on-accent" : "text-mist hover:bg-surface hover:text-ivory",
+            )}
+          >
+            {item.label}
+          </button>
+        ))}
+      </nav>
+      <div className="scrollbar-hidden min-h-0 flex-1 overflow-y-auto">
+        {tab === "review" && (
+          <div className="grid gap-3">
+            <div className="flex items-center justify-between gap-2">
+              <Pill tone={report ? "brass" : "mist"}>{report ? `Depth ${report.depth}` : running ? "Analyzing" : "Waiting"}</Pill>
+            </div>
+            {running && progress && (
+              <div>
+                <Meter value={(progress.done / Math.max(1, progress.total)) * 100} label="Stockfish is reading the game" detail={`${progress.done} of ${progress.total} positions`} />
+                {progress.done === 0 && (
+                  <p className="mt-1 text-xs text-mist">The first review loads Stockfish (~2 MB); later reviews start instantly.</p>
+                )}
+              </div>
+            )}
+            <div className="grid gap-2 sm:grid-cols-2">
+              {(["w", "b"] as Side[]).map((color) => {
+                const side = summary[color];
+                const played = side.counts.best + side.counts.good + side.counts.inaccuracy + side.counts.mistake + side.counts.blunder;
+                return (
+                  <div key={color} className="rounded-lg border border-line bg-surface-2 p-3">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="truncate text-sm">{nameOf(color)}</span>
+                      <span className="text-xs text-mist">{seats[color].engine ? "engine" : "human"}</span>
+                    </div>
+                    <p className="mt-1 text-3xl tabular-nums text-brass">
+                      {played ? side.accuracy.toFixed(1) : "—"}
+                      <span className="text-sm text-mist">%</span>
+                    </p>
+                    <Meter value={played ? side.accuracy : 0} />
+                    <div className="mt-2 flex items-baseline justify-between gap-2 text-xs text-mist">
+                      <span className="tabular-nums" title="Average centipawn loss">ACPL {played ? side.acpl.toFixed(0) : "—"}</span>
+                      <span className="tabular-nums text-ivory" title={side.estimated ? "Heuristic estimate from accuracy against the opponent's strength" : "The strength this seat was set to"}>
+                        {played ? (side.estimated ? `~${side.rating}` : side.rating) : "—"}
+                      </span>
+                    </div>
+                    <div className="mt-2 flex flex-wrap gap-x-2 gap-y-1">
+                      {GRADES.map((grade) => (
+                        <span key={grade} className={cn("inline-flex items-center gap-1 text-xs tabular-nums", GRADE_TEXT[grade])} title={`${GRADE_LABEL[grade]}: ${side.counts[grade]}`}>
+                          <span className={cn("h-1.5 w-1.5 rounded-full", GRADE_BG[grade])} aria-hidden />
+                          {side.counts[grade]}
+                        </span>
+                      ))}
+                    </div>
+                    {!!(side.forced ?? 0) && (
+                      <p className="mt-1 text-[10px] text-mist">
+                        {side.forced} forced {side.forced === 1 ? "move" : "moves"}: graded best, left out of accuracy.
+                      </p>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+            {firstTrouble >= 0 && (
+              <Button variant="quiet" className="h-9 w-full px-3" onClick={() => step(firstTrouble + 1)}>
+                Jump to the first {moves[firstTrouble].grade} (move {firstTrouble + 1})
+              </Button>
+            )}
+            <p className="text-xs text-mist">
+              Each move is compared with Stockfish&apos;s choice at depth {report?.depth ?? 16}; the win-chance loss sets the grade. Accuracy and the ~ rating are estimates, not official Elo.
+              {((summary.w.forced ?? 0) > 0 || (summary.b.forced ?? 0) > 0) && " Moves with only one legal reply are counted as best and left out of accuracy."}
+            </p>
+            <CollapsiblePanel title="Analysis details" collapsed={!detailsOpen} onToggle={() => setDetailsOpen((value) => !value)}>
+              <dl className="space-y-1 text-xs">
+                <Detail label="Engine">{report?.engine ?? "Reported by the running Stockfish build; this older report predates provenance tracking."}</Detail>
+                <Detail label="Grading">{report?.formulas ?? "Win-chance curve and grade bands, version not recorded."}</Detail>
+                <Detail label="Search">{report?.config ? `depth ${report.config.depth}, ${report.config.movetimeMs} ms per position` : `depth ${report?.depth ?? REVIEW_DEPTH}`}</Detail>
+                <Detail label="Coverage">{`${moves.length} of ${total} plies evaluated${running ? ", still reading" : ""}`}</Detail>
+                <Detail label="Forced">{`White ${summary.w.forced ?? 0} · Black ${summary.b.forced ?? 0}`}</Detail>
+                <Detail label="Analyzed">{report ? new Date(report.analyzedAt).toLocaleString() : "in progress"}</Detail>
+              </dl>
+              {game.reviewRuns && game.reviewRuns.length > 0 && (
+                <div className="mt-2 border-t border-line pt-2">
+                  <p className="text-xs text-mist">Earlier passes on this game</p>
+                  <ul className="mt-1 space-y-1 text-xs">
+                    {game.reviewRuns.slice(-3).reverse().map((pass) => (
+                      <li key={pass.analyzedAt} className="tabular-nums text-mist">
+                        {new Date(pass.analyzedAt).toLocaleString()} · depth {pass.depth} · {Math.round(pass.w.accuracy)}% / {Math.round(pass.b.accuracy)}%
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </CollapsiblePanel>
+          </div>
+        )}
+        {tab === "moves" && (
+          <ol className="space-y-0.5 text-sm">
+            {moveRows(game.sans, startTurn).map((row) => (
+              <li key={row.number} className="grid grid-cols-[2rem_1fr_1fr] gap-1">
+                <span className="py-1 text-mist tabular-nums">{row.number}.</span>
+                {[row.w, row.b].map((cell, offset) => {
+                  if (!cell)
+                    return (
+                      // Black opened this game, so the scoresheet leaves White's first cell as the ellipsis.
+                      <span key={offset} className="py-1 text-mist">
+                        {offset === 0 && row.b ? "…" : ""}
+                      </span>
+                    );
+                  const reviewed = moves[cell.ply];
+                  const active = ply === cell.ply + 1;
+                  return (
+                    <button
+                      key={offset}
+                      ref={active ? activeCellRef : undefined}
+                      type="button"
+                      onClick={() => step(cell.ply + 1)}
+                      className={cn(
+                        "flex items-baseline gap-1 rounded-md px-2 py-1 text-left hover:bg-surface-2",
+                        active && "bg-surface-2 outline outline-1 outline-brass",
+                      )}
+                    >
+                      <span className="text-ivory">{cell.san}</span>
+                      {reviewed && GRADE_MARK[reviewed.grade] && (
+                        <span className={cn("text-xs font-semibold", GRADE_TEXT[reviewed.grade])}>{GRADE_MARK[reviewed.grade]}</span>
+                      )}
+                      {reviewed && (reviewed.grade === "inaccuracy" || reviewed.grade === "mistake" || reviewed.grade === "blunder") && (
+                        <span className={cn("ml-auto text-[10px] tabular-nums", GRADE_TEXT[reviewed.grade])}>−{(reviewed.loss / 100).toFixed(1)}</span>
+                      )}
+                    </button>
+                  );
+                })}
+              </li>
+            ))}
+          </ol>
+        )}
+        {tab === "atmove" && (
+          <div>
+            {evalInfo ? (
+              <>
+                <p className="text-2xl tabular-nums text-brass">{evalInfo.score}</p>
+                <p className="mt-1 text-sm text-mist">
+                  {nextBest
+                    ? `Depth ${nextBest.depth}${nextBest.seldepth ? ` (selective ${nextBest.seldepth})` : ""}${nextBest.nodes ? ` · ${nextBest.nodes.toLocaleString()} nodes` : ""}`
+                    : report ? `Depth ${report.depth}` : running ? "Reading…" : "Waiting for Stockfish"}
+                  {nextBest?.bestLine ? ` · ${nextBest.bestLine}` : ""}
+                </p>
+                {current && current.bestSan && game.sans[ply - 1] !== current.bestSan ? (
+                  <p className="mt-2 text-sm">
+                    Played <span className="text-ivory">{game.sans[ply - 1]}</span>; the engine preferred{" "}
+                    <span className={GRADE_TEXT[current.grade]}>{current.bestSan}</span>.
+                  </p>
+                ) : current ? (
+                  <p className="mt-2 text-sm text-mist">
+                    {current.bestSan ? "Matches the engine's choice here." : "No engine choice was recorded for this position."}
+                  </p>
+                ) : (
+                  <p className="mt-2 text-sm text-mist">Step forward to grade a move.</p>
+                )}
+              </>
+            ) : (
+              <p className="text-sm text-mist">Waiting for Stockfish.</p>
+            )}
+            <MovesGraph values={graph} active={ply} onPly={(next) => step(next)} marks={marks} />
+          </div>
+        )}
+      </div>
+    </div>
+  );
+
   if (total === 0) {
     return (
       <Panel>
@@ -297,7 +489,7 @@ export function ReviewView({ game }: { game: SavedGame }) {
             className="hidden shrink-0 lg:flex"
           />
           <div className="flex min-h-0 min-w-0 flex-1 items-stretch gap-2">
-            <EvalBar info={evalInfo} stm={turn} flipped={orientation === "black"} />
+            {showEval && <EvalBar info={evalInfo} stm={turn} flipped={orientation === "black"} />}
             <div className="flex min-h-0 min-w-0 flex-1 items-center justify-center [container-type:size]">
               <div className="aspect-square w-[min(100cqw,100cqh)]">
                 <Board
@@ -327,6 +519,12 @@ export function ReviewView({ game }: { game: SavedGame }) {
           <Button variant={showArrow ? "primary" : "quiet"} className="h-9 px-3" onClick={() => setShowArrow((value) => !value)}>
             {showArrow ? "Best-move arrow" : "Arrow off"}
           </Button>
+          <Button variant={showEval ? "primary" : "quiet"} className="h-9 px-3" onClick={() => setShowEval((value) => !value)}>
+            Eval bar
+          </Button>
+          <Button variant="quiet" className="h-9 px-3 xl:hidden" onClick={() => setPanelsOpen(true)}>
+            Panels
+          </Button>
           <Button variant="quiet" className="h-9 px-3" disabled={running} onClick={() => setRerun((value) => value + 1)}>
             {running ? "Analyzing…" : "Re-analyze"}
           </Button>
@@ -334,163 +532,30 @@ export function ReviewView({ game }: { game: SavedGame }) {
         <p className="shrink-0 text-xs text-mist">Arrow keys step, space autoplays, F flips, Escape leaves the review.</p>
         {error && <p className="shrink-0 text-sm text-danger">{error}</p>}
       </div>
-      <div className="grid max-h-[38%] min-h-0 shrink-0 gap-3 overflow-y-auto xl:max-h-none xl:w-[22rem]">
-        <Panel>
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="text-2xl">Review</h2>
-            <Pill tone={report ? "brass" : "mist"}>{report ? `Depth ${report.depth}` : running ? "Analyzing" : "Waiting"}</Pill>
-          </div>
-          {running && progress && (
-            <div className="mt-3">
-              <Meter value={(progress.done / Math.max(1, progress.total)) * 100} label="Stockfish is reading the game" detail={`${progress.done} of ${progress.total} positions`} />
-              {progress.done === 0 && (
-                <p className="mt-1 text-xs text-mist">The first review loads Stockfish (~2 MB); later reviews start instantly.</p>
-              )}
+      <Panel className="hidden min-h-0 w-[22rem] shrink-0 flex-col xl:flex">{tabPanel}</Panel>
+      {panelsOpen && (
+        <div
+          className="fixed inset-0 z-40 flex items-start justify-center bg-scrim/70 p-2 sm:p-4 xl:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Review panels"
+        >
+          <div className="modal-card flex h-[calc(100dvh-1rem)] w-full max-w-md flex-col gap-3 overflow-hidden rounded-xl border border-line p-3 sm:h-[calc(100dvh-2rem)] sm:p-4">
+            <div className="flex shrink-0 items-center justify-between gap-2">
+              <h2 className="text-lg">Game review</h2>
+              <button
+                type="button"
+                aria-label="Close panels"
+                onClick={() => setPanelsOpen(false)}
+                className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-line bg-surface text-mist transition hover:text-ivory"
+              >
+                <X className="h-4 w-4" aria-hidden />
+              </button>
             </div>
-          )}
-          <div className="mt-3 grid gap-2 sm:grid-cols-2">
-            {(["w", "b"] as Side[]).map((color) => {
-              const side = summary[color];
-              const played = side.counts.best + side.counts.good + side.counts.inaccuracy + side.counts.mistake + side.counts.blunder;
-              return (
-                <div key={color} className="rounded-lg border border-line bg-surface-2 p-3">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <span className="truncate text-sm">{nameOf(color)}</span>
-                    <span className="text-xs text-mist">{seats[color].engine ? "engine" : "human"}</span>
-                  </div>
-                  <p className="mt-1 text-3xl tabular-nums text-brass">
-                    {played ? side.accuracy.toFixed(1) : "—"}
-                    <span className="text-sm text-mist">%</span>
-                  </p>
-                  <Meter value={played ? side.accuracy : 0} />
-                  <div className="mt-2 flex items-baseline justify-between gap-2 text-xs text-mist">
-                    <span className="tabular-nums" title="Average centipawn loss">ACPL {played ? side.acpl.toFixed(0) : "—"}</span>
-                    <span className="tabular-nums text-ivory" title={side.estimated ? "Heuristic estimate from accuracy against the opponent's strength" : "The strength this seat was set to"}>
-                      {played ? (side.estimated ? `~${side.rating}` : side.rating) : "—"}
-                    </span>
-                  </div>
-                  <div className="mt-2 flex flex-wrap gap-x-2 gap-y-1">
-                    {GRADES.map((grade) => (
-                      <span key={grade} className={cn("inline-flex items-center gap-1 text-xs tabular-nums", GRADE_TEXT[grade])} title={`${GRADE_LABEL[grade]}: ${side.counts[grade]}`}>
-                        <span className={cn("h-1.5 w-1.5 rounded-full", GRADE_BG[grade])} aria-hidden />
-                        {side.counts[grade]}
-                      </span>
-                    ))}
-                  </div>
-                  {!!(side.forced ?? 0) && (
-                    <p className="mt-1 text-[10px] text-mist">
-                      {side.forced} forced {side.forced === 1 ? "move" : "moves"}: graded best, left out of accuracy.
-                    </p>
-                  )}
-                </div>
-              );
-            })}
+            {tabPanel}
           </div>
-          {firstTrouble >= 0 && (
-            <Button variant="quiet" className="mt-3 h-9 w-full px-3" onClick={() => step(firstTrouble + 1)}>
-              Jump to the first {moves[firstTrouble].grade} (move {firstTrouble + 1})
-            </Button>
-          )}
-          <p className="mt-3 text-xs text-mist">
-            Each move is compared with Stockfish&apos;s choice at depth {report?.depth ?? 16}; the win-chance loss sets the grade. Accuracy and the ~ rating are estimates, not official Elo.
-            {((summary.w.forced ?? 0) > 0 || (summary.b.forced ?? 0) > 0) && " Moves with only one legal reply are counted as best and left out of accuracy."}
-          </p>
-          <CollapsiblePanel title="Analysis details" collapsed={!detailsOpen} onToggle={() => setDetailsOpen((value) => !value)}>
-            <dl className="space-y-1 text-xs">
-              <Detail label="Engine">{report?.engine ?? "Reported by the running Stockfish build; this older report predates provenance tracking."}</Detail>
-              <Detail label="Grading">{report?.formulas ?? "Win-chance curve and grade bands, version not recorded."}</Detail>
-              <Detail label="Search">{report?.config ? `depth ${report.config.depth}, ${report.config.movetimeMs} ms per position` : `depth ${report?.depth ?? REVIEW_DEPTH}`}</Detail>
-              <Detail label="Coverage">{`${moves.length} of ${total} plies evaluated${running ? ", still reading" : ""}`}</Detail>
-              <Detail label="Forced">{`White ${summary.w.forced ?? 0} · Black ${summary.b.forced ?? 0}`}</Detail>
-              <Detail label="Analyzed">{report ? new Date(report.analyzedAt).toLocaleString() : "in progress"}</Detail>
-            </dl>
-            {game.reviewRuns && game.reviewRuns.length > 0 && (
-              <div className="mt-2 border-t border-line pt-2">
-                <p className="text-xs text-mist">Earlier passes on this game</p>
-                <ul className="mt-1 space-y-1 text-xs">
-                  {game.reviewRuns.slice(-3).reverse().map((pass) => (
-                    <li key={pass.analyzedAt} className="tabular-nums text-mist">
-                      {new Date(pass.analyzedAt).toLocaleString()} · depth {pass.depth} · {Math.round(pass.w.accuracy)}% / {Math.round(pass.b.accuracy)}%
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </CollapsiblePanel>
-        </Panel>
-        <Panel>
-          <h2 className="text-lg">Moves</h2>
-          <div className="mt-2 max-h-72 overflow-y-auto pr-1">
-            <ol className="space-y-0.5 text-sm">
-              {moveRows(game.sans, startTurn).map((row) => (
-                <li key={row.number} className="grid grid-cols-[2rem_1fr_1fr] gap-1">
-                  <span className="py-1 text-mist tabular-nums">{row.number}.</span>
-                  {[row.w, row.b].map((cell, offset) => {
-                    if (!cell)
-                      return (
-                        // Black opened this game, so the scoresheet leaves White's first cell as the ellipsis.
-                        <span key={offset} className="py-1 text-mist">
-                          {offset === 0 && row.b ? "…" : ""}
-                        </span>
-                      );
-                    const reviewed = moves[cell.ply];
-                    const active = ply === cell.ply + 1;
-                    return (
-                      <button
-                        key={offset}
-                        ref={active ? activeCellRef : undefined}
-                        type="button"
-                        onClick={() => step(cell.ply + 1)}
-                        className={cn(
-                          "flex items-baseline gap-1 rounded-md px-2 py-1 text-left hover:bg-surface-2",
-                          active && "bg-surface-2 outline outline-1 outline-brass",
-                        )}
-                      >
-                        <span className="text-ivory">{cell.san}</span>
-                        {reviewed && GRADE_MARK[reviewed.grade] && (
-                          <span className={cn("text-xs font-semibold", GRADE_TEXT[reviewed.grade])}>{GRADE_MARK[reviewed.grade]}</span>
-                        )}
-                        {reviewed && (reviewed.grade === "inaccuracy" || reviewed.grade === "mistake" || reviewed.grade === "blunder") && (
-                          <span className={cn("ml-auto text-[10px] tabular-nums", GRADE_TEXT[reviewed.grade])}>−{(reviewed.loss / 100).toFixed(1)}</span>
-                        )}
-                      </button>
-                    );
-                  })}
-                </li>
-              ))}
-            </ol>
-          </div>
-        </Panel>
-        <Panel>
-          <h2 className="text-lg">At this move</h2>
-          {evalInfo ? (
-            <>
-              <p className="mt-1 text-2xl tabular-nums text-brass">{evalInfo.score}</p>
-              <p className="mt-1 text-sm text-mist">
-                {nextBest
-                  ? `Depth ${nextBest.depth}${nextBest.seldepth ? ` (selective ${nextBest.seldepth})` : ""}${nextBest.nodes ? ` · ${nextBest.nodes.toLocaleString()} nodes` : ""}`
-                  : report ? `Depth ${report.depth}` : running ? "Reading…" : "Waiting for Stockfish"}
-                {nextBest?.bestLine ? ` · ${nextBest.bestLine}` : ""}
-              </p>
-              {current && current.bestSan && game.sans[ply - 1] !== current.bestSan ? (
-                <p className="mt-2 text-sm">
-                  Played <span className="text-ivory">{game.sans[ply - 1]}</span>; the engine preferred{" "}
-                  <span className={GRADE_TEXT[current.grade]}>{current.bestSan}</span>.
-                </p>
-              ) : current ? (
-                <p className="mt-2 text-sm text-mist">
-                  {current.bestSan ? "Matches the engine's choice here." : "No engine choice was recorded for this position."}
-                </p>
-              ) : (
-                <p className="mt-2 text-sm text-mist">Step forward to grade a move.</p>
-              )}
-            </>
-          ) : (
-            <p className="mt-1 text-sm text-mist">Waiting for Stockfish.</p>
-          )}
-          <MovesGraph values={graph} active={ply} onPly={(next) => step(next)} marks={marks} />
-        </Panel>
-      </div>
+        </div>
+      )}
     </div>
   );
 }

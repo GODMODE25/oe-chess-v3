@@ -217,7 +217,6 @@ export function PlayView() {
   const setLaunch = useOe((s) => s.setLaunch);
   const saveGame = useOe((s) => s.saveGame);
   const openReview = useOe((s) => s.openReview);
-  const closeReview = useOe((s) => s.closeReview);
   const reviewGame = useOe((s) =>
     s.reviewGameId ? s.games.find((row) => row.id === s.reviewGameId) : undefined,
   );
@@ -805,8 +804,8 @@ export function PlayView() {
     return () => window.removeEventListener("keydown", onKey);
   }, [sans, turn, seats, orientation, reviewGame, endDialog]);
 
-  // Every hook has to run before a conditional return; the review now renders as a popup
-  // over Play instead of replacing it, so there is nothing to return early for.
+  // `quietPlies` and the helpers below are plain computations, so returning the review page
+  // further down (after every hook) is safe.
   const quietPlies = useMemo(() => halfmoveClock(viewed.chess), [viewed]);
 
   const arrow = info?.pvUci[0]
@@ -1120,6 +1119,11 @@ export function PlayView() {
   });
   const topSeat = seatProps(topColor);
   const bottomSeat = seatProps(bottomColor);
+
+  // A review is its own page, not a popup over the live game: the board gets the page and the
+  // Review / Moves / At this move tabs sit beside it (in a sheet on a phone). Every hook above
+  // has already run, and the engine/clock effects all stand down while `reviewGame` is set.
+  if (reviewGame) return <ReviewView game={reviewGame} />;
 
   return (
     <div className="flex h-full min-h-0 w-full flex-col gap-2 px-0 py-2 sm:px-4 xl:flex-row xl:gap-4 xl:px-6">
@@ -1443,28 +1447,6 @@ export function PlayView() {
               </button>
             </div>
             <div className="min-h-0 flex-1">{pane}</div>
-          </div>
-        </div>
-      )}
-      {reviewGame && (
-        <div
-          className="fixed inset-0 z-40 flex items-start justify-center bg-scrim/70 p-2 sm:p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Game review"
-        >
-          <div className="modal-card relative flex h-[calc(100dvh-1rem)] w-full max-w-5xl flex-col overflow-hidden rounded-xl border border-line p-3 sm:h-[calc(100dvh-2rem)] sm:p-4">
-            <button
-              type="button"
-              aria-label="Close review"
-              onClick={closeReview}
-              className="absolute right-2 top-2 z-10 grid h-9 w-9 place-items-center rounded-lg border border-line bg-surface text-mist transition hover:text-ivory"
-            >
-              <X className="h-4 w-4" aria-hidden />
-            </button>
-            <div className="min-h-0 flex-1">
-              <ReviewView game={reviewGame} />
-            </div>
           </div>
         </div>
       )}
