@@ -10,6 +10,7 @@ import { EndgamesView } from "./EndgamesView";
 import { LandingView } from "./LandingView";
 import { OpeningsView } from "./OpeningsView";
 import { PlayView } from "./PlayView";
+import { PuzzlesView } from "./PuzzlesView";
 import { ProfileView } from "./ProfileView";
 import { SettingsView } from "./SettingsView";
 import { cn } from "./ui";
@@ -19,6 +20,7 @@ const NAV: { id: NavId; label: string }[] = [
   { id: "play", label: "Play" },
   { id: "openings", label: "Openings" },
   { id: "endgames", label: "Endgames" },
+  { id: "puzzles", label: "Puzzles" },
   { id: "profile", label: "Profile" },
   { id: "settings", label: "Settings" },
   { id: "about", label: "About" },
@@ -141,11 +143,16 @@ export function Shell() {
               type="button"
               onClick={() => setNav(item.id)}
               className={cn(
-                "h-11 rounded-lg px-3 text-left text-sm",
+                "inline-flex h-11 items-center gap-2 rounded-lg px-3 text-left text-sm",
                 nav === item.id ? "bg-brass text-on-accent" : "text-ivory hover:bg-surface-2",
               )}
             >
               {item.label}
+              {item.id === "puzzles" && (
+                <span className="rounded-full border border-brass/60 bg-surface-2 px-1.5 py-px text-[9px] font-semibold tracking-wide text-brass uppercase">
+                  Beta
+                </span>
+              )}
             </button>
           ))}
         </nav>
@@ -202,11 +209,16 @@ export function Shell() {
                       setMenuOpen(false);
                     }}
                     className={cn(
-                      "h-11 rounded-lg px-3 text-left text-sm",
+                      "inline-flex h-11 items-center gap-2 rounded-lg px-3 text-left text-sm",
                       nav === item.id ? "bg-brass text-on-accent" : "text-ivory hover:bg-surface-2",
                     )}
                   >
                     {item.label}
+                    {item.id === "puzzles" && (
+                      <span className="rounded-full border border-brass/60 bg-surface-2 px-1.5 py-px text-[9px] font-semibold tracking-wide text-brass uppercase">
+                        Beta
+                      </span>
+                    )}
                   </button>
                 ))}
               </nav>
@@ -225,6 +237,7 @@ export function Shell() {
             // scrolling page with the theme card beside the board.
             nav === "play" && "overflow-hidden p-0 md:p-0",
             nav === "endgames" && "max-xl:overflow-hidden max-xl:p-0",
+            nav === "puzzles" && "max-xl:overflow-hidden max-xl:p-0",
           )}
         >
           {bootError && <p className="mb-4 text-sm text-danger">{bootError}</p>}
@@ -232,6 +245,7 @@ export function Shell() {
           {nav === "play" && <PlayView />}
           {nav === "openings" && <OpeningsView />}
           {nav === "endgames" && <EndgamesView />}
+          {nav === "puzzles" && <PuzzlesView />}
           {nav === "profile" && <ProfileView />}
           {nav === "about" && <AboutView />}
           {nav === "settings" && <SettingsView />}

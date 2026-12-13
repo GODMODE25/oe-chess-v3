@@ -1,0 +1,958 @@
+{
+  "generatedAt": 1797174447309,
+  "source": {
+    "file": "lichess_db_puzzle.csv.zst",
+    "url": "https://database.lichess.org/lichess_db_puzzle.csv.zst",
+    "licence": "CC0 1.0 (database.lichess.org)"
+  },
+  "bands": {
+    "easyMax": 1100,
+    "hardMin": 1701
+  },
+  "baseBands": {
+    "easyMax": 1100,
+    "hardMin": 1701
+  },
+  "widenSteps": 0,
+  "restrictDirectionToMateIn2Plus": false,
+  "setSize": 100,
+  "themeInventory": [
+    {
+      "theme": "endgame",
+      "total": 3121371,
+      "easy": 984582,
+      "normal": 1140961,
+      "hard": 995828
+    },
+    {
+      "theme": "short",
+      "total": 3117109,
+      "easy": 952911,
+      "normal": 1364882,
+      "hard": 799316
+    },
+    {
+      "theme": "middlegame",
+      "total": 2800734,
+      "easy": 719372,
+      "normal": 1079314,
+      "hard": 1002048
+    },
+    {
+      "theme": "crushing",
+      "total": 2394156,
+      "easy": 402163,
+      "normal": 899345,
+      "hard": 1092648
+    },
+    {
+      "theme": "mate",
+      "total": 1976781,
+      "easy": 1154681,
+      "normal": 682558,
+      "hard": 139542
+    },
+    {
+      "theme": "advantage",
+      "total": 1780003,
+      "easy": 231631,
+      "normal": 740725,
+      "hard": 807647
+    },
+    {
+      "theme": "long",
+      "total": 1618175,
+      "easy": 148102,
+      "normal": 626011,
+      "hard": 844062
+    },
+    {
+      "theme": "oneMove",
+      "total": 920347,
+      "easy": 672260,
+      "normal": 235610,
+      "hard": 12477
+    },
+    {
+      "theme": "mateIn1",
+      "total": 917785,
+      "easy": 671386,
+      "normal": 234454,
+      "hard": 11945
+    },
+    {
+      "theme": "master",
+      "total": 847614,
+      "easy": 228272,
+      "normal": 316142,
+      "hard": 303200
+    },
+    {
+      "theme": "mateIn2",
+      "total": 822998,
+      "easy": 427204,
+      "normal": 330860,
+      "hard": 64934
+    },
+    {
+      "theme": "fork",
+      "total": 798143,
+      "easy": 256868,
+      "normal": 337815,
+      "hard": 203460
+    },
+    {
+      "theme": "kingsideAttack",
+      "total": 543732,
+      "easy": 231845,
+      "normal": 192283,
+      "hard": 119604
+    },
+    {
+      "theme": "veryLong",
+      "total": 508168,
+      "easy": 15944,
+      "normal": 100102,
+      "hard": 392122
+    },
+    {
+      "theme": "sacrifice",
+      "total": 469148,
+      "easy": 60667,
+      "normal": 184835,
+      "hard": 223646
+    },
+    {
+      "theme": "advancedPawn",
+      "total": 387180,
+      "easy": 66115,
+      "normal": 142751,
+      "hard": 178314
+    },
+    {
+      "theme": "defensiveMove",
+      "total": 375390,
+      "easy": 14197,
+      "normal": 85491,
+      "hard": 275702
+    },
+    {
+      "theme": "pin",
+      "total": 373102,
+      "easy": 38929,
+      "normal": 165987,
+      "hard": 168186
+    },
+    {
+      "theme": "rookEndgame",
+      "total": 335541,
+      "easy": 106772,
+      "normal": 116889,
+      "hard": 111880
+    },
+    {
+      "theme": "discoveredAttack",
+      "total": 314211,
+      "easy": 60378,
+      "normal": 147397,
+      "hard": 106436
+    },
+    {
+      "theme": "opening",
+      "total": 295613,
+      "easy": 99106,
+      "normal": 126897,
+      "hard": 69610
+    },
+    {
+      "theme": "deflection",
+      "total": 269335,
+      "easy": 35144,
+      "normal": 129688,
+      "hard": 104503
+    },
+    {
+      "theme": "quietMove",
+      "total": 260607,
+      "easy": 13203,
+      "normal": 45825,
+      "hard": 201579
+    },
+    {
+      "theme": "pawnEndgame",
+      "total": 230917,
+      "easy": 34740,
+      "normal": 66788,
+      "hard": 129389
+    },
+    {
+      "theme": "hangingPiece",
+      "total": 226454,
+      "easy": 76741,
+      "normal": 80961,
+      "hard": 68752
+    },
+    {
+      "theme": "attraction",
+      "total": 225771,
+      "easy": 8326,
+      "normal": 110440,
+      "hard": 107005
+    },
+    {
+      "theme": "backRankMate",
+      "total": 209935,
+      "easy": 168037,
+      "normal": 39167,
+      "hard": 2731
+    },
+    {
+      "theme": "mateIn3",
+      "total": 200354,
+      "easy": 54727,
+      "normal": 102604,
+      "hard": 43023
+    },
+    {
+      "theme": "exposedKing",
+      "total": 187356,
+      "easy": 9720,
+      "normal": 68160,
+      "hard": 109476
+    },
+    {
+      "theme": "promotion",
+      "total": 150009,
+      "easy": 36456,
+      "normal": 57611,
+      "hard": 55942
+    },
+    {
+      "theme": "skewer",
+      "total": 137650,
+      "easy": 44674,
+      "normal": 59689,
+      "hard": 33287
+    },
+    {
+      "theme": "discoveredCheck",
+      "total": 108796,
+      "easy": 12538,
+      "normal": 43883,
+      "hard": 52375
+    },
+    {
+      "theme": "queensideAttack",
+      "total": 94322,
+      "easy": 34557,
+      "normal": 35955,
+      "hard": 23810
+    },
+    {
+      "theme": "bishopEndgame",
+      "total": 85301,
+      "easy": 11502,
+      "normal": 27535,
+      "hard": 46264
+    },
+    {
+      "theme": "clearance",
+      "total": 81958,
+      "easy": 5363,
+      "normal": 26058,
+      "hard": 50537
+    },
+    {
+      "theme": "masterVsMaster",
+      "total": 77367,
+      "easy": 17689,
+      "normal": 27894,
+      "hard": 31784
+    },
+    {
+      "theme": "intermezzo",
+      "total": 74413,
+      "easy": 3309,
+      "normal": 34551,
+      "hard": 36553
+    },
+    {
+      "theme": "queenEndgame",
+      "total": 72788,
+      "easy": 18257,
+      "normal": 30093,
+      "hard": 24438
+    },
+    {
+      "theme": "trappedPiece",
+      "total": 68235,
+      "easy": 2002,
+      "normal": 34505,
+      "hard": 31728
+    },
+    {
+      "theme": "pillsburysMate",
+      "total": 67644,
+      "easy": 42412,
+      "normal": 19798,
+      "hard": 5434
+    },
+    {
+      "theme": "zugzwang",
+      "total": 65246,
+      "easy": 4551,
+      "normal": 16494,
+      "hard": 44201
+    },
+    {
+      "theme": "operaMate",
+      "total": 63940,
+      "easy": 37666,
+      "normal": 20283,
+      "hard": 5991
+    },
+    {
+      "theme": "knightEndgame",
+      "total": 51758,
+      "easy": 8930,
+      "normal": 15537,
+      "hard": 27291
+    },
+    {
+      "theme": "queenRookEndgame",
+      "total": 46988,
+      "easy": 25851,
+      "normal": 14002,
+      "hard": 7135
+    },
+    {
+      "theme": "attackingF2F7",
+      "total": 45592,
+      "easy": 23727,
+      "normal": 14516,
+      "hard": 7349
+    },
+    {
+      "theme": "capturingDefender",
+      "total": 40638,
+      "easy": 2260,
+      "normal": 22127,
+      "hard": 16251
+    },
+    {
+      "theme": "doubleCheck",
+      "total": 32549,
+      "easy": 4119,
+      "normal": 13897,
+      "hard": 14533
+    },
+    {
+      "theme": "mateIn4",
+      "total": 29342,
+      "easy": 1299,
+      "normal": 13344,
+      "hard": 14699
+    },
+    {
+      "theme": "smotheredMate",
+      "total": 24631,
+      "easy": 15753,
+      "normal": 8606,
+      "hard": 272
+    },
+    {
+      "theme": "epauletteMate",
+      "total": 22645,
+      "easy": 11202,
+      "normal": 8996,
+      "hard": 2447
+    },
+    {
+      "theme": "interference",
+      "total": 22398,
+      "easy": 1467,
+      "normal": 9673,
+      "hard": 11258
+    },
+    {
+      "theme": "xRayAttack",
+      "total": 22191,
+      "easy": 4507,
+      "normal": 12279,
+      "hard": 5405
+    },
+    {
+      "theme": "equality",
+      "total": 12878,
+      "easy": 748,
+      "normal": 3990,
+      "hard": 8140
+    },
+    {
+      "theme": "hookMate",
+      "total": 10846,
+      "easy": 4371,
+      "normal": 5513,
+      "hard": 962
+    },
+    {
+      "theme": "cornerMate",
+      "total": 10780,
+      "easy": 4464,
+      "normal": 4667,
+      "hard": 1649
+    },
+    {
+      "theme": "enPassant",
+      "total": 8756,
+      "easy": 14,
+      "normal": 1435,
+      "hard": 7307
+    },
+    {
+      "theme": "swallowstailMate",
+      "total": 8397,
+      "easy": 3896,
+      "normal": 3357,
+      "hard": 1144
+    },
+    {
+      "theme": "collinearMove",
+      "total": 7895,
+      "easy": 125,
+      "normal": 2054,
+      "hard": 5716
+    },
+    {
+      "theme": "triangleMate",
+      "total": 7741,
+      "easy": 2023,
+      "normal": 4755,
+      "hard": 963
+    },
+    {
+      "theme": "arabianMate",
+      "total": 7639,
+      "easy": 4262,
+      "normal": 2840,
+      "hard": 537
+    },
+    {
+      "theme": "anastasiaMate",
+      "total": 7590,
+      "easy": 3557,
+      "normal": 3793,
+      "hard": 240
+    },
+    {
+      "theme": "morphysMate",
+      "total": 7132,
+      "easy": 2691,
+      "normal": 3157,
+      "hard": 1284
+    },
+    {
+      "theme": "blindSwineMate",
+      "total": 6361,
+      "easy": 2306,
+      "normal": 3441,
+      "hard": 614
+    },
+    {
+      "theme": "mateIn5",
+      "total": 6295,
+      "easy": 63,
+      "normal": 1293,
+      "hard": 4939
+    },
+    {
+      "theme": "killBoxMate",
+      "total": 5440,
+      "easy": 1422,
+      "normal": 2756,
+      "hard": 1262
+    },
+    {
+      "theme": "dovetailMate",
+      "total": 4091,
+      "easy": 1524,
+      "normal": 2096,
+      "hard": 471
+    },
+    {
+      "theme": "bodenMate",
+      "total": 3801,
+      "easy": 2885,
+      "normal": 799,
+      "hard": 117
+    },
+    {
+      "theme": "doubleBishopMate",
+      "total": 3796,
+      "easy": 3403,
+      "normal": 333,
+      "hard": 60
+    },
+    {
+      "theme": "superGM",
+      "total": 3243,
+      "easy": 622,
+      "normal": 1161,
+      "hard": 1460
+    },
+    {
+      "theme": "castling",
+      "total": 2528,
+      "easy": 1,
+      "normal": 151,
+      "hard": 2376
+    },
+    {
+      "theme": "vukovicMate",
+      "total": 2445,
+      "easy": 322,
+      "normal": 1504,
+      "hard": 619
+    },
+    {
+      "theme": "balestraMate",
+      "total": 1364,
+      "easy": 242,
+      "normal": 732,
+      "hard": 390
+    },
+    {
+      "theme": "underPromotion",
+      "total": 1150,
+      "easy": 139,
+      "normal": 177,
+      "hard": 834
+    }
+  ],
+  "mateDirectionByBand": {
+    "easy|mate-in-1|diagonal": 20282,
+    "easy|mate-in-1|vertical": 3444,
+    "easy|mate-in-1|neither": 5063,
+    "normal|mate-in-4-plus|neither": 3169,
+    "normal|mate-in-4-plus|vertical": 1375,
+    "normal|mate-in-3|vertical": 2964,
+    "normal|mate-in-2|vertical": 5587,
+    "normal|mate-in-2|neither": 8568,
+    "normal|mate-in-3|neither": 5622,
+    "normal|mate-in-2|diagonal": 4171,
+    "normal|mate-in-3|diagonal": 1610,
+    "normal|mate-in-4-plus|diagonal": 775,
+    "hard|mate-in-4-plus|diagonal": 1625,
+    "hard|mate-in-3|neither": 4525,
+    "hard|mate-in-3|vertical": 2294,
+    "hard|mate-in-4-plus|vertical": 2597,
+    "hard|mate-in-3|diagonal": 1803,
+    "hard|mate-in-2|diagonal": 3403,
+    "hard|mate-in-2|vertical": 3080,
+    "hard|mate-in-2|neither": 5937,
+    "hard|mate-in-4-plus|neither": 3891,
+    "hard|mate-in-1|diagonal": 3676,
+    "hard|mate-in-1|vertical": 2284,
+    "hard|mate-in-1|neither": 5983,
+    "normal|mate-in-1|diagonal": 9409,
+    "normal|mate-in-1|neither": 5484,
+    "normal|mate-in-1|vertical": 3138,
+    "easy|mate-in-2|diagonal": 4390,
+    "easy|mate-in-2|vertical": 6069,
+    "easy|mate-in-2|neither": 13566,
+    "easy|mate-in-4-plus|neither": 936,
+    "easy|mate-in-3|neither": 10644,
+    "easy|mate-in-3|vertical": 1392,
+    "easy|mate-in-3|diagonal": 575,
+    "easy|mate-in-4-plus|vertical": 314,
+    "easy|mate-in-4-plus|diagonal": 112
+  },
+  "droppedThemeCategories": [
+    {
+      "category": "overloading",
+      "label": "Overloading",
+      "reason": "no Lichess theme overloading/overloaded in lichess_db_puzzle.csv.zst"
+    },
+    {
+      "category": "perpetual-check",
+      "label": "Perpetual Check",
+      "reason": "no Lichess theme perpetualCheck in lichess_db_puzzle.csv.zst"
+    },
+    {
+      "category": "counter-attack",
+      "label": "Counter Attack",
+      "reason": "no Lichess theme counterAttack/counterattack in lichess_db_puzzle.csv.zst"
+    },
+    {
+      "category": "trap",
+      "label": "Trap",
+      "reason": "no Lichess theme trap in lichess_db_puzzle.csv.zst"
+    }
+  ],
+  "cells": [
+    {
+      "difficulty": "easy",
+      "category": "diagonal-mate",
+      "available": 25359,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "easy",
+      "category": "vertical-mate",
+      "available": 11219,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "easy",
+      "category": "mate-in-1",
+      "available": 5063,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "easy",
+      "category": "mate-in-2",
+      "available": 13566,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "easy",
+      "category": "mate-in-3",
+      "available": 10644,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "easy",
+      "category": "mate-in-4-plus",
+      "available": 936,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "easy",
+      "category": "fork",
+      "available": 3853,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "easy",
+      "category": "skewer",
+      "available": 2703,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "easy",
+      "category": "x-ray",
+      "available": 854,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "easy",
+      "category": "discovered-attack",
+      "available": 2936,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "easy",
+      "category": "deflection",
+      "available": 1514,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "easy",
+      "category": "attraction",
+      "available": 550,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "easy",
+      "category": "clearance",
+      "available": 503,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "easy",
+      "category": "attacking-f2f7",
+      "available": 184,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "easy",
+      "category": "sacrifice",
+      "available": 792,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "easy",
+      "category": "destruction-of-guard",
+      "available": 1574,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "easy",
+      "category": "pinning",
+      "available": 1743,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "normal",
+      "category": "diagonal-mate",
+      "available": 15965,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "normal",
+      "category": "vertical-mate",
+      "available": 13064,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "normal",
+      "category": "mate-in-1",
+      "available": 5484,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "normal",
+      "category": "mate-in-2",
+      "available": 8568,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "normal",
+      "category": "mate-in-3",
+      "available": 5622,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "normal",
+      "category": "mate-in-4-plus",
+      "available": 3169,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "normal",
+      "category": "fork",
+      "available": 8134,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "normal",
+      "category": "skewer",
+      "available": 2693,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "normal",
+      "category": "x-ray",
+      "available": 865,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "normal",
+      "category": "discovered-attack",
+      "available": 3519,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "normal",
+      "category": "deflection",
+      "available": 2664,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "normal",
+      "category": "attraction",
+      "available": 1105,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "normal",
+      "category": "clearance",
+      "available": 852,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "normal",
+      "category": "attacking-f2f7",
+      "available": 1521,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "normal",
+      "category": "sacrifice",
+      "available": 1778,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "normal",
+      "category": "destruction-of-guard",
+      "available": 1709,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "normal",
+      "category": "pinning",
+      "available": 1365,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "hard",
+      "category": "diagonal-mate",
+      "available": 10507,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "hard",
+      "category": "vertical-mate",
+      "available": 10255,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "hard",
+      "category": "mate-in-1",
+      "available": 5983,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "hard",
+      "category": "mate-in-2",
+      "available": 5937,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "hard",
+      "category": "mate-in-3",
+      "available": 4525,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "hard",
+      "category": "mate-in-4-plus",
+      "available": 3891,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "hard",
+      "category": "fork",
+      "available": 7486,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "hard",
+      "category": "skewer",
+      "available": 2527,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "hard",
+      "category": "x-ray",
+      "available": 1624,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "hard",
+      "category": "discovered-attack",
+      "available": 3497,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "hard",
+      "category": "deflection",
+      "available": 2304,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "hard",
+      "category": "attraction",
+      "available": 2126,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "hard",
+      "category": "clearance",
+      "available": 1351,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "hard",
+      "category": "attacking-f2f7",
+      "available": 2995,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "hard",
+      "category": "sacrifice",
+      "available": 3882,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "hard",
+      "category": "destruction-of-guard",
+      "available": 1566,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "hard",
+      "category": "pinning",
+      "available": 1066,
+      "selected": 100,
+      "kept": true
+    }
+  ],
+  "totals": {
+    "pooled": 234272,
+    "normalized": 233592,
+    "rejected": 680,
+    "keptSets": 51,
+    "keptPuzzles": 5100
+  }
+}

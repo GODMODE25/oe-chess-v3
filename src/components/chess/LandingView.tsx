@@ -1,11 +1,11 @@
-import { ArrowRight, BookOpen, Flag, Swords, type LucideIcon } from "lucide-react";
+import { ArrowRight, BookOpen, Flag, Puzzle, Swords, type LucideIcon } from "lucide-react";
 import { assetUrl } from "@/lib/chess/asset-url";
 import { useOe } from "@/lib/chess/store";
 import { PieceGlyph } from "./pieces";
 import { Button, Pill } from "./ui";
 
 const MODES: Array<{
-  id: "play" | "openings" | "endgames";
+  id: "play" | "openings" | "endgames" | "puzzles";
   title: string;
   description: string;
   action: string;
@@ -40,6 +40,15 @@ const MODES: Array<{
     piece: "q",
     color: "w",
   },
+  {
+    id: "puzzles",
+    title: "Puzzles",
+    description: "Woodpecker sets of 100 puzzles in one motif — misses come back until you nail them, then chase the clock.",
+    action: "Train puzzles",
+    icon: Puzzle,
+    piece: "n",
+    color: "b",
+  },
 ];
 
 export function LandingView() {
@@ -65,7 +74,7 @@ export function LandingView() {
             <Pill tone="brass">Welcome, {name}</Pill>
             <h1 className="mt-5 font-display text-4xl leading-[1.05] sm:text-6xl">Choose your next move.</h1>
             <p className="mt-4 max-w-xl text-base leading-7 text-mist">
-              Play a game, train your openings, or master the endgame. Pick up wherever you left off.
+              Play a game, train your openings, master the endgame, or race through a puzzle set. Pick up wherever you left off.
             </p>
           </div>
           <div className="relative hidden shrink-0 lg:block" aria-hidden="true">
@@ -74,7 +83,7 @@ export function LandingView() {
           </div>
         </div>
       </section>
-      <section aria-label="Chess modes" className="grid gap-4 md:grid-cols-3">
+      <section aria-label="Chess modes" className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {MODES.map((mode) => {
           const Icon = mode.icon;
           return (
@@ -90,7 +99,10 @@ export function LandingView() {
                 </span>
                 <PieceGlyph type={mode.piece} color={mode.color} className="h-16 w-16 opacity-90 transition-transform duration-200 group-hover:-translate-y-1" />
               </span>
-              <span className="mt-6 font-display text-3xl">{mode.title}</span>
+              <span className="mt-6 flex items-center gap-2 font-display text-3xl">
+                {mode.title}
+                {mode.id === "puzzles" && <Pill tone="brass">Beta</Pill>}
+              </span>
               <span className="mt-2 text-sm leading-6 text-mist">{mode.description}</span>
               <span className="mt-auto flex items-center gap-2 pt-6 text-sm font-medium text-brass">
                 {mode.action}

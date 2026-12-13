@@ -6,7 +6,7 @@ export type Grade = "fail" | "slow" | "good" | "perfect";
 export type SyncStatus =
   "offline" | "signed-out" | "signed-in" | "syncing" | "up-to-date" | "conflict" | "error";
 export type NavId =
-  "home" | "play" | "openings" | "endgames" | "profile" | "about" | "settings";
+  "home" | "play" | "openings" | "endgames" | "puzzles" | "profile" | "about" | "settings";
 /** `theme` leaves the squares to whichever app theme is selected. */
 export type BoardTheme = "theme" | "walnut" | "ink" | "stone";
 export type PieceSet = "standard" | "merida" | "alpha" | "staunty" | "maestro";
@@ -98,6 +98,75 @@ export type EndgameAttempt = {
   moves: number;
   hints: number;
   timeMs: number;
+  updatedAt: number;
+};
+
+export type PuzzleDifficulty = "easy" | "normal" | "hard";
+
+/**
+ * Woodpecker set categories: two direction mates, four depth mates, then the
+ * tactic motifs in assignment order. The union mirrors the generated
+ * metadata in `@/lib/data/puzzle-index`; categories with no full set in the
+ * Lichess snapshot are dropped there and must not appear here.
+ */
+export type PuzzleCategory =
+  | "diagonal-mate"
+  | "vertical-mate"
+  | "mate-in-1"
+  | "mate-in-2"
+  | "mate-in-3"
+  | "mate-in-4-plus"
+  | "fork"
+  | "skewer"
+  | "x-ray"
+  | "discovered-attack"
+  | "deflection"
+  | "attraction"
+  | "clearance"
+  | "attacking-f2f7"
+  | "sacrifice"
+  | "destruction-of-guard"
+  | "pinning";
+
+/** One generated puzzle: player to move, UCI solution (player, opponent, player...). */
+export type Puzzle = {
+  id: string;
+  fen: string;
+  side: Side;
+  moves: string[];
+  rating: number;
+  category: PuzzleCategory;
+  difficulty: PuzzleDifficulty;
+  themes: string[];
+};
+
+/** Banked Woodpecker progress for one `${difficulty}:${category}` set of 100. */
+export type PuzzleSet = {
+  id: string;
+  difficulty: PuzzleDifficulty;
+  category: PuzzleCategory;
+  cycles: number;
+  bestTimeMs: number | null;
+  lastTimeMs: number | null;
+  lastMisses: number | null;
+  flawlessCycles: number;
+  solvedTotal: number;
+  updatedAt: number;
+};
+
+/** One completed Woodpecker cycle. */
+export type PuzzleAttempt = {
+  id: string;
+  setId: string;
+  difficulty: PuzzleDifficulty;
+  category: PuzzleCategory;
+  puzzles: number;
+  startedAt: number;
+  finishedAt: number;
+  timeMs: number;
+  misses: number;
+  flawless: boolean;
+  solved: boolean;
   updatedAt: number;
 };
 
@@ -209,6 +278,7 @@ export type Prefs = {
   orientation?: "white" | "black";
   playPaneTab?: "new" | "edit" | "moves" | "analysis";
   openingsTab?: "shelf" | "explorer";
+  puzzleDifficulty?: PuzzleDifficulty;
   tierFilter?: "all" | LineTier;
   family?: string;
   trainSide?: Side;
@@ -303,6 +373,8 @@ export type SyncEnvelope = {
   reviews: Review[];
   endgames: EndgamePos[];
   attempts: EndgameAttempt[];
+  puzzleSets?: PuzzleSet[];
+  puzzleAttempts?: PuzzleAttempt[];
   repertoire: Repertoire;
   favorites: FavoriteSet;
   extraTags: TagSet;

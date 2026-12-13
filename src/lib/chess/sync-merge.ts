@@ -85,9 +85,11 @@ export function mergeEnvelopes(local: SyncEnvelope, remote: SyncEnvelope): Merge
   const reviews = mergeById(local.reviews, remote.reviews, "Review", notes);
   const endgames = mergeById(local.endgames, remote.endgames, "Endgame", notes);
   const attempts = mergeById(local.attempts, remote.attempts, "Attempt", notes);
+  const puzzleSets = mergeById(local.puzzleSets ?? [], remote.puzzleSets ?? [], "Puzzle set", notes);
+  const puzzleAttempts = mergeById(local.puzzleAttempts ?? [], remote.puzzleAttempts ?? [], "Puzzle attempt", notes);
   const queue = mergeQueue(local.queue, remote.queue);
   hadConflict ||=
-    games.conflict || openings.conflict || reviews.conflict || endgames.conflict || attempts.conflict;
+    games.conflict || openings.conflict || reviews.conflict || endgames.conflict || attempts.conflict || puzzleSets.conflict || puzzleAttempts.conflict;
 
   const merged: SyncEnvelope = {
     version: 1,
@@ -100,6 +102,8 @@ export function mergeEnvelopes(local: SyncEnvelope, remote: SyncEnvelope): Merge
     reviews: reviews.records,
     endgames: endgames.records,
     attempts: attempts.records,
+    puzzleSets: puzzleSets.records,
+    puzzleAttempts: puzzleAttempts.records,
     repertoire: repertoire.value,
     favorites: favorites.value,
     extraTags: extraTags.value,

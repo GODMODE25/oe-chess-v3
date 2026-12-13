@@ -5,6 +5,8 @@ import type {
   FavoriteSet,
   OpeningLine,
   Profile,
+  PuzzleAttempt,
+  PuzzleSet,
   Repertoire,
   Review,
   SavedGame,
@@ -15,7 +17,7 @@ import type {
 } from "./types";
 
 export const DB_NAME = "oe-chess";
-export const DB_VERSION = 1;
+export const DB_VERSION = 2;
 
 const STORES = [
   "profile",
@@ -25,6 +27,8 @@ const STORES = [
   "opening_reviews",
   "endgames",
   "endgame_attempts",
+  "puzzle_sets",
+  "puzzle_attempts",
   "sync_state",
   "sync_queue",
   "favorites",
@@ -40,6 +44,8 @@ export type LocalSnapshot = {
   reviews: Review[];
   endgames: EndgamePos[];
   attempts: EndgameAttempt[];
+  puzzleSets: PuzzleSet[];
+  puzzleAttempts: PuzzleAttempt[];
   sync: SyncState | null;
   queue: SyncQueueItem[];
   favorites: FavoriteSet | null;
@@ -121,7 +127,7 @@ async function readAll<T>(db: IDBDatabase, store: string): Promise<T[]> {
 
 export async function loadSnapshot(): Promise<LocalSnapshot> {
   const db = await openDatabase();
-  const [profile, settings, games, openings, reviews, endgames, attempts, sync, queue, favorites, extraTags, repertoire] =
+  const [profile, settings, games, openings, reviews, endgames, attempts, puzzleSets, puzzleAttempts, sync, queue, favorites, extraTags, repertoire] =
     await Promise.all([
       readAll<Profile>(db, "profile"),
       readAll<Settings>(db, "settings"),
@@ -130,6 +136,8 @@ export async function loadSnapshot(): Promise<LocalSnapshot> {
       readAll<Review>(db, "opening_reviews"),
       readAll<EndgamePos>(db, "endgames"),
       readAll<EndgameAttempt>(db, "endgame_attempts"),
+      readAll<PuzzleSet>(db, "puzzle_sets"),
+      readAll<PuzzleAttempt>(db, "puzzle_attempts"),
       readAll<SyncState>(db, "sync_state"),
       readAll<SyncQueueItem>(db, "sync_queue"),
       readAll<FavoriteSet>(db, "favorites"),
@@ -145,6 +153,8 @@ export async function loadSnapshot(): Promise<LocalSnapshot> {
     reviews,
     endgames,
     attempts,
+    puzzleSets,
+    puzzleAttempts,
     sync: sync[0] ?? null,
     queue,
     favorites: favorites[0] ?? null,
@@ -155,14 +165,16 @@ export async function loadSnapshot(): Promise<LocalSnapshot> {
 
 export async function saveSnapshot(snapshot: LocalSnapshot): Promise<void> {
   const db = await openDatabase();
-  const tx = db.transaction([...STORES], "readwrite");
+  const present = STORES.filter((name) => db.objectStoreNames.contains(name));
+  const tx = db.transaction([...present], "readwrite");
   const putAll = (store: string, rows: { id: string }[]) => {
+    if (!db.objectStoreNames.contains(store)) return;
     const objectStore = tx.objectStore(store);
     objectStore.clear();
     for (const row of rows) objectStore.put(row);
   };
   if (snapshot.profile) putAll("profile", [snapshot.profile]);
-  else tx.objectStore("profile").clear();
+  else if (db.objectStoreNames.contains("profile")) tx.objectStore("profile").clear();
   if (snapshot.settings) putAll("settings", [snapshot.settings]);
   if (snapshot.favorites) putAll("favorites", [snapshot.favorites]);
   if (snapshot.extraTags) putAll("tags", [snapshot.extraTags]);
@@ -173,6 +185,8 @@ export async function saveSnapshot(snapshot: LocalSnapshot): Promise<void> {
   putAll("opening_reviews", snapshot.reviews);
   putAll("endgames", snapshot.endgames);
   putAll("endgame_attempts", snapshot.attempts);
+  putAll("puzzle_sets", snapshot.puzzleSets ?? []);
+  putAll("puzzle_attempts", snapshot.puzzleAttempts ?? []);
   putAll("sync_queue", snapshot.queue);
   await txDone(tx);
   db.close();

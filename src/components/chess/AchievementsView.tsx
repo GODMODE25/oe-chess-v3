@@ -4,11 +4,14 @@ import {
   Crown,
   Crosshair,
   Flame,
+  Layers,
   Puzzle,
+  Repeat,
   Sparkles,
   Swords,
   Target,
   Trophy,
+  Zap,
 } from "lucide-react";
 import { useOe } from "@/lib/chess/store";
 import type { SavedGame } from "@/lib/chess/types";
@@ -21,6 +24,7 @@ type Achievement = {
   icon: typeof Trophy;
   progress: number;
   goal: number;
+  beta?: boolean;
 };
 
 function humanWon(game: SavedGame): boolean {
@@ -35,6 +39,7 @@ export function AchievementsView() {
   const allGames = useOe((s) => s.games);
   const reviews = useOe((s) => s.reviews);
   const attempts = useOe((s) => s.attempts);
+  const puzzleSets = useOe((s) => s.puzzleSets);
 
   const stats = useMemo(() => {
     const games = allGames.filter((game) => !game.deleted);
@@ -50,6 +55,7 @@ export function AchievementsView() {
       attempts.filter((attempt) => attempt.success === true).map((attempt) => attempt.endgameId),
     );
     const masteredLines = reviews.filter((review) => review.status === "mastered").length;
+    const bankedPuzzleSets = puzzleSets.filter((row) => row.cycles > 0);
 
     return {
       games: games.length,
@@ -60,8 +66,13 @@ export function AchievementsView() {
       solvedEndgames: solvedEndgames.size,
       masteredLines,
       bestStreak: profile.bestStreak,
+      puzzlesSolved: puzzleSets.reduce((sum, row) => sum + row.solvedTotal, 0),
+      puzzleSetsBanked: bankedPuzzleSets.length,
+      flawlessPuzzleCycles: puzzleSets.reduce((sum, row) => sum + row.flawlessCycles, 0),
+      puzzleDifficultiesCovered: new Set(bankedPuzzleSets.map((row) => row.difficulty)).size,
+      puzzleCategoriesCovered: new Set(bankedPuzzleSets.map((row) => row.category)).size,
     };
-  }, [allGames, reviews, attempts, profile.bestStreak]);
+  }, [allGames, reviews, attempts, profile.bestStreak, puzzleSets]);
 
   const achievements: Achievement[] = [
     {
@@ -160,6 +171,78 @@ export function AchievementsView() {
       progress: stats.bestStreak,
       goal: 7,
     },
+    {
+      id: "first-puzzle-set",
+      title: "First set banked",
+      description: "Finish a Woodpecker puzzle set of 100.",
+      icon: Puzzle,
+      progress: stats.puzzleSetsBanked,
+      goal: 1,
+      beta: true,
+    },
+    {
+      id: "hundred-puzzles",
+      title: "Century solver",
+      description: "Solve 100 puzzles across your sets.",
+      icon: Zap,
+      progress: stats.puzzlesSolved,
+      goal: 100,
+      beta: true,
+    },
+    {
+      id: "thousand-puzzles",
+      title: "Thousand tactics",
+      description: "Solve 1,000 puzzles across your sets.",
+      icon: Zap,
+      progress: stats.puzzlesSolved,
+      goal: 1000,
+      beta: true,
+    },
+    {
+      id: "ten-puzzle-sets",
+      title: "Set racer",
+      description: "Bank 10 puzzle sets.",
+      icon: Repeat,
+      progress: stats.puzzleSetsBanked,
+      goal: 10,
+      beta: true,
+    },
+    {
+      id: "flawless-set",
+      title: "Flawless run",
+      description: "Complete a puzzle set with no misses.",
+      icon: Sparkles,
+      progress: stats.flawlessPuzzleCycles,
+      goal: 1,
+      beta: true,
+    },
+    {
+      id: "five-flawless",
+      title: "Untouchable",
+      description: "Complete 5 puzzle sets with no misses.",
+      icon: Crown,
+      progress: stats.flawlessPuzzleCycles,
+      goal: 5,
+      beta: true,
+    },
+    {
+      id: "all-puzzle-difficulties",
+      title: "Every gear",
+      description: "Bank a puzzle set at Easy, Normal, and Hard.",
+      icon: Layers,
+      progress: stats.puzzleDifficultiesCovered,
+      goal: 3,
+      beta: true,
+    },
+    {
+      id: "motif-hunter",
+      title: "Motif hunter",
+      description: "Bank puzzle sets in 10 different motifs.",
+      icon: Crosshair,
+      progress: stats.puzzleCategoriesCovered,
+      goal: 10,
+      beta: true,
+    },
   ];
 
   const unlocked = achievements.filter((row) => row.progress >= row.goal).length;
@@ -226,7 +309,10 @@ export function AchievementsView() {
               </span>
               <div className="min-w-0 flex-1">
                 <div className="flex items-start justify-between gap-2">
-                  <h4 className="truncate text-sm font-medium">{row.title}</h4>
+                  <span className="flex min-w-0 items-center gap-1.5">
+                    <h4 className="truncate text-sm font-medium">{row.title}</h4>
+                    {row.beta && <Pill tone="brass">Beta</Pill>}
+                  </span>
                   {done ? (
                     <Pill tone="ok">Unlocked</Pill>
                   ) : (

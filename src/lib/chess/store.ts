@@ -26,6 +26,8 @@ import type {
   OpeningLine,
   Prefs,
   Profile,
+  PuzzleAttempt,
+  PuzzleSet,
   Repertoire,
   Review,
   SavedGame,
@@ -120,6 +122,8 @@ export type OeState = {
   reviews: Review[];
   endgames: EndgamePos[];
   attempts: EndgameAttempt[];
+  puzzleSets: PuzzleSet[];
+  puzzleAttempts: PuzzleAttempt[];
   repertoire: Repertoire;
   favorites: FavoriteSet;
   extraTags: TagSet;
@@ -155,6 +159,7 @@ export type OeState = {
   recordReplayAttempt: (lineId: string, side: Side, perfect: boolean, grade: Grade, elapsedMs: number) => { logged: boolean; runsToGo: number };
   breakStreak: (lineId: string, side: Side) => void;
   saveAttempt: (attempt: EndgameAttempt) => void;
+  recordPuzzleAttempt: (attempt: PuzzleAttempt) => void;
   saveEndgame: (pos: EndgamePos) => void;
   deleteEndgame: (id: string) => void;
   noteSuccess: () => void;
@@ -192,6 +197,8 @@ function envelopeOf(state: OeState): SyncEnvelope {
     reviews: state.reviews,
     endgames: state.endgames,
     attempts: state.attempts,
+    puzzleSets: state.puzzleSets,
+    puzzleAttempts: state.puzzleAttempts,
     repertoire: state.repertoire,
     favorites: state.favorites,
     extraTags: state.extraTags,
@@ -208,6 +215,8 @@ function snapshotOf(state: OeState): LocalSnapshot {
     reviews: state.reviews,
     endgames: state.endgames,
     attempts: state.attempts,
+    puzzleSets: state.puzzleSets,
+    puzzleAttempts: state.puzzleAttempts,
     sync: state.sync,
     queue: state.queue,
     favorites: state.favorites,
@@ -256,6 +265,8 @@ function applySnapshot(base: OeState, env: SyncEnvelope): Partial<OeState> {
     reviews: env.reviews,
     endgames: env.endgames,
     attempts: env.attempts,
+    puzzleSets: env.puzzleSets ?? [],
+    puzzleAttempts: env.puzzleAttempts ?? [],
     repertoire: env.repertoire,
     favorites: env.favorites,
     extraTags: env.extraTags,
@@ -290,6 +301,8 @@ export const useOe = create<OeState>((set, get) => ({
   reviews: [],
   endgames: [],
   attempts: [],
+  puzzleSets: [],
+  puzzleAttempts: [],
   repertoire: starterRepertoire(now),
   favorites: { id: "main", ids: [], updatedAt: now },
   extraTags: { id: "main", map: {}, updatedAt: now },
@@ -455,6 +468,37 @@ export const useOe = create<OeState>((set, get) => ({
     const state = get();
     const attempts = [attempt, ...state.attempts.filter((row) => row.id !== attempt.id)];
     set({ attempts, ...touchSync(state, "attempt", "Endgame attempt") });
+    schedulePersist();
+  },
+  recordPuzzleAttempt: (attempt) => {
+    const state = get();
+    const nowDate = Date.now();
+    const existing = state.puzzleSets.find((row) => row.id === attempt.setId);
+    const base: PuzzleSet = existing ?? {
+      id: attempt.setId,
+      difficulty: attempt.difficulty,
+      category: attempt.category,
+      cycles: 0,
+      bestTimeMs: null,
+      lastTimeMs: null,
+      lastMisses: null,
+      flawlessCycles: 0,
+      solvedTotal: 0,
+      updatedAt: nowDate,
+    };
+    const next: PuzzleSet = {
+      ...base,
+      cycles: base.cycles + 1,
+      bestTimeMs: base.bestTimeMs == null ? attempt.timeMs : Math.min(base.bestTimeMs, attempt.timeMs),
+      lastTimeMs: attempt.timeMs,
+      lastMisses: attempt.misses,
+      flawlessCycles: base.flawlessCycles + (attempt.flawless ? 1 : 0),
+      solvedTotal: base.solvedTotal + attempt.puzzles,
+      updatedAt: nowDate,
+    };
+    const puzzleSets = [next, ...state.puzzleSets.filter((row) => row.id !== attempt.setId)];
+    const puzzleAttempts = [attempt, ...state.puzzleAttempts.filter((row) => row.id !== attempt.id)].slice(0, 300);
+    set({ puzzleSets, puzzleAttempts, ...touchSync(state, "puzzle", "Puzzle set banked") });
     schedulePersist();
   },
   saveEndgame: (pos) => {
@@ -734,6 +778,8 @@ export function bootStore(): Promise<void> {
           reviews: snap.reviews,
           endgames: snap.endgames,
           attempts: snap.attempts,
+          puzzleSets: snap.puzzleSets ?? [],
+          puzzleAttempts: snap.puzzleAttempts ?? [],
           repertoire: snap.repertoire?.seeded ? snap.repertoire : base.repertoire,
           favorites: snap.favorites ?? base.favorites,
           extraTags: snap.extraTags ?? base.extraTags,
