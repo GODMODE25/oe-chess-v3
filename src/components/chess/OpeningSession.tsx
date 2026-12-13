@@ -321,7 +321,7 @@ export function OpeningSession({
   return (
     // On phones the session owns the screen: a fixed board in the middle, controls as icons,
     // and the details behind one button, so nothing on the page can push the board around.
-    <div className="max-xl:fixed max-xl:inset-0 max-xl:z-40 max-xl:flex max-xl:flex-col max-xl:overflow-hidden max-xl:bg-canvas xl:grid xl:grid-cols-[minmax(0,1fr)_20rem] xl:gap-4">
+    <div className="max-xl:fixed max-xl:inset-0 max-xl:z-40 max-xl:flex max-xl:flex-col max-xl:overflow-hidden max-xl:bg-canvas xl:grid xl:h-full xl:grid-cols-[minmax(0,1fr)_20rem] xl:grid-rows-[minmax(0,1fr)] xl:gap-4">
       {/* Phone top bar: back, the line in play, and the button that opens the details sheet. */}
       <div className="flex shrink-0 items-center gap-2 px-3 py-2 xl:hidden">
         <IconButton icon={ChevronLeft} label="Back" onClick={onExit} />
@@ -332,14 +332,14 @@ export function OpeningSession({
         <IconButton icon={BookOpen} label="Line details" aria-expanded={sheet} onClick={() => setSheet(true)} />
       </div>
       <div className="flex min-h-0 flex-1 flex-col items-center gap-2 max-xl:px-3 xl:gap-3">
-        <div className="flex min-h-0 w-full max-w-[40rem] flex-1 flex-col gap-2 lg:flex-row lg:items-stretch">
+        <div className="flex min-h-0 w-full max-w-[40rem] flex-1 flex-col gap-2 lg:flex-row lg:items-stretch xl:max-w-none">
           <SeatColumn top={seatFor(topColor)} bottom={seatFor(course.side)} />
           <div className="flex min-h-0 min-w-0 flex-1 items-stretch gap-2">
             {/* Hidden until the Analyze button is tapped, like Play and the endgame trainer. */}
             {analyze && <EvalBar info={analysis.info} stm={shown.chess.turn()} flipped={course.side === "b"} />}
             {/* Fitted square from phone to tablet: min(100cqw, 100cqh), so the board never resizes with the text around it. */}
-            <div className="flex min-h-0 min-w-0 flex-1 items-center justify-center [container-type:size] xl:[container-type:normal]">
-              <div className="aspect-square w-[min(100cqw,100cqh)] xl:aspect-auto xl:w-full">
+            <div className="flex min-h-0 min-w-0 flex-1 items-center justify-center [container-type:size]">
+              <div className="aspect-square w-[min(100cqw,100cqh)]">
                 <Board
                   fen={shown.chess.fen()}
                   orientation={course.side === "w" ? "white" : "black"}
@@ -485,7 +485,7 @@ export function OpeningSession({
         </div>
       </div>
       {/* Wide screens keep the details card beside the board; below xl it lives in the sheet. */}
-      <Panel className="hidden xl:block">{linePanel}</Panel>
+      <Panel className="hidden min-h-0 overflow-y-auto xl:block">{linePanel}</Panel>
 
       {sheet && (
         <div

@@ -194,7 +194,7 @@ export function OpeningsView() {
     return (
       // Phones: the course owns the screen — a fixed board in the middle, the details behind one
       // button, and the CTA pinned to the bottom edge, exactly where a thumb expects it.
-      <div className="max-xl:fixed max-xl:inset-0 max-xl:z-40 max-xl:flex max-xl:flex-col max-xl:overflow-hidden max-xl:bg-canvas xl:grid xl:grid-cols-[minmax(0,1fr)_20rem] xl:gap-4">
+      <div className="max-xl:fixed max-xl:inset-0 max-xl:z-40 max-xl:flex max-xl:flex-col max-xl:overflow-hidden max-xl:bg-canvas xl:grid xl:h-full xl:grid-cols-[minmax(0,1fr)_20rem] xl:grid-rows-[minmax(0,1fr)] xl:gap-4">
         {/* Phone top bar: back, the pinned variation, and the button that opens the details sheet. */}
         <div className="flex shrink-0 items-center gap-2 px-3 py-2 xl:hidden">
           <IconButton icon={ChevronLeft} label="Back to shelf" onClick={() => setCourseId(null)} />
@@ -204,11 +204,11 @@ export function OpeningsView() {
           </div>
           <IconButton icon={BookOpen} label="Course details" aria-expanded={details} onClick={() => setDetails(true)} />
         </div>
-        <div className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center gap-3 max-xl:min-h-0 max-xl:px-3 xl:content-start xl:justify-items-start">
+        <div className="mx-auto flex min-h-0 w-full max-w-xl flex-1 flex-col items-center gap-3 max-xl:px-3 xl:max-w-none xl:content-start xl:justify-items-start">
           <Button variant="ghost" className="max-xl:hidden" onClick={() => setCourseId(null)}>Back to shelf</Button>
           {/* Fitted square from phone to tablet: min(100cqw, 100cqh), so the board never scrolls the page. */}
-          <div className="flex min-h-0 w-full flex-1 items-center justify-center [container-type:size] xl:[container-type:normal]">
-            <div className="aspect-square w-[min(100cqw,100cqh)] xl:aspect-auto xl:w-full">
+          <div className="flex min-h-0 w-full flex-1 items-center justify-center [container-type:size]">
+            <div className="aspect-square w-[min(100cqw,100cqh)]">
               <Board
                 fen={pinnedPosition?.ok ? pinnedPosition.chess.fen() : START_FEN}
                 lastMove={pinnedPosition?.ok ? lastMoveOf(pinnedPosition.chess) : null}
@@ -223,7 +223,7 @@ export function OpeningsView() {
           </div>
         </div>
         {/* Wide screens keep the details beside the board; below xl they live in the sheet. */}
-        <div className="hidden content-start gap-3 xl:grid">
+        <div className="hidden content-start gap-3 xl:grid xl:min-h-0 xl:overflow-y-auto">
           {courseCard}
           <div className="flex items-center justify-between gap-2">
             <p className="text-sm text-mist">{variations.length} variations</p>

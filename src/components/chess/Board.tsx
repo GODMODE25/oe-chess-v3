@@ -335,7 +335,7 @@ export function Board({
   return (
     // No data-board for "theme": that attribute re-declares the square tokens on a
     // nearer element, which would outrank the app theme's own board palette.
-    <div className="relative w-full max-w-xl" data-board={theme === "theme" ? undefined : theme}>
+    <div className="relative w-full" data-board={theme === "theme" ? undefined : theme}>
       <div
         ref={boardRef}
         className="board-frame relative grid aspect-square w-full grid-cols-8 overflow-hidden rounded-xl border border-line shadow-lg touch-none select-none"

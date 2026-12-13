@@ -451,7 +451,7 @@ export function ReviewView({ game }: { game: SavedGame }) {
   return (
     <div className="flex h-full min-h-0 w-full flex-col gap-3 xl:flex-row xl:gap-4">
       <div className="flex min-h-0 min-w-0 flex-1 flex-col items-center gap-2">
-        <div className="flex w-full max-w-[40rem] shrink-0 flex-wrap items-end justify-between gap-2">
+        <div className="flex w-full max-w-[40rem] xl:max-w-none shrink-0 flex-wrap items-end justify-between gap-2">
           <div className="min-w-0">
             <h2 className="font-display text-xl leading-none">Game review</h2>
             <p className="mt-1 truncate text-xs text-mist">
@@ -469,7 +469,7 @@ export function ReviewView({ game }: { game: SavedGame }) {
             <Button variant="quiet" className="h-9 px-3" onClick={closeReview}>Exit review</Button>
           </div>
         </div>
-        <div className="flex w-full max-w-[40rem] shrink-0 flex-wrap items-center gap-2 text-xs">
+        <div className="flex w-full max-w-[40rem] xl:max-w-none shrink-0 flex-wrap items-center gap-2 text-xs">
           <span className="tabular-nums text-ivory">Move {ply} of {total}</span>
           {current ? <GradeChip grade={current.grade} /> : <span className="text-mist">Starting position</span>}
           {current?.forced && <span className="text-mist" title="Only one legal move existed, so there was nothing to choose.">only legal move</span>}
@@ -481,7 +481,7 @@ export function ReviewView({ game }: { game: SavedGame }) {
           {ply === total && <Pill tone="brass">{finalStatus.label}</Pill>}
         </div>
         {/* The board is fixed: it square-fits the room left by the chrome, and only the panel column scrolls. */}
-        <div className="flex min-h-0 w-full max-w-[40rem] flex-1 flex-col gap-2 lg:flex-row lg:items-stretch">
+        <div className="flex min-h-0 w-full max-w-[40rem] xl:max-w-none flex-1 flex-col gap-2 lg:flex-row lg:items-stretch">
           {/* On phones the seat row is redundant (names are in the header) and it steals board height. */}
           <SeatColumn
             top={seatProps(topColor)}

@@ -1133,7 +1133,7 @@ export function PlayView() {
             ref={marqueeRef}
             role="region"
             aria-label="Moves"
-            className="scrollbar-hidden hidden w-full max-w-[40rem] shrink-0 gap-1.5 overflow-x-auto rounded-lg border border-line bg-surface px-2 py-1.5 text-xs xl:flex"
+            className="scrollbar-hidden hidden w-full max-w-[40rem] xl:max-w-none shrink-0 gap-1.5 overflow-x-auto rounded-lg border border-line bg-surface px-2 py-1.5 text-xs xl:flex"
           >
             {moveRows(sans, startTurn).map((row) => (
               <span key={row.number} className="flex shrink-0 items-center gap-1">
@@ -1159,7 +1159,7 @@ export function PlayView() {
           </div>
         )}
         {(endNote || phase !== "idle") && (
-          <p className="hidden w-full max-w-[40rem] shrink-0 px-2 text-xs text-ivory sm:px-0 xl:block">
+          <p className="hidden w-full max-w-[40rem] xl:max-w-none shrink-0 px-2 text-xs text-ivory sm:px-0 xl:block">
             {label}
             {repeatWarn && (
               <span
@@ -1186,7 +1186,7 @@ export function PlayView() {
             On phones and tablets the seats travel with the board as one centred group, so both faces
             sit next to the board instead of drifting to the header and the action row. */}
         <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-center gap-2 xl:justify-start">
-          <div className="flex w-full max-w-[40rem] shrink-0 flex-col gap-1 px-2 sm:px-0">
+          <div className="flex w-full max-w-[40rem] xl:max-w-none shrink-0 flex-col gap-1 px-2 sm:px-0">
             <SeatBar {...topSeat} />
             <MaterialRow
               side={topColor}
@@ -1197,7 +1197,7 @@ export function PlayView() {
             />
           </div>
           {/* The board is square and fitted: 100cqh when the room is taller than wide, 100cqw otherwise, so it never scrolls the page. */}
-          <div className="flex min-h-0 w-full max-w-[40rem] flex-1 items-stretch justify-center gap-1.5 max-xl:aspect-square max-xl:max-h-full max-xl:flex-none">
+          <div className="flex min-h-0 w-full max-w-[40rem] xl:max-w-none flex-1 items-stretch justify-center gap-1.5 max-xl:aspect-square max-xl:max-h-full max-xl:flex-none">
             {analysis && (
               <div className="flex">
                 <EvalBar info={info} stm={viewed.chess.turn()} flipped={orientation === "black"} />
@@ -1226,8 +1226,8 @@ export function PlayView() {
               </div>
             </div>
           </div>
-          {editing && <div className="w-full max-w-[40rem] shrink-0 xl:hidden">{composeBoardTools}</div>}
-          <div className="flex w-full max-w-[40rem] shrink-0 flex-col gap-1 px-2 sm:px-0">
+          {editing && <div className="w-full max-w-[40rem] xl:max-w-none shrink-0 xl:hidden">{composeBoardTools}</div>}
+          <div className="flex w-full max-w-[40rem] xl:max-w-none shrink-0 flex-col gap-1 px-2 sm:px-0">
             <MaterialRow
               side={bottomColor}
               taken={lost[topColor]}
@@ -1295,7 +1295,7 @@ export function PlayView() {
           />
         </div>
         {premoves.length > 0 ? (
-          <div className="flex w-full max-w-[40rem] shrink-0 flex-wrap items-center gap-1.5 px-2 text-xs sm:px-0">
+          <div className="flex w-full max-w-[40rem] xl:max-w-none shrink-0 flex-wrap items-center gap-1.5 px-2 text-xs sm:px-0">
             <span className="text-mist">Queued:</span>
             {premoves.map((move, index) => (
               <span

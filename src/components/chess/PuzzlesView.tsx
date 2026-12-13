@@ -487,18 +487,18 @@ function PuzzleSessionView({
 
   return (
     <div
-      className="flex h-full min-h-0 flex-col gap-2 px-2 pb-2 xl:h-auto xl:min-h-0 xl:grid xl:grid-cols-[minmax(0,1fr)_20rem] xl:gap-4 xl:p-0"
+      className="flex h-full min-h-0 flex-col gap-2 px-2 pb-2 xl:min-h-0 xl:grid xl:h-full xl:grid-cols-[minmax(0,1fr)_20rem] xl:grid-rows-[minmax(0,1fr)] xl:gap-4 xl:p-0"
       data-fen={displayChess?.fen() ?? ""}
     >
       <div className="flex min-h-0 flex-1 flex-col items-center gap-2 xl:gap-3">
-        <div className="flex min-h-0 w-full max-w-[40rem] flex-1 flex-col gap-2 max-lg:justify-center lg:flex-row lg:items-stretch">
+        <div className="flex min-h-0 w-full max-w-[40rem] flex-1 flex-col gap-2 max-lg:justify-center lg:flex-row lg:items-stretch xl:max-w-none">
           <SeatColumn className="shrink-0" top={seatProps(topColor)} bottom={seatProps(flipped ? "b" : "w")} />
           <div className="flex min-h-0 min-w-0 flex-1 items-stretch gap-2 max-lg:aspect-square max-lg:max-h-full max-lg:flex-none">
             {/* Below xl the board is square and fitted to the room, so it never scrolls the page;
                 desktop keeps its natural width-filled size. The eval bar never sits beside the
                 board mid-solve, so its column cannot shift the board either. */}
-            <div className="flex min-h-0 min-w-0 flex-1 items-center justify-center [container-type:size] xl:[container-type:normal]">
-              <div className="aspect-square w-[min(100cqw,100cqh)] xl:aspect-auto xl:w-full">
+            <div className="flex min-h-0 min-w-0 flex-1 items-center justify-center [container-type:size]">
+              <div className="aspect-square w-[min(100cqw,100cqh)]">
                 {displayChess && displayPuzzle && (
                   <Board
                     fen={displayChess.fen()}
@@ -540,7 +540,7 @@ function PuzzleSessionView({
         </div>
         {/* One fixed-height status strip: thinking, miss and solved lines all live here,
             so the board never shifts when one of them appears. */}
-        <div className="scrollbar-hidden flex h-7 w-full max-w-[40rem] shrink-0 items-center overflow-x-auto">
+        <div className="scrollbar-hidden flex h-7 w-full max-w-[40rem] shrink-0 items-center overflow-x-auto xl:max-w-none">
           <div className="mx-auto flex shrink-0 items-center justify-center gap-2 text-sm">
             {statusLine && (
               <p className={cn("shrink-0", reveal?.kind === "wrong" ? "text-danger" : reveal?.kind === "solved" ? "text-ok" : "text-mist")}>
@@ -570,7 +570,7 @@ function PuzzleSessionView({
         )}
       </div>
       {/* Desktop keeps the set panel inline; below xl it only exists in the popup. */}
-      <Panel className="hidden h-[36rem] overflow-y-auto xl:block">{sidePanel}</Panel>
+      <Panel className="hidden min-h-0 overflow-y-auto xl:block">{sidePanel}</Panel>
       {panelOpen && (
         <div
           className="fixed inset-0 z-40 flex items-start justify-center bg-scrim/70 p-2 sm:p-4 xl:hidden"

@@ -628,11 +628,11 @@ function Trainer({ pos, onExit, onNext, onSave }: { pos: EndgamePos; onExit: () 
 
   return (
     <div
-      className="flex h-full min-h-0 flex-col gap-2 px-2 pb-2 xl:h-auto xl:min-h-0 xl:grid xl:grid-cols-[minmax(0,1fr)_20rem] xl:gap-4 xl:p-0"
+      className="flex h-full min-h-0 flex-col gap-2 px-2 pb-2 xl:min-h-0 xl:grid xl:h-full xl:grid-cols-[minmax(0,1fr)_20rem] xl:grid-rows-[minmax(0,1fr)] xl:gap-4 xl:p-0"
       data-fen={played.chess.fen()}
     >
       <div className="flex min-h-0 flex-1 flex-col items-center gap-2 xl:gap-3">
-        <div className="flex min-h-0 w-full max-w-[40rem] flex-1 flex-col gap-2 max-lg:justify-center lg:flex-row lg:items-stretch">
+        <div className="flex min-h-0 w-full max-w-[40rem] flex-1 flex-col gap-2 max-lg:justify-center lg:flex-row lg:items-stretch xl:max-w-none">
           <SeatColumn
             className="shrink-0"
             top={seatProps(topColor)}
@@ -642,8 +642,8 @@ function Trainer({ pos, onExit, onNext, onSave }: { pos: EndgamePos; onExit: () 
             {analysis && <EvalBar info={evalAnalysis.info} stm={turn} flipped={flipped} />}
             {/* Below xl the board is square and fitted to the room, so it never scrolls the page;
                 desktop keeps its natural width-filled size. */}
-            <div className="flex min-h-0 min-w-0 flex-1 items-center justify-center [container-type:size] xl:[container-type:normal]">
-              <div className="aspect-square w-[min(100cqw,100cqh)] xl:aspect-auto xl:w-full">
+            <div className="flex min-h-0 min-w-0 flex-1 items-center justify-center [container-type:size]">
+              <div className="aspect-square w-[min(100cqw,100cqh)]">
                 <Board
                 fen={played.chess.fen()}
                 orientation={flipped ? "black" : "white"}
@@ -678,7 +678,7 @@ function Trainer({ pos, onExit, onNext, onSave }: { pos: EndgamePos; onExit: () 
         </div>
         {/* One fixed-height status strip: the engine's thinking line, errors, notes and queued
             premoves all live here, so the board never shifts when one of them appears. */}
-        <div className="scrollbar-hidden flex h-7 w-full max-w-[40rem] shrink-0 items-center overflow-x-auto">
+        <div className="scrollbar-hidden flex h-7 w-full max-w-[40rem] shrink-0 items-center overflow-x-auto xl:max-w-none">
           <div className="mx-auto flex shrink-0 items-center justify-center gap-2 text-sm">
             {thinking && <p className="shrink-0 text-mist">Stockfish is thinking.</p>}
             {engineError && (
@@ -727,7 +727,7 @@ function Trainer({ pos, onExit, onNext, onSave }: { pos: EndgamePos; onExit: () 
         )}
       </div>
       {/* Desktop keeps the theme card inline; below xl it only exists in the popup. */}
-      <Panel className="hidden h-[36rem] overflow-y-auto xl:block">
+      <Panel className="hidden min-h-0 overflow-y-auto xl:block">
         {themeCard}
       </Panel>
       {themeOpen && (
