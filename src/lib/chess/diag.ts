@@ -28,3 +28,12 @@ export function readDiag(): DiagRow[] {
   restore();
   return rows.slice();
 }
+
+export function clearDiag(): void {
+  rows.length = 0;
+  try {
+    localStorage.removeItem(KEY);
+  } catch {
+    /* storage unavailable */
+  }
+}

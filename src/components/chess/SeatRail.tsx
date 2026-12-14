@@ -45,8 +45,9 @@ function SeatAvatar({ seat, avatar, compact = false }: Pick<SeatChipProps, "seat
 
 /**
  * One seat in the rail beside the board: face over clock, so the column stays narrow enough to sit
- * next to the eval bar. The rating never moves the face: on a wide screen it hangs in the margin,
- * and closer to the edge of the layout it tucks onto the avatar so it is never cut off.
+ * next to the eval bar. The rating badge is tucked onto the avatar at every width — permanently
+ * on the face, never drifting into the margin when the window is resized wider. (Play is exempt:
+ * it uses SeatBar, where the rating sits inline beside the name.)
  */
 export function SeatChip({ seat, name, avatar, clockMs, rating, detail }: SeatChipProps) {
   return (
@@ -55,7 +56,7 @@ export function SeatChip({ seat, name, avatar, clockMs, rating, detail }: SeatCh
         <SeatAvatar seat={seat} name={name} avatar={avatar} />
         {rating && (
           <span
-            className="absolute right-[calc(100%-1.25rem)] top-1/2 -translate-y-1/2 rounded-full border border-line bg-surface px-1 py-px text-[10px] font-medium tabular-nums whitespace-nowrap text-brass min-[1400px]:right-full min-[1400px]:mr-1"
+            className="absolute right-[calc(100%-1.25rem)] top-1/2 -translate-y-1/2 rounded-full border border-line bg-surface px-1 py-px text-[10px] font-medium tabular-nums whitespace-nowrap text-brass"
             aria-label={`${name} rated ${rating}`}
             title={rating === "Max" ? `${name} at full strength` : `${name} playing at ${rating}`}
           >

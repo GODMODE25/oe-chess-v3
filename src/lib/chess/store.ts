@@ -4,7 +4,7 @@ import { OPENINGS } from "@/lib/data/openings";
 import { readCloudSnapshot, writeCloudSnapshot } from "./cloud-sync";
 import { DEFAULT_CAROUSEL, catalogLines } from "./courses";
 import { loadSnapshot, saveSnapshot, type LocalSnapshot } from "./db";
-import { logDiag } from "./diag";
+import { clearDiag, logDiag } from "./diag";
 import {
   authReady,
   onAuthChange,
@@ -166,6 +166,7 @@ export type OeState = {
   signInGoogle: () => Promise<void>;
   signInEmail: (email: string, password: string, register: boolean) => Promise<void>;
   signOutCloud: () => Promise<void>;
+  resetLocalData: () => Promise<void>;
   syncNow: () => Promise<void>;
   restoreCloud: () => Promise<void>;
   importEnvelope: (raw: unknown, mode: "merge" | "replace") => string;
@@ -566,9 +567,84 @@ export const useOe = create<OeState>((set, get) => ({
     }
   },
   signOutCloud: async () => {
+    const state = get();
+    const uid = state.cloudUid || (await authReady())?.uid || "";
+    if (uid && navigator.onLine) {
+      // Flush everything to the cloud first, so signing out never strands unsynced edits on
+      // this device. If the final sync fails (or edits keep landing during it), stay signed
+      // in with the error showing instead of losing the push.
+      for (let attempt = 0; attempt < 3; attempt++) {
+        await get().syncNow();
+        const after = get();
+        if (after.sync.status === "error") return;
+        if (!after.sync.dirty) break;
+        if (attempt === 2) {
+          set({
+            sync: {
+              ...after.sync,
+              lastError: "Changes kept coming in during the final sync, so you are still signed in. Try signing out again.",
+              updatedAt: Date.now(),
+            },
+          });
+          return;
+        }
+      }
+      if (get().sync.status === "error") return;
+    }
     await cloudSignOut().catch(() => undefined);
     set(authSettled(get(), null));
     schedulePersist();
+  },
+  resetLocalData: async () => {
+    if (persistTimer) {
+      clearTimeout(persistTimer);
+      persistTimer = null;
+    }
+    if (autoSyncTimer) {
+      clearTimeout(autoSyncTimer);
+      autoSyncTimer = null;
+    }
+    // Let an in-flight sync finish against the old state, then sign out WITHOUT syncing:
+    // the reset discards this device's copy, and pushing the fresh defaults would merge the
+    // cloud copy back in. The cloud copy itself is left untouched and can be restored later.
+    if (syncPromise) await syncPromise.catch(() => undefined);
+    await cloudSignOut().catch(() => undefined);
+    await persistChain.catch(() => undefined);
+    try {
+      for (const key of Object.keys(localStorage)) {
+        if (key.startsWith("oe-chess")) localStorage.removeItem(key);
+      }
+    } catch {
+      /* storage unavailable */
+    }
+    clearDiag();
+    const at = Date.now();
+    set({
+      nav: "home",
+      profile: { ...defaultProfile(at), deviceId: get().profile.deviceId },
+      settings: defaultSettings(at),
+      games: [],
+      openings: [],
+      reviews: [],
+      endgames: [],
+      attempts: [],
+      puzzleSets: [],
+      puzzleAttempts: [],
+      repertoire: starterRepertoire(at),
+      favorites: { id: "main", ids: [], updatedAt: at },
+      extraTags: { id: "main", map: {}, updatedAt: at },
+      sync: defaultSync(at),
+      queue: [],
+      cloudUid: "",
+      cloudEmail: "",
+      launch: null,
+      drill: null,
+      reviewGameId: null,
+    });
+    await saveSnapshot(snapshotOf(get())).catch((error) => {
+      logDiag("error", error instanceof Error ? error.message : "Could not save the reset database");
+    });
+    logDiag("info", "Local data reset");
   },
   syncNow: () => {
     if (syncPromise) return syncPromise;

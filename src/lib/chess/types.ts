@@ -291,7 +291,7 @@ export type Prefs = {
     side?: "all" | Side;
   };
   /** Which Profile tab to open, so Home can link straight to the dashboard. */
-  profileSection?: "profile" | "stats" | "achievements" | "games" | "sync";
+  profileSection?: "profile" | "stats" | "achievements" | "games" | "sync" | "reset";
 };
 
 export type Settings = {

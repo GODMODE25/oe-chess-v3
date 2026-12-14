@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { assetUrl } from "@/lib/chess/asset-url";
-import { useOe } from "@/lib/chess/store";
+import { exportBackup, useOe } from "@/lib/chess/store";
 import type { SyncStatus } from "@/lib/chess/types";
 import { LibraryView } from "./LibraryView";
 import { AchievementsView } from "./AchievementsView";
@@ -32,6 +32,7 @@ const SECTIONS = [
   { id: "achievements", label: "Achievements" },
   { id: "games", label: "Game history" },
   { id: "sync", label: "Sync" },
+  { id: "reset", label: "Reset" },
 ] as const;
 
 type ProfileSection = (typeof SECTIONS)[number]["id"];
@@ -74,11 +75,15 @@ export function ProfileView() {
   const syncNow = useOe((s) => s.syncNow);
   const restoreCloud = useOe((s) => s.restoreCloud);
   const dismissNotes = useOe((s) => s.dismissNotes);
+  const resetLocalData = useOe((s) => s.resetLocalData);
   const cloudUid = useOe((s) => s.cloudUid);
   const cloudEmail = useOe((s) => s.cloudEmail);
   const [avatarNote, setAvatarNote] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [signingOut, setSigningOut] = useState(false);
+  const [confirmReset, setConfirmReset] = useState(false);
+  const [resetting, setResetting] = useState(false);
 
   async function onAvatar(file: File) {
     if (!file.type.startsWith("image/")) {
@@ -113,6 +118,7 @@ export function ProfileView() {
               aria-pressed={section === item.id}
               onClick={() => {
                 setSection(item.id);
+                setConfirmReset(false);
                 patchPrefs({ profileSection: item.id });
               }}
               className={`h-10 rounded-lg px-3 text-sm transition ${section === item.id ? "bg-brass text-on-accent" : "text-mist hover:bg-surface-2 hover:text-ivory"}`}
@@ -214,9 +220,20 @@ export function ProfileView() {
                         "Signed in, but this account has no email address."
                       )}
                     </p>
+                    <p className="text-xs text-mist">
+                      Signing out syncs this device to the cloud first. If that sync fails,
+                      you stay signed in so nothing is lost.
+                    </p>
                     <div className="flex flex-wrap gap-2">
-                      <Button variant="quiet" onClick={() => void signOutCloud()}>
-                        Sign out
+                      <Button
+                        variant="quiet"
+                        disabled={signingOut}
+                        onClick={() => {
+                          setSigningOut(true);
+                          void signOutCloud().finally(() => setSigningOut(false));
+                        }}
+                      >
+                        {signingOut ? "Syncing & signing out…" : "Sign out"}
                       </Button>
                     </div>
                   </div>
@@ -289,6 +306,75 @@ export function ProfileView() {
                   </div>
                 )}
               </div>
+            </Panel>
+          )}
+          {section === "reset" && (
+            <Panel>
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="text-2xl">Reset OE Chess</h3>
+                <Pill tone="danger">Danger zone</Pill>
+              </div>
+              <p className="mt-2 text-sm text-mist">
+                This permanently deletes everything stored on this device and starts OE Chess
+                from its factory defaults:
+              </p>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-mist">
+                <li>Stats and progress — games, reviews, opening and endgame training, puzzle sets, streaks, and achievements</li>
+                <li>Configurations — settings, board and app themes, and saved preferences</li>
+                <li>Custom content — your own openings, endgame positions, favorites, and tags</li>
+                <li>The local database itself, including its migration backups</li>
+              </ul>
+              <p className="mt-2 text-sm text-mist">
+                You will also be signed out without syncing, so the reset cannot overwrite your
+                cloud copy — a cloud backup, if you have one, stays intact and can be restored
+                after signing back in. The app reloads as soon as the reset finishes.
+              </p>
+              {!confirmReset ? (
+                <div className="mt-4">
+                  <Button variant="danger" onClick={() => setConfirmReset(true)}>
+                    Reset stats, configs &amp; progress…
+                  </Button>
+                </div>
+              ) : (
+                <div className="mt-4 rounded-lg border border-danger/60 bg-danger/10 p-3">
+                  <p className="text-sm font-medium text-danger">
+                    Are you sure? This cannot be undone.
+                  </p>
+                  <p className="mt-1 text-sm text-mist">
+                    Everything on this device will be deleted right away. If you might want any
+                    of it back, export a backup first — after the reset, only a cloud copy made
+                    earlier can bring it back.
+                  </p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    <Button
+                      variant="quiet"
+                      disabled={resetting}
+                      onClick={() => exportBackup()}
+                    >
+                      Export backup first
+                    </Button>
+                    <Button
+                      variant="danger"
+                      disabled={resetting}
+                      onClick={() => {
+                        setResetting(true);
+                        void resetLocalData()
+                          .then(() => window.location.reload())
+                          .catch(() => setResetting(false));
+                      }}
+                    >
+                      {resetting ? "Resetting…" : "Yes, reset everything"}
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      disabled={resetting}
+                      onClick={() => setConfirmReset(false)}
+                    >
+                      Cancel
+                    </Button>
+                  </div>
+                </div>
+              )}
             </Panel>
           )}
         </div>
