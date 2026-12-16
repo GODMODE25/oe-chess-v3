@@ -18,6 +18,8 @@ type BoardProps = {
   arrows?: Arrow[];
   highlights?: string[];
   premoves?: QueuedMove[];
+  /** Square to pre-select on mount or when this value changes (e.g., after opponent reply). */
+  preselect?: string | null;
   coordinates?: boolean;
   theme?: BoardTheme;
   pieceSet?: PieceSet;
@@ -117,6 +119,7 @@ export function Board({
   arrows = [],
   highlights = [],
   premoves = [],
+  preselect = null,
   coordinates = true,
   theme = "walnut",
   pieceSet = "standard",
@@ -138,19 +141,34 @@ export function Board({
   // Pieces are drawn from the placement rather than the Chess instance, because a position being
   // composed has no kings yet and `new Chess` refuses to load one — the board would show nothing.
   const placement = useMemo(() => placementOf(fen), [fen]);
-  const [selected, setSelected] = useState<{ sq: string; color: "w" | "b" } | null>(null);
+  const [selected, setSelected] = useState<{ sq: string; color: "w" | "b"; type: string } | null>(null);
   const [drag, setDrag] = useState<{ from: string; x: number; y: number; type: string; color: "w" | "b" } | null>(null);
   const [pending, setPending] = useState<{ from: string; to: string; premove: boolean; color: "w" | "b" } | null>(null);
   const dragIntent = useRef<{ from: string; to: string } | null>(null);
   const selectedSq = selected?.sq ?? null;
+  const selectedPieceKey = selected ? `${selected.sq}:${selected.type}:${selected.color}` : null;
+  const preselectRef = useRef(preselect);
 
-  // A fresh position keeps the grabbed piece selected while it still stands on its square, so an
-  // opponent reply never cancels the user's selection; only a piece that moved or was captured drops it.
+  // Persist selection through opponent moves: only clear if the exact piece is gone or changed.
+  // An opponent reply never cancels the user's selection unless that specific piece was captured or moved.
   useEffect(() => {
     if (!selected) return;
     const piece = placement.get(selected.sq);
-    if (!piece || piece.color !== selected.color) setSelected(null);
-  }, [fen]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (!piece || piece.type !== selected.type || piece.color !== selected.color) {
+      setSelected(null);
+    }
+  }, [fen, selectedPieceKey]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Apply preselect from parent (e.g., after opponent reply in puzzles)
+  useEffect(() => {
+    if (preselect && preselect !== preselectRef.current) {
+      preselectRef.current = preselect;
+      const piece = placement.get(preselect);
+      if (piece && humanColors?.includes(piece.color)) {
+        setSelected({ sq: preselect, color: piece.color, type: piece.type });
+      }
+    }
+  }, [preselect, placement, humanColors]);
 
   const files = orientation === "white" ? "abcdefgh".split("") : "hgfedcba".split("");
   const ranks = orientation === "white" ? [8, 7, 6, 5, 4, 3, 2, 1] : [1, 2, 3, 4, 5, 6, 7, 8];
@@ -246,18 +264,19 @@ export function Board({
         return;
       }
       const occupant = chess?.get(to as Square);
-      if (occupant && owned(to)) setSelected({ sq: to, color: occupant.color });
+      if (occupant && owned(to)) setSelected({ sq: to, color: occupant.color, type: occupant.type });
       else setSelected(null);
       return;
     }
     if (choices.some((move) => move.promotion)) {
       setPending({ from, to, premove: false, color: piece?.color ?? "w" });
-      setSelected(null);
       return;
     }
     if (piece && piece.color !== chess?.turn() && onPremove) onPremove({ from, to, color: piece.color });
-    else onMove?.(from, to);
-    setSelected(null);
+    else {
+      onMove?.(from, to);
+      if (piece) setSelected({ sq: to, color: piece.color, type: piece.type });
+    }
   }
 
   function onPointerDown(event: PointerEvent, sq: string) {
@@ -277,7 +296,7 @@ export function Board({
         return;
       }
       if (!piece) return;
-      setSelected({ sq, color: piece.color });
+      setSelected({ sq, color: piece.color, type: piece.type });
       setDrag({ from: sq, x: event.clientX, y: event.clientY, type: piece.type, color: piece.color });
       (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
       return;
@@ -287,7 +306,7 @@ export function Board({
     if (selected && selected.sq !== sq && targets.includes(sq as Square)) return;
     const piece = owned(sq);
     if (piece) {
-      setSelected({ sq, color: piece.color });
+      setSelected({ sq, color: piece.color, type: piece.type });
       setDrag({ from: sq, x: event.clientX, y: event.clientY, type: piece.type, color: piece.color });
       (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
     }
@@ -328,7 +347,7 @@ export function Board({
     if (selected && (selected.sq !== sq || premoveChain?.targets.includes(sq))) tryMove(selected.sq, sq);
     else {
       const piece = owned(sq);
-      setSelected(piece ? { sq, color: piece.color } : null);
+      setSelected(piece ? { sq, color: piece.color, type: piece.type } : null);
     }
   }
 
@@ -468,7 +487,10 @@ export function Board({
                 className="h-14 w-14 rounded-lg bg-board-light"
                 onClick={() => {
                   if (pending.premove) onPremove?.({ from: pending.from, to: pending.to, promotion: type, color: pending.color });
-                  else onMove?.(pending.from, pending.to, type);
+                  else {
+                    onMove?.(pending.from, pending.to, type);
+                    setSelected({ sq: pending.to, color: pending.color, type });
+                  }
                   setPending(null);
                 }}
               >
