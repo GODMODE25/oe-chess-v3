@@ -1,6 +1,6 @@
 import { Github, Mail } from "lucide-react";
 import { useState } from "react";
-import { ContactSection, DEVELOPER_CREDENTIALS } from "./ContactSection";
+import { ContactSection } from "./ContactSection";
 import { cn, Panel } from "./ui";
 
 const TABS = [
@@ -134,7 +134,7 @@ export function AboutView() {
             className="inline-flex h-11 items-center gap-2 rounded-lg border border-line bg-surface px-4 text-sm text-mist transition hover:border-brass hover:text-brass"
           >
             <Mail className="h-4 w-4" aria-hidden="true" />
-            <span>Contact {DEVELOPER_CREDENTIALS.name} / Feedback</span>
+            <span>Contact &amp; feedback</span>
           </button>
         )}
       </div>
