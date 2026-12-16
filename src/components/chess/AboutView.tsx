@@ -133,8 +133,7 @@ export function AboutView() {
             onClick={() => setTab("contact")}
             className="inline-flex h-11 items-center gap-2 rounded-lg border border-line bg-surface px-4 text-sm text-mist transition hover:border-brass hover:text-brass"
           >
-            <Mail className="h-4 w-4" aria-hidden="true" />
-            <span>Contact &amp; feedback</span>
+            <Mail className="h-4 w-4" aria-hidden="true" />          
           </button>
         )}
       </div>

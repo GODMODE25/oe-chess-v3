@@ -41,7 +41,7 @@ export function composeBootReadout(dbBooted: boolean, boot: EngineBootSnapshot, 
     return { percent: downloadFloor, indeterminate: false, label: "Engine unavailable", detail: boot.error };
   }
   if (!dbBooted) {
-    return { percent: 0, indeterminate: false, label: "Opening local database", detail: "" };
+    return { percent: 0, indeterminate: false, label: "Opening local database ", detail: "" };
   }
   switch (boot.phase) {
     case "downloading": {
