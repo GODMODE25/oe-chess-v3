@@ -224,6 +224,7 @@ function PuzzleSessionView({
   const [panelOpen, setPanelOpen] = useState(false);
   const [orientationOverride, setOrientationOverride] = useState<Side | null>(null);
   const [nowTick, setNowTick] = useState(() => Date.now());
+  const [preselectSquare, setPreselectSquare] = useState<string | null>(null);
 
   const setStartRef = useRef(session.startedAt);
   const puzzleStartRef = useRef(session.puzzleStartedAt);
@@ -332,6 +333,7 @@ function PuzzleSessionView({
     setReveal(null);
     setSans([]);
     setOrientationOverride(null);
+    setPreselectSquare(null);
     puzzleStartRef.current = Date.now();
     setNowTick(Date.now());
   }
@@ -360,6 +362,7 @@ function PuzzleSessionView({
     if (result.outcome === "correct") {
       playTone(toneFor(captured, movedSan.includes("+") || movedSan.includes("#")));
       setSession(result.session);
+      setPreselectSquare(to); // Preselect the piece at its new square after opponent replies
       setOpponentPending(true);
       later(() => {
         const reply = sanOfUci(puzzle.fen, sansRef.current, result.opponentUci);
@@ -375,6 +378,7 @@ function PuzzleSessionView({
     if (result.outcome === "solved") {
       setSession(result.session);
       setResolved(puzzle);
+      setPreselectSquare(null); // Clear preselect on solve
       playTone("done");
       setReveal({ kind: "solved", puzzle });
       if (result.complete) {
@@ -392,6 +396,7 @@ function PuzzleSessionView({
     const best = sanOfUci(puzzle.fen, sansBefore, result.bestUci);
     setSession(result.session);
     setResolved(puzzle);
+    setPreselectSquare(null); // Clear preselect on wrong move
     playTone("fail");
     setReveal({ kind: "wrong", puzzle, bestUci: result.bestUci, bestSan: best?.san ?? result.bestUci });
     later(advanceFromReveal, 1700);
@@ -512,6 +517,7 @@ function PuzzleSessionView({
                     lastMove={last ? { from: last.from, to: last.to } : null}
                     arrows={reveal?.kind === "wrong" ? [{ from: reveal.bestUci.slice(0, 2), to: reveal.bestUci.slice(2, 4) }] : []}
                     onMove={onMove}
+                    preselect={preselectSquare}
                   />
                 )}
               </div>
