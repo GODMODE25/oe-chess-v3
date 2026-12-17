@@ -149,24 +149,32 @@ export function Board({
   const selectedPieceKey = selected ? `${selected.sq}:${selected.type}:${selected.color}` : null;
   const preselectRef = useRef(preselect);
 
-  // Persist selection through opponent moves: only clear if the exact piece is gone or changed.
-  // An opponent reply never cancels the user's selection unless that specific piece was captured or moved.
+  // Persist selection through user and opponent moves:
+  // - If the selected piece is still at selected.sq, keep it selected.
+  // - If a premove/parent move just moved it (lastMove.from -> lastMove.to), follow it to lastMove.to.
+  // - Only clear if the piece is gone (captured, position reset, or move rejected).
   useEffect(() => {
     if (!selected) return;
     const piece = placement.get(selected.sq);
-    if (!piece || piece.type !== selected.type || piece.color !== selected.color) {
-      setSelected(null);
+    if (piece && piece.type === selected.type && piece.color === selected.color) return;
+    if (lastMove && selected.sq === lastMove.from) {
+      const moved = placement.get(lastMove.to);
+      if (moved && moved.color === selected.color) {
+        setSelected({ sq: lastMove.to, color: moved.color, type: moved.type });
+        return;
+      }
     }
+    setSelected(null);
   }, [fen, selectedPieceKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Apply preselect from parent (e.g., after opponent reply in puzzles)
   useEffect(() => {
-    if (preselect && preselect !== preselectRef.current) {
-      preselectRef.current = preselect;
-      const piece = placement.get(preselect);
-      if (piece && humanColors?.includes(piece.color)) {
-        setSelected({ sq: preselect, color: piece.color, type: piece.type });
-      }
+    if (preselect === preselectRef.current) return;
+    preselectRef.current = preselect;
+    if (!preselect) return;
+    const piece = placement.get(preselect);
+    if (piece && (!humanColors || humanColors.includes(piece.color))) {
+      setSelected({ sq: preselect, color: piece.color, type: piece.type });
     }
   }, [preselect, placement, humanColors]);
 
@@ -337,11 +345,11 @@ export function Board({
   function onClickSquare(sq: string) {
     if (!interactive || drag) return;
     if (edit) return; // placement already happened on pointer down, and the release echo must not move anything
-    // Releasing a drag also fires a click on the square under the pointer. A queued premove leaves
-    // the piece selected, so that echo would queue the same intent twice; the move already happened.
+    // Releasing a drag also fires a click on the source or destination square (especially with
+    // pointer capture). Ignore that trailing click so it never cancels or re-runs the move.
     const echoed = dragIntent.current;
     dragIntent.current = null;
-    if (echoed && selectedSq === echoed.from && sq === echoed.to) return;
+    if (echoed) return;
     // A click on the grabbed piece usually just re-arms it, but once a chain is queued the piece's own
     // square is a real destination — the step back is the move the queue would leave it facing.
     if (selected && (selected.sq !== sq || premoveChain?.targets.includes(sq))) tryMove(selected.sq, sq);

@@ -6,6 +6,7 @@ import { useEngineBoot } from "@/lib/chess/use-engine-boot";
 import { useOe } from "@/lib/chess/store";
 import { isValidShellArt, type NavId, type SyncStatus } from "@/lib/chess/types";
 import { AboutView } from "./AboutView";
+import { AchievementCelebration } from "./AchievementCelebration";
 import { EndgamesView } from "./EndgamesView";
 import { LandingView } from "./LandingView";
 import { OpeningsView } from "./OpeningsView";
@@ -255,6 +256,7 @@ export function Shell() {
           <span>{STATUS[sync.status]}</span>
         </footer>
       </div>
+      <AchievementCelebration />
     </div>
   );
 }

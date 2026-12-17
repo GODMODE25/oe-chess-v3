@@ -344,6 +344,7 @@ export function OpeningSession({
                   fen={shown.chess.fen()}
                   orientation={course.side === "w" ? "white" : "black"}
                   interactive={studentTurn}
+                  humanColors={[course.side]}
                   lastMove={lastMoveOf(shown.chess)}
                   coordinates={settings.coordinates}
                   theme={settings.boardTheme}

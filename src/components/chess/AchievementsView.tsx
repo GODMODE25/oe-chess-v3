@@ -13,26 +13,24 @@ import {
   Trophy,
   Zap,
 } from "lucide-react";
+import { computeAchievements, type AchievementIconId } from "@/lib/chess/achievements";
 import { useOe } from "@/lib/chess/store";
-import type { SavedGame } from "@/lib/chess/types";
 import { Panel, Pill, cn } from "./ui";
 
-type Achievement = {
-  id: string;
-  title: string;
-  description: string;
-  icon: typeof Trophy;
-  progress: number;
-  goal: number;
-  beta?: boolean;
+export const ACHIEVEMENT_ICONS: Record<AchievementIconId, typeof Trophy> = {
+  book: BookOpen,
+  crown: Crown,
+  crosshair: Crosshair,
+  flame: Flame,
+  layers: Layers,
+  puzzle: Puzzle,
+  repeat: Repeat,
+  sparkles: Sparkles,
+  swords: Swords,
+  target: Target,
+  trophy: Trophy,
+  zap: Zap,
 };
-
-function humanWon(game: SavedGame): boolean {
-  if (!game.finished) return false;
-  if (game.playerColor === "w") return game.result === "1-0";
-  if (game.playerColor === "b") return game.result === "0-1";
-  return false;
-}
 
 export function AchievementsView() {
   const profile = useOe((s) => s.profile);
@@ -41,211 +39,19 @@ export function AchievementsView() {
   const attempts = useOe((s) => s.attempts);
   const puzzleSets = useOe((s) => s.puzzleSets);
 
-  const stats = useMemo(() => {
-    const games = allGames.filter((game) => !game.deleted);
-    const finished = games.filter((game) => game.finished);
-    const wins = finished.filter(humanWon);
-    const reviewed = games.filter((game) => game.review);
-    const bestAccuracy = reviewed.reduce((best, game) => {
-      const side =
-        game.playerColor === "w" ? game.review?.w : game.playerColor === "b" ? game.review?.b : undefined;
-      return side ? Math.max(best, side.accuracy) : best;
-    }, 0);
-    const solvedEndgames = new Set(
-      attempts.filter((attempt) => attempt.success === true).map((attempt) => attempt.endgameId),
-    );
-    const masteredLines = reviews.filter((review) => review.status === "mastered").length;
-    const bankedPuzzleSets = puzzleSets.filter((row) => row.cycles > 0);
+  const achievements = useMemo(
+    () =>
+      computeAchievements({
+        profile,
+        games: allGames,
+        reviews,
+        attempts,
+        puzzleSets,
+      }),
+    [allGames, reviews, attempts, profile, puzzleSets],
+  );
 
-    return {
-      games: games.length,
-      wins: wins.length,
-      maxEloWin: wins.filter((game) => game.engineElo === "max").length,
-      reviewed: reviewed.length,
-      bestAccuracy,
-      solvedEndgames: solvedEndgames.size,
-      masteredLines,
-      bestStreak: profile.bestStreak,
-      puzzlesSolved: puzzleSets.reduce((sum, row) => sum + row.solvedTotal, 0),
-      puzzleSetsBanked: bankedPuzzleSets.length,
-      flawlessPuzzleCycles: puzzleSets.reduce((sum, row) => sum + row.flawlessCycles, 0),
-      puzzleDifficultiesCovered: new Set(bankedPuzzleSets.map((row) => row.difficulty)).size,
-      puzzleCategoriesCovered: new Set(bankedPuzzleSets.map((row) => row.category)).size,
-    };
-  }, [allGames, reviews, attempts, profile.bestStreak, puzzleSets]);
-
-  const achievements: Achievement[] = [
-    {
-      id: "first-game",
-      title: "First move",
-      description: "Play your first game.",
-      icon: Swords,
-      progress: stats.games,
-      goal: 1,
-    },
-    {
-      id: "ten-games",
-      title: "Club player",
-      description: "Play 10 games.",
-      icon: Trophy,
-      progress: stats.games,
-      goal: 10,
-    },
-    {
-      id: "fifty-games",
-      title: "Seasoned",
-      description: "Play 50 games.",
-      icon: Crown,
-      progress: stats.games,
-      goal: 50,
-    },
-    {
-      id: "first-win",
-      title: "First win",
-      description: "Win a finished game.",
-      icon: Sparkles,
-      progress: stats.wins,
-      goal: 1,
-    },
-    {
-      id: "giant-slayer",
-      title: "Giant slayer",
-      description: "Beat Stockfish at maximum strength.",
-      icon: Crosshair,
-      progress: stats.maxEloWin,
-      goal: 1,
-    },
-    {
-      id: "first-review",
-      title: "Under the microscope",
-      description: "Analyze a game with the engine.",
-      icon: Target,
-      progress: stats.reviewed,
-      goal: 1,
-    },
-    {
-      id: "sharp-shooter",
-      title: "Sharpshooter",
-      description: "Score 90% accuracy in an analyzed game.",
-      icon: Target,
-      progress: Math.min(100, Math.round(stats.bestAccuracy)),
-      goal: 90,
-    },
-    {
-      id: "first-endgame",
-      title: "Endgame apprentice",
-      description: "Solve an endgame drill.",
-      icon: Puzzle,
-      progress: stats.solvedEndgames,
-      goal: 1,
-    },
-    {
-      id: "ten-endgames",
-      title: "Endgame master",
-      description: "Solve 10 different endgame positions.",
-      icon: Puzzle,
-      progress: stats.solvedEndgames,
-      goal: 10,
-    },
-    {
-      id: "first-line",
-      title: "Line learned",
-      description: "Master an opening line.",
-      icon: BookOpen,
-      progress: stats.masteredLines,
-      goal: 1,
-    },
-    {
-      id: "ten-lines",
-      title: "Repertoire builder",
-      description: "Master 10 opening lines.",
-      icon: BookOpen,
-      progress: stats.masteredLines,
-      goal: 10,
-    },
-    {
-      id: "week-streak",
-      title: "Week warrior",
-      description: "Train on seven days in a row.",
-      icon: Flame,
-      progress: stats.bestStreak,
-      goal: 7,
-    },
-    {
-      id: "first-puzzle-set",
-      title: "First set banked",
-      description: "Finish a Woodpecker puzzle set of 100.",
-      icon: Puzzle,
-      progress: stats.puzzleSetsBanked,
-      goal: 1,
-      beta: true,
-    },
-    {
-      id: "hundred-puzzles",
-      title: "Century solver",
-      description: "Solve 100 puzzles across your sets.",
-      icon: Zap,
-      progress: stats.puzzlesSolved,
-      goal: 100,
-      beta: true,
-    },
-    {
-      id: "thousand-puzzles",
-      title: "Thousand tactics",
-      description: "Solve 1,000 puzzles across your sets.",
-      icon: Zap,
-      progress: stats.puzzlesSolved,
-      goal: 1000,
-      beta: true,
-    },
-    {
-      id: "ten-puzzle-sets",
-      title: "Set racer",
-      description: "Bank 10 puzzle sets.",
-      icon: Repeat,
-      progress: stats.puzzleSetsBanked,
-      goal: 10,
-      beta: true,
-    },
-    {
-      id: "flawless-set",
-      title: "Flawless run",
-      description: "Complete a puzzle set with no misses.",
-      icon: Sparkles,
-      progress: stats.flawlessPuzzleCycles,
-      goal: 1,
-      beta: true,
-    },
-    {
-      id: "five-flawless",
-      title: "Untouchable",
-      description: "Complete 5 puzzle sets with no misses.",
-      icon: Crown,
-      progress: stats.flawlessPuzzleCycles,
-      goal: 5,
-      beta: true,
-    },
-    {
-      id: "all-puzzle-difficulties",
-      title: "Every gear",
-      description: "Bank a puzzle set at Easy, Normal, and Hard.",
-      icon: Layers,
-      progress: stats.puzzleDifficultiesCovered,
-      goal: 3,
-      beta: true,
-    },
-    {
-      id: "motif-hunter",
-      title: "Motif hunter",
-      description: "Bank puzzle sets in 10 different motifs.",
-      icon: Crosshair,
-      progress: stats.puzzleCategoriesCovered,
-      goal: 10,
-      beta: true,
-    },
-  ];
-
-  const unlocked = achievements.filter((row) => row.progress >= row.goal).length;
+  const unlocked = achievements.filter((row) => row.unlocked).length;
   const completion = achievements.length ? (unlocked / achievements.length) * 100 : 0;
 
   return (
@@ -286,9 +92,9 @@ export function AchievementsView() {
 
       <div className="grid gap-3 sm:grid-cols-2">
         {achievements.map((row) => {
-          const done = row.progress >= row.goal;
+          const done = row.unlocked;
           const percent = row.goal ? Math.min(100, Math.round((row.progress / row.goal) * 100)) : 0;
-          const Icon = row.icon;
+          const Icon = ACHIEVEMENT_ICONS[row.icon];
           return (
             <Panel
               key={row.id}
