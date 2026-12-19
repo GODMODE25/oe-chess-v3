@@ -9,7 +9,7 @@ import {
   signOut,
   type User,
 } from "firebase/auth";
-import { getFirestore } from "firebase/firestore";
+import { initializeFirestore, type Firestore } from "firebase/firestore";
 
 /**
  * The `oe-chess` Firebase project holds OE Chess accounts and progress. A web `apiKey`
@@ -26,6 +26,7 @@ const FIREBASE_CONFIG = {
 };
 
 let app: FirebaseApp | null = null;
+let db: Firestore | null = null;
 
 /**
  * Lazily created because routes render on the server too; `getAuth` only belongs in
@@ -36,8 +37,13 @@ function firebaseApp(): FirebaseApp {
   return app;
 }
 
-export function firestoreDb() {
-  return getFirestore(firebaseApp());
+export function firestoreDb(): Firestore {
+  if (!db) {
+    // Auto-detect long polling so strict proxies, VPNs, or mobile NATs that stall
+    // Firestore's default WebChannel stream still complete reads and writes reliably.
+    db = initializeFirestore(firebaseApp(), { experimentalAutoDetectLongPolling: true });
+  }
+  return db;
 }
 
 const authClient = () => getAuth(firebaseApp());
