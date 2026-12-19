@@ -11,7 +11,7 @@ import {
 import { Chess } from "chess.js";
 import { useEffect, useMemo, useRef, useState, type ButtonHTMLAttributes } from "react";
 import { PUZZLE_SETS, type PuzzleSetMeta } from "@/lib/data/puzzle-index";
-import { playTone } from "@/lib/chess/sound";
+import { playTone, toneForSan } from "@/lib/chess/sound";
 import { useOe } from "@/lib/chess/store";
 import {
   applyUserMove,
@@ -82,10 +82,6 @@ function sanOfUci(fen: string, sans: string[], uci: string) {
   } catch {
     return null;
   }
-}
-
-function toneFor(captured: boolean, check: boolean) {
-  return check ? "check" : captured ? "capture" : "move";
 }
 
 export function PuzzlesView() {
@@ -343,11 +339,9 @@ function PuzzleSessionView({
     const puzzle = livePuzzle;
     const chessNow = chessAfter(puzzle.fen, sansRef.current);
     let movedSan: string;
-    let captured: boolean;
     try {
       const moved = chessNow.move({ from, to, promotion: promotion as "q" | "r" | "b" | "n" | undefined });
       movedSan = moved.san;
-      captured = Boolean(moved.captured);
     } catch {
       return;
     }
@@ -360,7 +354,7 @@ function PuzzleSessionView({
     sansRef.current = playedWithUser;
 
     if (result.outcome === "correct") {
-      playTone(toneFor(captured, movedSan.includes("+") || movedSan.includes("#")));
+      playTone(toneForSan(movedSan));
       setSession(result.session);
       setPreselectSquare(to); // Preselect the piece at its new square after opponent replies
       setOpponentPending(true);
@@ -368,7 +362,7 @@ function PuzzleSessionView({
         const reply = sanOfUci(puzzle.fen, sansRef.current, result.opponentUci);
         if (reply) {
           setSans((prev) => [...prev, reply.san]);
-          playTone(toneFor(reply.captured, reply.check));
+          playTone(toneForSan(reply.san));
         }
         setOpponentPending(false);
       }, 450);

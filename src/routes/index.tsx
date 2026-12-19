@@ -6,6 +6,7 @@ import { assetUrl } from "@/lib/chess/asset-url";
 import { useAppThemeSync } from "@/lib/chess/use-app-theme";
 import { useEngineBoot, useEngineBootReadout } from "@/lib/chess/use-engine-boot";
 import { getEngine } from "@/lib/chess/engine";
+import { setSoundEnabled } from "@/lib/chess/sound";
 import { bootStore, useOe } from "@/lib/chess/store";
 
 export const Route = createFileRoute("/")({ component: Home });
@@ -19,11 +20,15 @@ const SPLASH_DEADLINE_MS = 3000;
 
 function Home() {
   const booted = useOe((s) => s.booted);
+  const sound = useOe((s) => s.settings.sound);
   const engine = useEngineBoot();
   const readout = useEngineBootReadout(booted);
   useAppThemeSync();
   const [mounted, setMounted] = useState(false);
   const [pastDeadline, setPastDeadline] = useState(false);
+
+  // One place for the sound switch: puzzles, endgames and review obey it, not only Play.
+  useEffect(() => setSoundEnabled(sound), [sound]);
 
   useEffect(() => {
     setMounted(true);

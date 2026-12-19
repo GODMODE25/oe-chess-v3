@@ -47,7 +47,7 @@ import {
   statusOf,
   timeoutResult,
 } from "@/lib/chess/rules";
-import { playTone, setSoundEnabled } from "@/lib/chess/sound";
+import { playTone, toneForSan } from "@/lib/chess/sound";
 import { useOe } from "@/lib/chess/store";
 import type { EngineInfo, PieceSet, Prefs, SavedGame, Side } from "@/lib/chess/types";
 import { Board, type EditTool } from "./Board";
@@ -324,8 +324,6 @@ export function PlayView() {
   );
   const graphPly = cursor ?? sans.length;
 
-  useEffect(() => setSoundEnabled(settings.sound), [settings.sound]);
-
   // The moves marquee lives above the board; keep the newest ply in view as the game runs on.
   useEffect(() => {
     const el = marqueeRef.current;
@@ -447,7 +445,8 @@ export function PlayView() {
         setSans(next);
         setCursor(null);
         awardIncrement(engineColor);
-        playTone("move");
+        // Stockfish's move gets the same cue as a human's: its captures and checks were silent.
+        playTone(toneForSan(next[next.length - 1] ?? ""));
       })
       .catch((error: unknown) => {
         if (!cancel) setEngineError(error instanceof Error ? error.message : "Engine error");
@@ -477,9 +476,11 @@ export function PlayView() {
     if (status.over && result === "*") {
       setResult(status.result);
       setFinished(true);
-      playTone(status.result === "1/2-1/2" ? "done" : "check");
+      // A mating move already rang out with its check cue; draws and the rest need their own.
+      if (status.result === "1/2-1/2") playTone("done");
+      else if (!(sans[sans.length - 1] ?? "").endsWith("#")) playTone("check");
     }
-  }, [status.over, status.result, result]);
+  }, [status.over, status.result, result, sans]);
 
   useEffect(() => {
     if (!over) setEndNotice(false);
@@ -548,7 +549,7 @@ export function PlayView() {
     awardIncrement(moved.color);
     setSans((rows) => [...rows, moved.san]);
     setCursor(null);
-    playTone(moved.captured ? "capture" : "move");
+    playTone(toneForSan(moved.san));
     return true;
   }
 

@@ -14,7 +14,7 @@ import { judgeEndgame } from "@/lib/chess/endgame-result";
 import { getEngine } from "@/lib/chess/engine";
 import { dequeuePremove, dropAnsweredPremove, enqueuePremove, premoveLabel, type QueuedMove } from "@/lib/chess/premove";
 import { applyUciMove, fenOk, replay } from "@/lib/chess/rules";
-import { playTone } from "@/lib/chess/sound";
+import { playTone, toneForSan } from "@/lib/chess/sound";
 import { allEndgames, useOe } from "@/lib/chess/store";
 import type { Difficulty, EndgameAttempt, EndgamePos, Prefs, PieceGroup, Side } from "@/lib/chess/types";
 import { Board } from "./Board";
@@ -454,7 +454,7 @@ function Trainer({ pos, onExit, onNext, onSave }: { pos: EndgamePos; onExit: () 
         tries.current = 0;
         setEngineError("");
         setSans(next);
-        playTone("move");
+        playTone(toneForSan(next[next.length - 1] ?? ""));
       })
       .catch((error: unknown) => {
         if (cancel) return;
@@ -479,7 +479,7 @@ function Trainer({ pos, onExit, onNext, onSave }: { pos: EndgamePos; onExit: () 
       const moved = played.chess.move({ from, to, promotion: promotion as "q" | "r" | "b" | "n" | undefined });
       setSans((rows) => [...rows, moved.san]);
       setArrow([]);
-      playTone(moved.captured ? "capture" : "move");
+      playTone(toneForSan(moved.san));
       return true;
     } catch {
       return false;

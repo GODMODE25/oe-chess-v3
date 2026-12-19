@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { assetUrl } from "@/lib/chess/asset-url";
 import { readDiag } from "@/lib/chess/diag";
+import { playTone, setSoundEnabled } from "@/lib/chess/sound";
 import { exportBackup, useOe } from "@/lib/chess/store";
 import { APP_THEME_LABELS, PIECE_SET_LABELS, SHELL_ART_PRESETS } from "@/lib/chess/types";
 import type { AppTheme, BoardTheme, PieceSet } from "@/lib/chess/types";
@@ -199,7 +200,15 @@ export function SettingsView() {
                 </Button>
                 <Button
                   variant={settings.sound ? "primary" : "quiet"}
-                  onClick={() => patchSettings({ sound: !settings.sound })}
+                  onClick={() => {
+                    const next = !settings.sound;
+                    patchSettings({ sound: next });
+                    if (next) {
+                      // Turning sound on answers with the move cue so the choice is audible at once.
+                      setSoundEnabled(true);
+                      playTone("move");
+                    }
+                  }}
                 >
                   Sound
                 </Button>
