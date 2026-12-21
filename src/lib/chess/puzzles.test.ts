@@ -79,6 +79,36 @@ describe("puzzle session", () => {
     assert.equal(puzzleNumber(wrong.session, "a"), 1);
   });
 
+  it("accepts a different legal move that checkmates with another piece", () => {
+    const matePuzzle = puzzle("mate", ["g6g7"], {
+      fen: "7k/8/5KQ1/8/8/8/8/R7 w - - 0 1",
+    });
+    const session = createPuzzleSession("s", [matePuzzle], 0);
+
+    const result = applyUserMove(session, "a1h1", 50);
+
+    assert.equal(result.outcome, "solved");
+    if (result.outcome !== "solved") return;
+    assert.equal(result.complete, true);
+    assert.equal(result.session.solvedCount, 1);
+    assert.equal(result.session.misses, 0);
+    assert.deepEqual(result.session.queue, []);
+  });
+
+  it("still counts a legal non-mating alternative as wrong", () => {
+    const matePuzzle = puzzle("mate", ["g6g7"], {
+      fen: "7k/8/5KQ1/8/8/8/8/R7 w - - 0 1",
+    });
+    const session = createPuzzleSession("s", [matePuzzle], 0);
+
+    const result = applyUserMove(session, "a1a2", 50);
+
+    assert.equal(result.outcome, "wrong");
+    if (result.outcome !== "wrong") return;
+    assert.equal(result.session.misses, 1);
+    assert.deepEqual(result.session.queue, ["mate"]);
+  });
+
   it("a missed puzzle must still be solved before the set completes", () => {
     let session = createPuzzleSession("s", [puzzle("a", ["a1a2"]), puzzle("b", ["b1b2"])], 0);
     session = applyUserMove(session, "a1a3", 10).session; // miss a

@@ -1,3 +1,4 @@
+import { Chess } from "chess.js";
 import type { Puzzle } from "./types";
 
 /**
@@ -70,6 +71,27 @@ export function puzzleNumber(session: PuzzleSession, puzzleId: string): number {
   return session.puzzles.findIndex((puzzle) => puzzle.id === puzzleId) + 1;
 }
 
+function deliversCheckmate(puzzle: Puzzle, played: string[], uci: string): boolean {
+  const chess = new Chess(puzzle.fen);
+  for (const move of played) {
+    chess.move({
+      from: move.slice(0, 2),
+      to: move.slice(2, 4),
+      promotion: move[4] as "q" | "r" | "b" | "n" | undefined,
+    });
+  }
+  try {
+    chess.move({
+      from: uci.slice(0, 2),
+      to: uci.slice(2, 4),
+      promotion: uci[4] as "q" | "r" | "b" | "n" | undefined,
+    });
+    return chess.isCheckmate();
+  } catch {
+    return false;
+  }
+}
+
 export function applyUserMove(session: PuzzleSession, uci: string, now: number): ApplyUserMoveResult {
   const puzzle = currentPuzzle(session);
   if (!puzzle || session.status !== "playing") return { outcome: "ignored", session };
@@ -78,6 +100,20 @@ export function applyUserMove(session: PuzzleSession, uci: string, now: number):
   const playedUci = uci.toLowerCase();
 
   if (playedUci !== expected.toLowerCase()) {
+    if (deliversCheckmate(puzzle, session.played, playedUci)) {
+      const queue = session.queue.slice(1);
+      const next: PuzzleSession = {
+        ...session,
+        queue,
+        ply: 0,
+        played: [],
+        solvedCount: session.solvedCount + 1,
+        status: queue.length ? "playing" : "complete",
+        puzzleStartedAt: now,
+      };
+      return { outcome: "solved", session: next, puzzle, complete: queue.length === 0 };
+    }
+
     const rest = session.queue.slice(1);
     const next: PuzzleSession = {
       ...session,
