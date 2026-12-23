@@ -11,6 +11,7 @@ import {
 import { Chess } from "chess.js";
 import { useEffect, useMemo, useRef, useState, type ButtonHTMLAttributes } from "react";
 import { PUZZLE_SETS, type PuzzleSetMeta } from "@/lib/data/puzzle-index";
+import { PUZZLES_OPENING } from "@/lib/data/puzzles-opening";
 import { playTone, toneForSan } from "@/lib/chess/sound";
 import { useOe } from "@/lib/chess/store";
 import {
@@ -52,9 +53,9 @@ function ActionButton({
 }
 
 const LOADERS: Record<PuzzleDifficulty, () => Promise<Puzzle[]>> = {
-  easy: () => import("@/lib/data/puzzles-easy").then((mod) => mod.PUZZLES_EASY),
-  normal: () => import("@/lib/data/puzzles-normal").then((mod) => mod.PUZZLES_NORMAL),
-  hard: () => import("@/lib/data/puzzles-hard").then((mod) => mod.PUZZLES_HARD),
+  easy: () => import("@/lib/data/puzzles-easy").then((mod) => [...mod.PUZZLES_EASY, ...PUZZLES_OPENING.easy]),
+  normal: () => import("@/lib/data/puzzles-normal").then((mod) => [...mod.PUZZLES_NORMAL, ...PUZZLES_OPENING.normal]),
+  hard: () => import("@/lib/data/puzzles-hard").then((mod) => [...mod.PUZZLES_HARD, ...PUZZLES_OPENING.hard]),
 };
 
 function clockText(ms: number) {
@@ -133,7 +134,8 @@ export function PuzzlesView() {
               </div>
               <p className="mt-1 max-w-xl text-sm text-mist">
                 Woodpecker sets: 100 puzzles in one motif against the clock. Miss one and it comes back at the end of the
-                queue — finish the set, then race yourself for a cleaner, faster run.
+                queue — finish the set, then race yourself for a cleaner, faster run. Opening drills trace lines across
+                files, ranks and squares from the first moves.
               </p>
             </div>
             <div className="flex gap-2" role="tablist" aria-label="Puzzle difficulty">

@@ -110,6 +110,7 @@ export type PuzzleDifficulty = "easy" | "normal" | "hard";
  * Lichess snapshot are dropped there and must not appear here.
  */
 export type PuzzleCategory =
+  | "opening"
   | "diagonal-mate"
   | "vertical-mate"
   | "mate-in-1"
