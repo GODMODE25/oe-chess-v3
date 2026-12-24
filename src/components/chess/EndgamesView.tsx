@@ -120,6 +120,7 @@ export function EndgamesView() {
   const [activeId, setActiveId] = useState<string | null>(null);
   const [draftFen, setDraftFen] = useState("");
   const [draftTitle, setDraftTitle] = useState("");
+  const [subtypeFilter, setSubtypeFilter] = useState("all");
 
   // The shelf is a drill-down — piece group, then difficulty — and the two lists below it stay filterable.
   const prefs = settings.prefs ?? NO_PREFS;
@@ -167,7 +168,10 @@ export function EndgamesView() {
   const setRank = (next: Difficulty) => patchPrefs({ endgameFilters: { ...filters, difficulty: next } });
   const backToGroup = () => patchPrefs({ endgameFilters: { ...filters, difficulty: "all" } });
 
-  const slice = group ? positions.filter((pos) => groupOf(pos) === group.key && (!rank || pos.difficulty === rank)) : positions;
+  const groupSubtypes = group
+    ? [...new Set(positions.filter((pos) => groupOf(pos) === group.key).map((pos) => pos.subtype).filter((value): value is string => Boolean(value)))].sort()
+    : [];
+  const slice = group ? positions.filter((pos) => groupOf(pos) === group.key && (!rank || pos.difficulty === rank) && (subtypeFilter === "all" || pos.subtype === subtypeFilter)) : positions;
   const filtered = slice.filter((pos) => {
     if (side !== "all" && pos.userSide !== side) return false;
     const row = stats.get(pos.id);
@@ -270,6 +274,12 @@ export function EndgamesView() {
                 onChange={setStatus}
                 options={[{ value: "all", label: "All" }, { value: "new", label: "New" }, { value: "solved", label: "Solved" }, { value: "failed", label: "Failed" }]}
               />
+              <MenuSelect
+                label="Named family"
+                value={subtypeFilter}
+                onChange={setSubtypeFilter}
+                options={[{ value: "all", label: "All named families" }, ...groupSubtypes.map((value) => ({ value, label: value.replaceAll("-", " ") }))]}
+              />
             </div>
           </Panel>
           <div className="grid gap-2 md:grid-cols-2">
@@ -281,7 +291,7 @@ export function EndgamesView() {
                     <h2 className="text-lg">{pos.title}</h2>
                     <Pill tone={pos.difficulty === "beginner" ? "ok" : "brass"}>{pos.difficulty}</Pill>
                   </div>
-                  <p className="mt-1 text-sm text-mist">{pos.category} · you play {pos.userSide === "w" ? "White" : "Black"} · {pos.objective === "win" ? "find the winning move" : pos.objective}</p>
+                  <p className="mt-1 text-sm text-mist">{pos.category} · {pos.subtype?.replaceAll("-", " ")} · you play {pos.userSide === "w" ? "White" : "Black"} · {pos.objective === "win" ? "find the winning move" : pos.objective}</p>
                   {pos.sourceRating != null && <p className="mt-1 text-xs text-mist">Lichess rating {pos.sourceRating}{pos.themes?.length ? ` · ${pos.themes.slice(0, 2).join(", ")}` : ""}</p>}
                   <p className="mt-2 text-xs text-mist">{(row?.wins ?? 0) > 0 ? "Solved" : row ? "Not solved yet" : "Not tried"}{pos.mateIn ? ` · mate in ${pos.mateIn}` : ""}</p>
                 </button>
@@ -296,6 +306,13 @@ export function EndgamesView() {
             <Button variant="quiet" onClick={() => setGroup("all")}>Back to endgames</Button>
             <h2 className="mt-2 text-2xl">{GROUP_LABEL[group.key]}</h2>
             <p className="mt-1 text-sm text-mist">{GROUP_HINT[group.key]}</p>
+            <div className="mt-3 flex flex-wrap gap-2" aria-label="Named endgame families">
+              {groupSubtypes.slice(0, 12).map((value) => (
+                <button key={value} type="button" className={cn("rounded-full border px-2.5 py-1 text-xs capitalize", subtypeFilter === value ? "border-brass text-brass" : "border-line text-mist hover:text-ivory")} onClick={() => setSubtypeFilter(subtypeFilter === value ? "all" : value)}>
+                  {value.replaceAll("-", " ")}
+                </button>
+              ))}
+            </div>
             <div className="mt-3">
               <Meter value={pct(group.solved, group.total)} label="Solved" detail={`${group.solved} of ${group.total} banked · ${group.tried} tried`} />
             </div>
@@ -319,7 +336,7 @@ export function EndgamesView() {
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
                 <h2 className="text-2xl">Endgames</h2>
-                <p className="mt-1 text-sm text-mist">A 500-position curriculum: named Lucena, Philidor, opposition, and key-square lessons plus varied practical Lichess endgames across every major material family.</p>
+                <p className="mt-1 text-sm text-mist">A 604-position source-backed curriculum: named Lucena, Philidor, Vancura, opposition, bishop-and-knight, two-bishop, queen-versus-bishop/knight/rook, and practical Lichess endgames across every major material family.</p>
               </div>
             </div>
             <div className="mt-3">

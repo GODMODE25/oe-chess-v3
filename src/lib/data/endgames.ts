@@ -1,6 +1,6 @@
 import type { EndgamePos } from "../chess/types";
 
-/** Curated technique lessons plus a balanced, CC0 Lichess endgame puzzle bank. */
+/** Comprehensive named-technique, tablebase-oriented, and practical Lichess endgame curriculum. */
 export const ENDGAMES: EndgamePos[] = [
   {
     "id": "source-rook-001",
@@ -36,7 +36,9 @@ export const ENDGAMES: EndgamePos[] = [
     "source": "builtin",
     "sourceUrl": "https://lichess.org/study/pqUSUw8Y/tAcIEIbG",
     "sourceName": "Lichess Practice · Basic Rook Endgames",
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "lucena"
   },
   {
     "id": "source-rook-002",
@@ -55,7 +57,9 @@ export const ENDGAMES: EndgamePos[] = [
     "source": "builtin",
     "sourceUrl": "https://lichess.org/study/pqUSUw8Y/hg6wz0gX",
     "sourceName": "Lichess Practice · Basic Rook Endgames",
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "lucena"
   },
   {
     "id": "source-rook-003",
@@ -74,7 +78,9 @@ export const ENDGAMES: EndgamePos[] = [
     "source": "builtin",
     "sourceUrl": "https://lichess.org/study/pqUSUw8Y/x7ABY4Aj",
     "sourceName": "Lichess Practice · Basic Rook Endgames",
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "lucena"
   },
   {
     "id": "source-rook-004",
@@ -93,7 +99,9 @@ export const ENDGAMES: EndgamePos[] = [
     "source": "builtin",
     "sourceUrl": "https://lichess.org/study/pqUSUw8Y/ObmMRqmS",
     "sourceName": "Lichess Practice · Basic Rook Endgames",
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "lucena"
   },
   {
     "id": "source-rook-005",
@@ -112,7 +120,9 @@ export const ENDGAMES: EndgamePos[] = [
     "source": "builtin",
     "sourceUrl": "https://lichess.org/study/pqUSUw8Y/CvqYotss",
     "sourceName": "Lichess Practice · Basic Rook Endgames",
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "philidor"
   },
   {
     "id": "source-rook-006",
@@ -131,7 +141,9 @@ export const ENDGAMES: EndgamePos[] = [
     "source": "builtin",
     "sourceUrl": "https://lichess.org/study/pqUSUw8Y/cgZzXWz6",
     "sourceName": "Lichess Practice · Basic Rook Endgames",
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "philidor"
   },
   {
     "id": "source-rook-007",
@@ -154,7 +166,9 @@ export const ENDGAMES: EndgamePos[] = [
     "source": "builtin",
     "sourceUrl": "https://lichess.org/study/pqUSUw8Y/G4XKY6pN",
     "sourceName": "Lichess Practice · Basic Rook Endgames",
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "source-rook-008",
@@ -173,7 +187,9 @@ export const ENDGAMES: EndgamePos[] = [
     "source": "builtin",
     "sourceUrl": "https://lichess.org/study/pqUSUw8Y/EQtJrAt1",
     "sourceName": "Lichess Practice · Basic Rook Endgames",
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "source-rook-009",
@@ -192,7 +208,9 @@ export const ENDGAMES: EndgamePos[] = [
     "source": "builtin",
     "sourceUrl": "https://lichess.org/study/pqUSUw8Y/KOuAwcZ9",
     "sourceName": "Lichess Practice · Basic Rook Endgames",
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs bare",
+    "subtype": "r-vs-bare"
   },
   {
     "id": "source-rook-010",
@@ -229,7 +247,9 @@ export const ENDGAMES: EndgamePos[] = [
     "source": "builtin",
     "sourceUrl": "https://lichess.org/study/pqUSUw8Y/DhXGZctw",
     "sourceName": "Lichess Practice · Basic Rook Endgames",
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs bare",
+    "subtype": "r-vs-bare"
   },
   {
     "id": "source-pawn-011",
@@ -248,7 +268,9 @@ export const ENDGAMES: EndgamePos[] = [
     "source": "builtin",
     "sourceUrl": "https://lichess.org/study/xebrDvFe/o3Hq4RZ0",
     "sourceName": "Lichess Practice · Pawn Endgames",
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "source-pawn-012",
@@ -267,7 +289,9 @@ export const ENDGAMES: EndgamePos[] = [
     "source": "builtin",
     "sourceUrl": "https://lichess.org/study/xebrDvFe/ZtcsDndf",
     "sourceName": "Lichess Practice · Pawn Endgames",
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "source-pawn-013",
@@ -286,7 +310,9 @@ export const ENDGAMES: EndgamePos[] = [
     "source": "builtin",
     "sourceUrl": "https://lichess.org/study/xebrDvFe/5AR69ul5",
     "sourceName": "Lichess Practice · Pawn Endgames",
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "source-pawn-014",
@@ -305,7 +331,9 @@ export const ENDGAMES: EndgamePos[] = [
     "source": "builtin",
     "sourceUrl": "https://lichess.org/study/xebrDvFe/G2OeEr3o",
     "sourceName": "Lichess Practice · Pawn Endgames",
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "source-pawn-015",
@@ -324,7 +352,9 @@ export const ENDGAMES: EndgamePos[] = [
     "source": "builtin",
     "sourceUrl": "https://lichess.org/study/xebrDvFe/0C9Uxfvh",
     "sourceName": "Lichess Practice · Pawn Endgames",
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "source-pawn-016",
@@ -360,7 +390,9 @@ export const ENDGAMES: EndgamePos[] = [
     "source": "builtin",
     "sourceUrl": "https://lichess.org/study/xebrDvFe/iC8DBiW6",
     "sourceName": "Lichess Practice · Pawn Endgames",
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "source-pawn-017",
@@ -379,7 +411,9 @@ export const ENDGAMES: EndgamePos[] = [
     "source": "builtin",
     "sourceUrl": "https://lichess.org/study/xebrDvFe/NcEt7RJK",
     "sourceName": "Lichess Practice · Pawn Endgames",
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "source-pawn-018",
@@ -398,7 +432,9 @@ export const ENDGAMES: EndgamePos[] = [
     "source": "builtin",
     "sourceUrl": "https://lichess.org/study/xebrDvFe/JrrEF3jc",
     "sourceName": "Lichess Practice · Pawn Endgames",
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "source-pawn-019",
@@ -417,7 +453,9 @@ export const ENDGAMES: EndgamePos[] = [
     "source": "builtin",
     "sourceUrl": "https://lichess.org/study/xebrDvFe/9rnbKpVG",
     "sourceName": "Lichess Practice · Pawn Endgames",
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "rook-pawn-ending"
   },
   {
     "id": "source-pawn-020",
@@ -436,7 +474,9 @@ export const ENDGAMES: EndgamePos[] = [
     "source": "builtin",
     "sourceUrl": "https://lichess.org/study/xebrDvFe/AVrhWm1m",
     "sourceName": "Lichess Practice · Pawn Endgames",
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "rook-pawn-ending"
   },
   {
     "id": "source-pawn-021",
@@ -455,7 +495,9 @@ export const ENDGAMES: EndgamePos[] = [
     "source": "builtin",
     "sourceUrl": "https://lichess.org/study/xebrDvFe/S8rbDQmn",
     "sourceName": "Lichess Practice · Pawn Endgames",
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-7HgPn",
@@ -463,7 +505,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/5p1p/4p1pk/4P3/5P1P/2KR2P1/8/3r4 b - - 0 37",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -485,7 +527,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "rookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-7y4OS",
@@ -493,7 +537,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/8/3r2p1/3k1pKP/5R2/8/8 w - - 1 61",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -515,7 +559,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-BAyob",
@@ -523,7 +569,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/5k2/6R1/p5K1/6P1/8/6r1/8 b - - 0 47",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -548,7 +594,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "veryLong"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-D0kHC",
@@ -556,7 +604,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/1p6/2pkp3/P3r1PK/1P2R3/8/8 w - - 1 45",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -581,7 +629,9 @@ export const ENDGAMES: EndgamePos[] = [
       "quietMove",
       "rookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-DR7cD",
@@ -589,7 +639,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/1PR5/6p1/1r2kp1p/8/4K3/6PP/8 w - - 2 38",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -614,7 +664,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-E0Lgw",
@@ -622,7 +674,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "2r5/5RR1/pp4p1/7p/2Pp1rkP/1P6/P5K1/8 w - - 2 38",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -646,7 +698,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "rr vs rr",
+    "subtype": "rr-vs-rr"
   },
   {
     "id": "lichess-F1J7E",
@@ -654,7 +708,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/8/1p1k2r1/1Pp3R1/2P2Kp1/6P1/8 b - - 5 43",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -676,7 +730,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "rookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-1Epm7",
@@ -684,7 +740,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/5p2/1r4k1/1PR4p/5Pp1/4K1P1/8/8 w - - 1 44",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -706,7 +762,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-9srGU",
@@ -714,7 +772,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "r1r3k1/6pp/2R2p2/8/p2P4/1P2P3/P4PPP/2R3K1 b - - 0 24",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -737,7 +795,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "rookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "rr vs rr",
+    "subtype": "rr-vs-rr"
   },
   {
     "id": "lichess-AAql0",
@@ -745,7 +805,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/7p/4p1p1/4r3/2k5/5P1P/3K2P1/3R4 b - - 6 55",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -768,7 +828,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "rookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-EwKK8",
@@ -776,7 +838,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/2R2rp1/2prp1kp/8/8/4R2P/5PP1/6K1 w - - 1 28",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -798,7 +860,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "rr vs rr",
+    "subtype": "rr-vs-rr"
   },
   {
     "id": "lichess-G4R65",
@@ -806,7 +870,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "7r/8/p1p2k2/1p1p4/1P1P2KR/P3P3/8/8 b - - 0 36",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -828,7 +892,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "veryLong"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-8IBoE",
@@ -836,7 +902,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/p2r4/1p2k3/2pR1p1p/2P4P/1P2PK2/P7/8 w - - 1 38",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -858,7 +924,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "rookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-6oZNk",
@@ -866,7 +934,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/pp5k/8/3p1r2/8/P1P3R1/1r3PRK/8 w - - 0 45",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -889,7 +957,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "rr vs rr",
+    "subtype": "rr-vs-rr"
   },
   {
     "id": "lichess-BYIWb",
@@ -897,7 +967,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/4kpKp/8/1R1P3r/8/8/8/8 w - - 0 55",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -920,7 +990,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-CacFP",
@@ -928,7 +1000,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/5k2/6R1/1p5K/5P2/8/Pr6/8 b - - 0 56",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -950,7 +1022,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "rookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-CfG0Q",
@@ -958,7 +1032,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "1r6/8/6R1/4pk2/1p2r2P/3K2RP/2P5/8 b - - 2 57",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -981,7 +1055,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "rr vs rr",
+    "subtype": "rr-vs-rr"
   },
   {
     "id": "lichess-1sh05",
@@ -989,7 +1065,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/r1p3R1/8/3P1k1p/2PK4/8/8/8 b - - 0 64",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -1012,7 +1088,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-3tJHa",
@@ -1020,7 +1098,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/4k3/1R2P2p/5P2/pK6/5r2/7P/8 b - - 2 48",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -1043,7 +1121,9 @@ export const ENDGAMES: EndgamePos[] = [
       "short",
       "skewer"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-4YWRw",
@@ -1051,7 +1131,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/p7/2pp1r2/2pk4/P3R3/2P1K3/8 w - - 2 41",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -1074,7 +1154,9 @@ export const ENDGAMES: EndgamePos[] = [
       "oneMove",
       "rookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-EBqNM",
@@ -1082,7 +1164,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "6r1/5p2/3R4/r2p1k2/3Pp3/8/7P/2R4K w - - 0 44",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -1104,7 +1186,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "rr vs rr",
+    "subtype": "rr-vs-rr"
   },
   {
     "id": "lichess-ILSym",
@@ -1112,7 +1196,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/7p/p5pP/2kp1pP1/1r1R1P2/3KP3/P7/8 w - - 9 50",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -1134,7 +1218,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-8Dgdp",
@@ -1142,7 +1228,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/p3r2p/1p4pk/2p1Rp2/P1P2P1P/1P4P1/5K2/8 b - - 2 44",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -1165,7 +1251,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "rookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-D8ZLM",
@@ -1173,7 +1261,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "6r1/P7/8/5p2/8/R6K/5k2/8 b - - 0 55",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -1197,7 +1285,9 @@ export const ENDGAMES: EndgamePos[] = [
       "oneMove",
       "rookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-GRu4L",
@@ -1205,7 +1295,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "5R2/8/3kp3/6R1/5K2/8/7r/8 b - - 0 48",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -1228,7 +1318,9 @@ export const ENDGAMES: EndgamePos[] = [
       "short",
       "skewer"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "rr vs r",
+    "subtype": "rr-vs-r"
   },
   {
     "id": "lichess-I6EYo",
@@ -1236,7 +1328,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/5p1p/6k1/4P3/p3K2P/Pr3R2/8/8 b - - 3 50",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -1258,7 +1350,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-053KO",
@@ -1266,7 +1360,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/R7/2kp3p/P6r/1PK5/8/8 w - - 3 41",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -1288,7 +1382,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-49Rn0",
@@ -1296,7 +1392,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/5k1p/5p2/pR2rP2/1p1K4/6PP/P7/8 w - - 3 48",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -1318,7 +1414,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-8cZgm",
@@ -1326,7 +1424,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/8/8/2K3R1/3r4/3k4/8 w - - 41 78",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -1350,7 +1448,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "skewer"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-E3PvC",
@@ -1358,7 +1458,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/7p/3k4/3pRp2/1p1K1P2/1P6/P6P/2r5 b - - 5 36",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -1380,7 +1480,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-EhtAy",
@@ -1388,7 +1490,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/R5p1/6kp/4p1P1/1r1p2KP/8/8/8 w - - 0 48",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -1411,7 +1513,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "veryLong"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-HY6JO",
@@ -1419,7 +1523,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "6k1/7p/4p3/P4p2/1p2p3/1r1r3P/R4PP1/1R4K1 w - - 0 32",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -1442,7 +1546,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "rr vs rr",
+    "subtype": "rr-vs-rr"
   },
   {
     "id": "lichess-0lDbJ",
@@ -1450,7 +1556,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/3k2pp/3PRp2/pr3P2/6P1/8/4K1P1/8 b - - 0 39",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -1472,7 +1578,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-7a6bS",
@@ -1480,7 +1588,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/1k6/1P4R1/8/3pp1P1/6r1/4K3/8 b - - 1 50",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -1502,7 +1610,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-AHejZ",
@@ -1510,7 +1620,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/8/4R3/6PP/3k4/r2p4/3K4 b - - 0 50",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -1533,7 +1643,9 @@ export const ENDGAMES: EndgamePos[] = [
       "oneMove",
       "rookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-I7HIL",
@@ -1541,7 +1653,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/2P4R/5p2/2r1k3/3p2P1/8/4K3 w - - 2 44",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -1563,7 +1675,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "rookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-3KE0J",
@@ -1571,7 +1685,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "3R4/8/8/pP5k/6p1/5p2/5P1p/5K2 b - - 1 49",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -1596,7 +1710,9 @@ export const ENDGAMES: EndgamePos[] = [
       "promotion",
       "rookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs bare",
+    "subtype": "r-vs-bare"
   },
   {
     "id": "lichess-3zOwk",
@@ -1604,7 +1720,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "2R5/p6p/6k1/1pp5/8/1PP3r1/8/7K w - - 0 44",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -1627,7 +1743,9 @@ export const ENDGAMES: EndgamePos[] = [
       "short",
       "skewer"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-5wGOj",
@@ -1635,7 +1753,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/2p5/1p1p4/pR6/P7/1P5R/2rk1r2/1K6 w - - 7 48",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -1658,7 +1776,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "rookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "rr vs rr",
+    "subtype": "rr-vs-rr"
   },
   {
     "id": "lichess-BbEpN",
@@ -1666,7 +1786,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "7r/8/4kpR1/8/6P1/6KP/8/8 b - - 2 50",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -1689,7 +1809,9 @@ export const ENDGAMES: EndgamePos[] = [
       "short",
       "trappedPiece"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-COOtS",
@@ -1697,7 +1819,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/8/1p4p1/8/PP2RK2/2rk4/8 w - - 1 60",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -1719,7 +1841,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "rookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-G9mrT",
@@ -1727,7 +1851,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/p7/1p1P4/2p1krRp/P1P4P/2K5/8/8 b - - 0 33",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -1749,7 +1873,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-5uLEp",
@@ -1757,7 +1883,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/4R3/5p2/3r1kpp/7P/4P1P1/4K3/8 w - - 0 49",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -1781,7 +1907,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-9a4Ce",
@@ -1789,7 +1917,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "RR6/6rk/3p4/8/2P1P3/4K1p1/7r/8 b - - 7 54",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -1813,7 +1941,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "rookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "rr vs rr",
+    "subtype": "rr-vs-rr"
   },
   {
     "id": "lichess-A0sM2",
@@ -1821,7 +1951,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/1p6/p3k2r/5RKP/8/8/8/8 w - - 2 42",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -1843,7 +1973,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "rookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-Iknho",
@@ -1851,7 +1983,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/6rR/p7/1p3K2/8/2P5/PP4kp/8 w - - 0 56",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -1874,7 +2006,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-K5fh7",
@@ -1882,7 +2016,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/5pk1/4p3/6Pp/7P/6P1/4rRK1/8 b - - 3 37",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -1905,7 +2039,9 @@ export const ENDGAMES: EndgamePos[] = [
       "master",
       "rookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-4KfAr",
@@ -1913,7 +2049,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/3r2Rp/4k1pP/3p1pP1/1KpP1P2/8/5P2/8 b - - 24 84",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -1936,7 +2072,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-57dHJ",
@@ -1944,7 +2082,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "5k2/1R3p2/7p/4PK1P/p4P2/rp6/8/8 w - - 0 38",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -1966,7 +2104,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-BBwPJ",
@@ -1974,7 +2114,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/5R2/7k/5K1P/p7/8/6r1/8 b - - 0 39",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -1996,7 +2136,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-ICfZo",
@@ -2004,7 +2146,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/6p1/5p2/p4P2/R2pKPPp/2k4r/2P5/8 w - - 0 46",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -2027,7 +2169,9 @@ export const ENDGAMES: EndgamePos[] = [
       "short",
       "skewer"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-1sZY2",
@@ -2035,7 +2179,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/7p/3K2p1/3R4/5p2/6kP/8/8 b - - 1 50",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -2058,7 +2202,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "rookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs bare",
+    "subtype": "r-vs-bare"
   },
   {
     "id": "lichess-876mh",
@@ -2066,7 +2212,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/1pp1kpp1/8/2K1P3/P1PR1r1P/8/7P/8 b - - 1 36",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -2089,7 +2235,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "rookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-AKkjH",
@@ -2097,7 +2245,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "7k/7p/pp1p4/3P4/2P2P2/1P1p1r1P/P4R2/5K2 b - - 7 41",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -2122,7 +2270,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-GRh0p",
@@ -2130,7 +2280,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/pp6/6kr/3R1r1p/2P5/P2K3R/8/8 w - - 1 39",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -2154,7 +2304,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "skewer"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "rr vs rr",
+    "subtype": "rr-vs-rr"
   },
   {
     "id": "lichess-IMBTu",
@@ -2162,7 +2314,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/r1p1k1p1/7p/2RPK2P/p5P1/P7/8 w - - 0 35",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -2188,7 +2340,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "sacrifice"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-Ke15Q",
@@ -2196,7 +2350,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/p1R5/1p6/4pkp1/8/1P4KP/P3RP2/r6r b - - 12 51",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -2220,7 +2374,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "rr vs rr",
+    "subtype": "rr-vs-rr"
   },
   {
     "id": "lichess-Edb6G",
@@ -2228,7 +2384,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/4pkPK/8/5PP1/8/2R5/1r6 b - - 0 49",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -2251,7 +2407,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-F64Ac",
@@ -2259,7 +2417,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/6k1/8/5p2/3r4/P3R1K1/1P6/8 b - - 0 40",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -2282,7 +2440,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-JjZ3F",
@@ -2290,7 +2450,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/5rp1/P7/4K3/4R3/5k2/8 b - - 2 59",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -2314,7 +2474,9 @@ export const ENDGAMES: EndgamePos[] = [
       "short",
       "skewer"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-1wvTM",
@@ -2322,7 +2484,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/p6p/5kp1/8/8/1R1p3P/PPr2PP1/5K2 b - - 1 28",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -2345,7 +2507,9 @@ export const ENDGAMES: EndgamePos[] = [
       "oneMove",
       "rookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-2H3F1",
@@ -2353,7 +2517,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/3P4/2K5/2R5/5kp1/8/8/3r4 w - - 0 74",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -2377,7 +2541,9 @@ export const ENDGAMES: EndgamePos[] = [
       "promotion",
       "rookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-CkU6m",
@@ -2385,7 +2551,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "1k2r3/8/5p2/2P1p2K/p3P3/4P2P/8/6R1 b - - 1 48",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -2408,7 +2574,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "skewer"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-FJsjJ",
@@ -2416,7 +2584,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "2r3k1/p4ppp/1p1P4/4KP2/7P/P5P1/4R3/8 b - - 0 38",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -2439,7 +2607,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "skewer"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-GQ9Gl",
@@ -2447,7 +2617,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/p7/6K1/P1p1k2p/2P2p2/5R2/8 b - - 1 48",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -2471,7 +2641,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "rookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs bare",
+    "subtype": "r-vs-bare"
   },
   {
     "id": "lichess-KOjWw",
@@ -2479,7 +2651,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/8/2p2p2/1pK1k2r/7P/P4RP1/8 b - - 1 50",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -2502,7 +2674,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-3dErf",
@@ -2510,7 +2684,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "4r3/P2R4/8/6P1/8/2K5/4p3/3k4 b - - 4 54",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -2534,7 +2708,9 @@ export const ENDGAMES: EndgamePos[] = [
       "promotion",
       "rookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-Ipj5n",
@@ -2542,7 +2718,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/3k1P2/8/p5Kp/P1p4P/3rR3/8 w - - 1 50",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -2566,7 +2742,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-JXOuy",
@@ -2574,7 +2752,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/7p/1k3K2/5RP1/1r6/8/8 w - - 2 50",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -2597,7 +2775,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "rookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-KCjiB",
@@ -2605,7 +2785,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/R5pK/3r1k1p/3ppP2/6P1/8/5P2/8 w - - 12 43",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -2627,7 +2807,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-6f0HQ",
@@ -2635,7 +2817,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "R6R/1K2kp2/3r2p1/6P1/p7/8/r7/8 w - - 3 39",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -2658,7 +2840,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "rr vs rr",
+    "subtype": "rr-vs-rr"
   },
   {
     "id": "lichess-G1tvW",
@@ -2666,7 +2850,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/2r3pp/8/4p3/3k3P/1R3P2/1P1K4/8 w - - 4 49",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -2688,7 +2872,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "rookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-G2hwI",
@@ -2696,7 +2882,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "3R4/7k/5Kp1/1p3P1p/p6P/2r5/8/8 w - - 0 43",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -2719,7 +2905,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-53uki",
@@ -2727,7 +2915,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/1pR4r/6k1/PP6/5PP1/3r3P/7K/8 w - - 5 52",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -2751,7 +2939,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "rookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs rr",
+    "subtype": "r-vs-rr"
   },
   {
     "id": "lichess-2fS6a",
@@ -2759,7 +2949,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "5R2/8/8/p2P4/2P1k3/1K6/PP2rp2/8 b - - 0 54",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -2781,7 +2971,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "rookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-2goCN",
@@ -2789,7 +2981,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "7r/5p2/p2k4/1p4R1/1P1P2pp/3K2P1/5PP1/8 b - - 5 49",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -2811,7 +3003,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-DP2om",
@@ -2819,7 +3013,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/8/7p/1P4k1/2R3r1/8/3K4 w - - 0 43",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -2845,7 +3039,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "veryLong"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-HH7Jq",
@@ -2853,7 +3049,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "3r4/8/8/8/5K2/4R3/3k4/8 b - - 56 91",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -2875,7 +3071,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-IuPO4",
@@ -2883,7 +3081,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/2r1k2p/R7/p7/1p4R1/6PP/1r6/6K1 w - - 6 38",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -2906,7 +3104,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "rookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "rr vs rr",
+    "subtype": "rr-vs-rr"
   },
   {
     "id": "lichess-1mBSE",
@@ -2914,7 +3114,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/6pk/7p/8/8/5KPr/4R3 w - - 0 74",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -2938,7 +3138,9 @@ export const ENDGAMES: EndgamePos[] = [
       "short",
       "trappedPiece"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-4xR8t",
@@ -2946,7 +3148,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "4rk2/1R5R/p2r3p/4p1p1/8/8/P1P2PP1/4K3 w - - 0 35",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -2969,7 +3171,9 @@ export const ENDGAMES: EndgamePos[] = [
       "oneMove",
       "rookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "rr vs rr",
+    "subtype": "rr-vs-rr"
   },
   {
     "id": "lichess-58zyP",
@@ -2977,7 +3181,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/R1r2p1p/3k2p1/8/3K1P2/6P1/7P/8 w - - 0 38",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -2999,7 +3203,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "rookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-5PRE9",
@@ -3007,7 +3213,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "3r4/3P2p1/p4k1p/1pp1Rp2/5K2/3P4/P1P3PP/8 b - - 3 32",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -3030,7 +3236,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-8UmJa",
@@ -3038,7 +3246,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "3R4/8/8/1R6/7P/2k3P1/1p4r1/1K6 b - - 0 41",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -3062,7 +3270,9 @@ export const ENDGAMES: EndgamePos[] = [
       "mateIn3",
       "rookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "rr vs r",
+    "subtype": "rr-vs-r"
   },
   {
     "id": "lichess-3DRXT",
@@ -3070,7 +3280,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/4k3/5R1P/2p2PK1/8/2P5/P6r/8 b - - 0 55",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -3093,7 +3303,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-8LH5z",
@@ -3101,7 +3313,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/2k5/K1p3R1/8/2P5/8/1r6 b - - 2 57",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -3125,7 +3337,9 @@ export const ENDGAMES: EndgamePos[] = [
       "oneMove",
       "rookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-HXhPe",
@@ -3133,7 +3347,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "3r4/3r4/8/5p2/4k2R/4p3/6PP/3R1K2 b - - 3 34",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -3155,7 +3369,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "veryLong"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "rr vs rr",
+    "subtype": "rr-vs-rr"
   },
   {
     "id": "lichess-Hqk5C",
@@ -3163,7 +3379,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "3r4/1p5k/p1p5/3p2R1/1P1P4/2P5/r7/6RK w - - 0 29",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -3186,7 +3402,9 @@ export const ENDGAMES: EndgamePos[] = [
       "oneMove",
       "rookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "rr vs rr",
+    "subtype": "rr-vs-rr"
   },
   {
     "id": "lichess-KUp2V",
@@ -3194,7 +3412,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/pp6/3p4/kP3K2/r3P3/8/R7/8 w - - 0 46",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -3216,7 +3434,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-0TA7w",
@@ -3224,7 +3444,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "6k1/p1rr2pp/1pP3p1/4p3/8/7P/P4PP1/3R2K1 w - - 0 33",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -3247,7 +3467,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs rr",
+    "subtype": "r-vs-rr"
   },
   {
     "id": "lichess-30gTp",
@@ -3255,7 +3477,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/6R1/6p1/4krP1/6K1/8/8 w - - 13 64",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -3278,7 +3500,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-3zhyA",
@@ -3286,7 +3510,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/8/1R5P/r4p2/1p1K1P2/k7/8 b - - 0 52",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -3309,7 +3533,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-4cISs",
@@ -3317,7 +3543,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/1RP3pk/3K4/8/8/5P1p/8/2r5 b - - 1 41",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -3340,7 +3566,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-6jV5Z",
@@ -3348,7 +3576,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "6k1/1R4R1/2p2r2/4p3/4P1pP/6P1/r7/2K5 b - - 3 45",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -3372,7 +3600,9 @@ export const ENDGAMES: EndgamePos[] = [
       "master",
       "rookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "rr vs rr",
+    "subtype": "rr-vs-rr"
   },
   {
     "id": "lichess-8eylx",
@@ -3380,7 +3610,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "6k1/6r1/2R3pK/8/7p/8/8/8 w - - 0 64",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -3403,7 +3633,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "rookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-8yOEJ",
@@ -3411,7 +3643,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/3r1ppp/2k5/p1PR2P1/2K1P2P/8/8/8 w - - 0 38",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -3433,7 +3665,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "rookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-F18Qe",
@@ -3441,7 +3675,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "6k1/3R4/2P3p1/8/1K5p/1P6/8/2r5 w - - 0 53",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -3465,7 +3699,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-FQAKq",
@@ -3473,7 +3709,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/RP6/6kp/P7/4p3/5p2/1r6/5K2 w - - 0 42",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -3495,7 +3731,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-KfSos",
@@ -3503,7 +3741,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/1r6/7R/2k5/K6P/1P6/8/8 b - - 0 55",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -3526,7 +3764,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-0Gp4O",
@@ -3534,7 +3774,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/1P5R/2K5/7p/6p1/6P1/7k/1r6 w - - 0 52",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -3556,7 +3796,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-74AqZ",
@@ -3564,7 +3806,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "2r4k/3RP3/6R1/5PpP/2pK4/7P/1r6/8 b - - 0 43",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -3587,7 +3829,9 @@ export const ENDGAMES: EndgamePos[] = [
       "short",
       "skewer"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "rr vs rr",
+    "subtype": "rr-vs-rr"
   },
   {
     "id": "lichess-7phjF",
@@ -3595,7 +3839,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/R6p/7k/4pK2/8/2r3PP/8 w - - 1 43",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -3619,7 +3863,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-3uM2v",
@@ -3627,7 +3873,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "2R5/2P5/8/5ppp/5k2/7P/2r3P1/7K b - - 1 47",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -3650,7 +3896,9 @@ export const ENDGAMES: EndgamePos[] = [
       "mateIn3",
       "rookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-53C4X",
@@ -3658,7 +3906,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "7r/pp3kp1/2p2p2/P4P2/1P1PK3/2P4P/8/4R3 b - - 0 29",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -3681,7 +3929,9 @@ export const ENDGAMES: EndgamePos[] = [
       "short",
       "skewer"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-G5uDV",
@@ -3689,7 +3939,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/5p1p/4k1p1/6P1/1R3P1r/8/3K4/8 w - - 0 44",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -3712,7 +3962,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-0dcMW",
@@ -3720,7 +3972,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "R7/6pk/p3P1p1/5p2/r4P2/7P/6P1/5K2 w - - 2 37",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -3744,7 +3996,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-20dWw",
@@ -3752,7 +4006,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/3kp1pp/3p4/3P4/2p1PP2/3rR1P1/5K2 w - - 1 43",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -3774,7 +4028,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-5YnTf",
@@ -3782,7 +4038,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "4k3/7R/4K3/8/5P1p/8/8/7r w - - 0 54",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -3805,7 +4061,9 @@ export const ENDGAMES: EndgamePos[] = [
       "oneMove",
       "rookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-8t4Jw",
@@ -3813,7 +4071,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/6p1/pP2k1Pp/R2r3P/3p4/3K4/8 w - - 6 50",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -3836,7 +4094,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "rookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-BMg8d",
@@ -3844,7 +4104,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "1R6/8/7p/1r3p2/2k2P2/6KP/8/8 w - - 0 43",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -3866,7 +4126,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "rookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-8uskR",
@@ -3874,7 +4136,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "6k1/5ppp/4p3/1r6/1P6/7P/5PP1/R4K2 w - - 1 37",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -3898,7 +4160,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-FAicW",
@@ -3906,7 +4170,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "4r1k1/1p3p2/4rPp1/p1p1P1Pp/2P1R3/2P5/2P5/1K1R4 b - - 1 34",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -3928,7 +4192,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "rookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "rr vs rr",
+    "subtype": "rr-vs-rr"
   },
   {
     "id": "lichess-1PrK9",
@@ -3936,7 +4202,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/6kr/4R3/3pKp2/3P4/8/8/8 w - - 0 51",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -3959,7 +4225,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "rookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-8TqDB",
@@ -3967,7 +4235,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/k7/r5R1/4p3/6p1/6P1/5K2/8 w - - 0 61",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -3989,7 +4257,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "veryLong"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-AbS14",
@@ -3997,7 +4267,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "4rk2/p1p2p1R/1p4p1/6P1/6K1/2P1p3/P1r5/4R3 w - - 0 37",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -4020,7 +4290,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "rr vs rr",
+    "subtype": "rr-vs-rr"
   },
   {
     "id": "lichess-C2JQ4",
@@ -4028,7 +4300,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "1R6/8/8/2k1P1P1/5K2/7r/1p6/8 b - - 1 52",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -4051,7 +4323,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-DGiuo",
@@ -4059,7 +4333,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/5pk1/4rRp1/6Pp/7P/5PK1/8 w - - 35 80",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -4082,7 +4356,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-EwKRT",
@@ -4090,7 +4366,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "7k/1R5P/p5K1/1p6/3r1p2/5P2/5P2/8 w - - 3 51",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -4113,7 +4389,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-JMxeS",
@@ -4121,7 +4399,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "7k/7p/p7/8/1R6/1p1P4/5rPP/3K4 b - - 1 38",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -4146,7 +4424,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-JiTQo",
@@ -4154,7 +4434,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "6k1/5ppp/8/3rP3/5P2/p7/6PP/2R3K1 w - - 0 29",
     "category": "Rook endgame",
     "pieceGroup": "rook",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -4178,7 +4458,9 @@ export const ENDGAMES: EndgamePos[] = [
       "rookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs r",
+    "subtype": "r-vs-r"
   },
   {
     "id": "lichess-1ORN2",
@@ -4210,7 +4492,9 @@ export const ENDGAMES: EndgamePos[] = [
       "veryLong",
       "zugzwang"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-2B3EO",
@@ -4241,7 +4525,9 @@ export const ENDGAMES: EndgamePos[] = [
       "quietMove",
       "veryLong"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-9M1oq",
@@ -4273,7 +4559,9 @@ export const ENDGAMES: EndgamePos[] = [
       "short",
       "zugzwang"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-9R6eo",
@@ -4304,7 +4592,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pawnEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-F5gL1",
@@ -4334,7 +4624,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pawnEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-ICuFW",
@@ -4364,7 +4656,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "pawnEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-JQJBb",
@@ -4395,7 +4689,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pawnEndgame",
       "zugzwang"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-ER3Eq",
@@ -4425,7 +4721,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "pawnEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-KQ1nD",
@@ -4455,7 +4753,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "pawnEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-84VNu",
@@ -4486,7 +4786,9 @@ export const ENDGAMES: EndgamePos[] = [
       "short",
       "zugzwang"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-DHs4H",
@@ -4516,7 +4818,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "pawnEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-8UzKo",
@@ -4546,7 +4850,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pawnEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-DAyA0",
@@ -4576,7 +4882,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pawnEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-FKe67",
@@ -4608,7 +4916,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pawnEndgame",
       "promotion"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-H2kRf",
@@ -4638,7 +4948,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "pawnEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-7OtcL",
@@ -4668,7 +4980,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "pawnEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-3CFAX",
@@ -4698,7 +5012,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "pawnEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-7D4g0",
@@ -4729,7 +5045,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "pawnEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-J9tFK",
@@ -4759,7 +5077,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pawnEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-6peFk",
@@ -4789,7 +5109,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "pawnEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-8yGFD",
@@ -4820,7 +5142,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "pawnEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-BOaRU",
@@ -4850,7 +5174,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "pawnEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-BBtTj",
@@ -4882,7 +5208,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pawnEndgame",
       "zugzwang"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-Gba3z",
@@ -4912,7 +5240,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pawnEndgame",
       "veryLong"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-1Trln",
@@ -4942,7 +5272,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pawnEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-2n83L",
@@ -4974,7 +5306,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pawnEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-5DfKL",
@@ -5005,7 +5339,9 @@ export const ENDGAMES: EndgamePos[] = [
       "quietMove",
       "veryLong"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-HQjIl",
@@ -5035,7 +5371,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "pawnEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-FA3c9",
@@ -5067,7 +5405,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pawnEndgame",
       "promotion"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-2hBPD",
@@ -5097,7 +5437,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pawnEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-2hhC9",
@@ -5128,7 +5470,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "pawnEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-9AIw6",
@@ -5158,7 +5502,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pawnEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-8Lgb4",
@@ -5189,7 +5535,9 @@ export const ENDGAMES: EndgamePos[] = [
       "short",
       "zugzwang"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-4kYCS",
@@ -5219,7 +5567,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pawnEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-Bs2xI",
@@ -5250,7 +5600,9 @@ export const ENDGAMES: EndgamePos[] = [
       "veryLong",
       "zugzwang"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-9cYYi",
@@ -5281,7 +5633,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pawnEndgame",
       "veryLong"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-A9OLJ",
@@ -5312,7 +5666,9 @@ export const ENDGAMES: EndgamePos[] = [
       "veryLong",
       "zugzwang"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-CWvEw",
@@ -5342,7 +5698,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pawnEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-FEhCu",
@@ -5372,7 +5730,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pawnEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-7v6hc",
@@ -5403,7 +5763,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pawnEndgame",
       "veryLong"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-9j5NN",
@@ -5434,7 +5796,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pawnEndgame",
       "zugzwang"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-FySXF",
@@ -5464,7 +5828,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "pawnEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-Cl4Id",
@@ -5495,7 +5861,9 @@ export const ENDGAMES: EndgamePos[] = [
       "master",
       "pawnEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-1dDby",
@@ -5526,7 +5894,9 @@ export const ENDGAMES: EndgamePos[] = [
       "quietMove",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-7sI2Q",
@@ -5557,7 +5927,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pawnEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-8BJIn",
@@ -5590,7 +5962,9 @@ export const ENDGAMES: EndgamePos[] = [
       "quietMove",
       "veryLong"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-9x4jP",
@@ -5621,7 +5995,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pawnEndgame",
       "zugzwang"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-CQdSa",
@@ -5651,7 +6027,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "pawnEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-GjGAQ",
@@ -5682,7 +6060,9 @@ export const ENDGAMES: EndgamePos[] = [
       "short",
       "zugzwang"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-JtFGq",
@@ -5714,7 +6094,9 @@ export const ENDGAMES: EndgamePos[] = [
       "veryLong",
       "zugzwang"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-Accdk",
@@ -5744,7 +6126,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pawnEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-De4Ff",
@@ -5777,7 +6161,9 @@ export const ENDGAMES: EndgamePos[] = [
       "quietMove",
       "zugzwang"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-ERpgG",
@@ -5809,7 +6195,9 @@ export const ENDGAMES: EndgamePos[] = [
       "master",
       "pawnEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-KV03p",
@@ -5842,7 +6230,9 @@ export const ENDGAMES: EndgamePos[] = [
       "quietMove",
       "veryLong"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-75uMH",
@@ -5873,7 +6263,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pawnEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-2fQKr",
@@ -5904,7 +6296,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pawnEndgame",
       "zugzwang"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-3KAVL",
@@ -5934,7 +6328,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "pawnEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-7Llwj",
@@ -5966,7 +6362,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pawnEndgame",
       "quietMove"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-8Lfwt",
@@ -5998,7 +6396,9 @@ export const ENDGAMES: EndgamePos[] = [
       "quietMove",
       "zugzwang"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-DhlNn",
@@ -6030,7 +6430,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pawnEndgame",
       "zugzwang"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-GrYAM",
@@ -6061,7 +6463,9 @@ export const ENDGAMES: EndgamePos[] = [
       "quietMove",
       "veryLong"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-0Q62K",
@@ -6093,7 +6497,9 @@ export const ENDGAMES: EndgamePos[] = [
       "promotion",
       "veryLong"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-800Wr",
@@ -6125,7 +6531,9 @@ export const ENDGAMES: EndgamePos[] = [
       "quietMove",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-DQ8tt",
@@ -6155,7 +6563,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "pawnEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-Ih3Ly",
@@ -6187,7 +6597,9 @@ export const ENDGAMES: EndgamePos[] = [
       "quietMove",
       "veryLong"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-4EIhu",
@@ -6218,7 +6630,9 @@ export const ENDGAMES: EndgamePos[] = [
       "veryLong",
       "zugzwang"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-HEhZK",
@@ -6250,7 +6664,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pawnEndgame",
       "quietMove"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-JvGUj",
@@ -6281,7 +6697,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "pawnEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-8JxNF",
@@ -6312,7 +6730,9 @@ export const ENDGAMES: EndgamePos[] = [
       "short",
       "zugzwang"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-AcHyR",
@@ -6343,7 +6763,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pawnEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-DF7VO",
@@ -6373,7 +6795,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pawnEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-Dk3Dj",
@@ -6403,7 +6827,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pawnEndgame",
       "veryLong"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-H6wSF",
@@ -6435,7 +6861,9 @@ export const ENDGAMES: EndgamePos[] = [
       "master",
       "pawnEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-AXAYi",
@@ -6467,7 +6895,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pawnEndgame",
       "quietMove"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-89GNK",
@@ -6497,7 +6927,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "pawnEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-AvHOf",
@@ -6529,7 +6961,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pawnEndgame",
       "sacrifice"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-DCK4t",
@@ -6559,7 +6993,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pawnEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-HFR6Q",
@@ -6590,7 +7026,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pawnEndgame",
       "zugzwang"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-7lzUT",
@@ -6622,7 +7060,9 @@ export const ENDGAMES: EndgamePos[] = [
       "short",
       "zugzwang"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-9EnaA",
@@ -6652,7 +7092,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "pawnEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-4CdgK",
@@ -6683,7 +7125,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pawnEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-5TS8m",
@@ -6713,7 +7157,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pawnEndgame",
       "veryLong"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-EyDJH",
@@ -6743,7 +7189,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pawnEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-FgL5H",
@@ -6775,7 +7223,9 @@ export const ENDGAMES: EndgamePos[] = [
       "promotion",
       "veryLong"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-Gy3eG",
@@ -6806,7 +7256,9 @@ export const ENDGAMES: EndgamePos[] = [
       "veryLong",
       "zugzwang"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-4djAC",
@@ -6839,7 +7291,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pawnEndgame",
       "quietMove"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-BgIxz",
@@ -6870,7 +7324,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pawnEndgame",
       "quietMove"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-Job8D",
@@ -6902,7 +7358,9 @@ export const ENDGAMES: EndgamePos[] = [
       "promotion",
       "veryLong"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-DfYt5",
@@ -6932,7 +7390,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "pawnEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-KNzr9",
@@ -6963,7 +7423,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pawnEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-BT24C",
@@ -6994,7 +7456,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pawnEndgame",
       "zugzwang"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-7Shdw",
@@ -7027,7 +7491,9 @@ export const ENDGAMES: EndgamePos[] = [
       "quietMove",
       "veryLong"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-9SePQ",
@@ -7058,7 +7524,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "pawnEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-8ovdP",
@@ -7090,7 +7558,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pawnEndgame",
       "zugzwang"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-Bntuv",
@@ -7121,7 +7591,9 @@ export const ENDGAMES: EndgamePos[] = [
       "short",
       "zugzwang"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-EsthD",
@@ -7152,7 +7624,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pawnEndgame",
       "veryLong"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-J9pck",
@@ -7182,7 +7656,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pawnEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-75o71",
@@ -7213,7 +7689,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "pawnEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-JEy46",
@@ -7245,7 +7723,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pawnEndgame",
       "promotion"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-0TmXZ",
@@ -7275,7 +7755,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pawnEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs bare",
+    "subtype": "bare-vs-bare"
   },
   {
     "id": "lichess-6NSkw",
@@ -7283,7 +7765,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/5k2/8/BP1P1pPp/2pb3P/5K2/8 b - - 1 63",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -7306,7 +7788,9 @@ export const ENDGAMES: EndgamePos[] = [
       "endgame",
       "long"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs b",
+    "subtype": "b-vs-b"
   },
   {
     "id": "lichess-BPPV8",
@@ -7314,7 +7798,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/4k1pp/1pp1p3/P7/4P3/b2K4/7P/8 w - - 0 40",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -7338,7 +7822,9 @@ export const ENDGAMES: EndgamePos[] = [
       "master",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs b",
+    "subtype": "bare-vs-b"
   },
   {
     "id": "lichess-4Z0Sa",
@@ -7346,7 +7832,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/1p2bP2/2p3p1/2P2k2/1P6/2B3K1/8 w - - 2 51",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -7370,7 +7856,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "quietMove"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs b",
+    "subtype": "b-vs-b"
   },
   {
     "id": "lichess-AiiFa",
@@ -7378,7 +7866,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "3B1b2/1p5k/p3p1p1/K1P1P2p/5P1P/P5P1/8/8 b - - 0 43",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -7400,7 +7888,9 @@ export const ENDGAMES: EndgamePos[] = [
       "endgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs b",
+    "subtype": "b-vs-b"
   },
   {
     "id": "lichess-49EU8",
@@ -7408,7 +7898,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/3p4/3Pk3/4b3/5BK1/8/8 b - - 2 53",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -7430,7 +7920,9 @@ export const ENDGAMES: EndgamePos[] = [
       "endgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs b",
+    "subtype": "b-vs-b"
   },
   {
     "id": "lichess-CcfNU",
@@ -7438,7 +7930,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/5kB1/4bP2/ppK5/8/P7/8 b - - 5 53",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -7460,7 +7952,9 @@ export const ENDGAMES: EndgamePos[] = [
       "endgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs b",
+    "subtype": "b-vs-b"
   },
   {
     "id": "lichess-3stfR",
@@ -7468,7 +7962,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "7k/7P/4p2K/4p3/4P1P1/1p3P2/8/1b6 w - - 0 47",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -7493,7 +7987,9 @@ export const ENDGAMES: EndgamePos[] = [
       "quietMove",
       "veryLong"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs b",
+    "subtype": "bare-vs-b"
   },
   {
     "id": "lichess-2gmkP",
@@ -7501,7 +7997,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "5b2/p3k2K/1p4Bp/1P2p2P/2Pp4/3P4/8/8 w - - 2 97",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -7524,7 +8020,9 @@ export const ENDGAMES: EndgamePos[] = [
       "endgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs b",
+    "subtype": "b-vs-b"
   },
   {
     "id": "lichess-5hkIT",
@@ -7532,7 +8030,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "b7/P4p1B/8/3k4/4p1K1/4P3/8/8 w - - 1 45",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -7555,7 +8053,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "skewer"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs b",
+    "subtype": "b-vs-b"
   },
   {
     "id": "lichess-CIRzz",
@@ -7563,7 +8063,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/2k5/8/2PB4/bK6/p7/8/8 w - - 8 57",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -7587,7 +8087,9 @@ export const ENDGAMES: EndgamePos[] = [
       "hangingPiece",
       "long"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs b",
+    "subtype": "b-vs-b"
   },
   {
     "id": "lichess-0OmFe",
@@ -7595,7 +8097,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/5Bp1/8/1pk1b1p1/p3KpP1/P1P4P/1P6/8 w - - 0 38",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -7619,7 +8121,9 @@ export const ENDGAMES: EndgamePos[] = [
       "hangingPiece",
       "long"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs b",
+    "subtype": "b-vs-b"
   },
   {
     "id": "lichess-9wLDJ",
@@ -7627,7 +8131,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/1b1p4/1P1P1Bkp/3pK3/6P1/8/8 b - - 6 48",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -7652,7 +8156,9 @@ export const ENDGAMES: EndgamePos[] = [
       "masterVsMaster",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs b",
+    "subtype": "b-vs-b"
   },
   {
     "id": "lichess-GHrT8",
@@ -7660,7 +8166,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/2p4p/1p4p1/8/1Pk2PP1/2b4P/3B2K1/8 w - - 0 32",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -7682,7 +8188,9 @@ export const ENDGAMES: EndgamePos[] = [
       "endgame",
       "long"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs b",
+    "subtype": "b-vs-b"
   },
   {
     "id": "lichess-9zjBR",
@@ -7690,7 +8198,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "4B3/8/7p/p1k5/P4K1P/1b6/8/8 b - - 7 47",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -7713,7 +8221,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "master"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs b",
+    "subtype": "b-vs-b"
   },
   {
     "id": "lichess-8zJvV",
@@ -7721,7 +8231,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/6B1/p2b4/k1p5/P7/1K6/8 w - - 4 56",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -7744,7 +8254,9 @@ export const ENDGAMES: EndgamePos[] = [
       "mateIn2",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs b",
+    "subtype": "b-vs-b"
   },
   {
     "id": "lichess-D3fRx",
@@ -7752,7 +8264,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/2b3p1/Pp2pp2/1B1b1kPp/3K1P2/4B2P/8 w - - 0 39",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -7775,7 +8287,9 @@ export const ENDGAMES: EndgamePos[] = [
       "mateIn2",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bb vs bb",
+    "subtype": "bb-vs-bb"
   },
   {
     "id": "lichess-A4Dqe",
@@ -7783,7 +8297,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/5k2/3p4/p1p2P2/P1Pb2K1/1P2B1p1/8/8 w - - 3 54",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -7805,7 +8319,9 @@ export const ENDGAMES: EndgamePos[] = [
       "endgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs b",
+    "subtype": "b-vs-b"
   },
   {
     "id": "lichess-47r3G",
@@ -7813,7 +8329,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "1B6/8/8/8/6kp/3K2P1/8/8 b - - 1 50",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -7837,7 +8353,9 @@ export const ENDGAMES: EndgamePos[] = [
       "master",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs bare",
+    "subtype": "b-vs-bare"
   },
   {
     "id": "lichess-6uR6D",
@@ -7845,7 +8363,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "6k1/6P1/1p5P/1P3KP1/8/4b3/8/8 w - - 1 66",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -7869,7 +8387,9 @@ export const ENDGAMES: EndgamePos[] = [
       "mateIn2",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs b",
+    "subtype": "bare-vs-b"
   },
   {
     "id": "lichess-5DMpk",
@@ -7877,7 +8397,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/1p2k3/2pb1p2/5P2/1B1PK3/P7/8/8 b - - 0 47",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -7899,7 +8419,9 @@ export const ENDGAMES: EndgamePos[] = [
       "endgame",
       "long"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs b",
+    "subtype": "b-vs-b"
   },
   {
     "id": "lichess-2YthR",
@@ -7907,7 +8429,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/3b4/3p4/B1p1b3/2PpPp1k/3P2p1/2K2PP1/3B4 w - - 0 46",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -7930,7 +8452,9 @@ export const ENDGAMES: EndgamePos[] = [
       "mateIn2",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bb vs bb",
+    "subtype": "bb-vs-bb"
   },
   {
     "id": "lichess-A2KMe",
@@ -7938,7 +8462,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/7p/7P/2Kp4/4k3/8/6pB/8 b - - 3 45",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -7962,7 +8486,9 @@ export const ENDGAMES: EndgamePos[] = [
       "quietMove",
       "veryLong"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs bare",
+    "subtype": "b-vs-bare"
   },
   {
     "id": "lichess-AxW8F",
@@ -7970,7 +8496,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/3b4/1p2k2p/p1p1p1p1/P1P5/1P2KBP1/4P2P/8 w - - 2 47",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -7992,7 +8518,9 @@ export const ENDGAMES: EndgamePos[] = [
       "endgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs b",
+    "subtype": "b-vs-b"
   },
   {
     "id": "lichess-F3X4b",
@@ -8000,7 +8528,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/Pk3p2/3K2p1/4PpP1/5P2/4B3/3b4/8 b - - 2 66",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -8024,7 +8552,9 @@ export const ENDGAMES: EndgamePos[] = [
       "master",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs b",
+    "subtype": "b-vs-b"
   },
   {
     "id": "lichess-2FMGI",
@@ -8032,7 +8562,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/2k2Bp1/5p1p/p1PK4/b4P2/P5P1/7P/8 b - - 6 43",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -8055,7 +8585,9 @@ export const ENDGAMES: EndgamePos[] = [
       "short",
       "skewer"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs b",
+    "subtype": "b-vs-b"
   },
   {
     "id": "lichess-BAbM8",
@@ -8063,7 +8595,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/7p/4K2B/3p4/ppk2P1P/8/P7/8 b - - 0 38",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -8085,7 +8617,9 @@ export const ENDGAMES: EndgamePos[] = [
       "endgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs bare",
+    "subtype": "b-vs-bare"
   },
   {
     "id": "lichess-0hanr",
@@ -8093,7 +8627,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/pp4k1/5p2/4p2p/5PBp/4B3/PPP5/2K5 b - - 0 36",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -8115,7 +8649,9 @@ export const ENDGAMES: EndgamePos[] = [
       "endgame",
       "long"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bb vs bare",
+    "subtype": "bb-vs-bare"
   },
   {
     "id": "lichess-AFDFK",
@@ -8123,7 +8659,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/2k5/Ppp3p1/2P2p1p/P2PpP1P/4K1PB/8 b - - 0 32",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -8145,7 +8681,9 @@ export const ENDGAMES: EndgamePos[] = [
       "endgame",
       "long"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs bare",
+    "subtype": "b-vs-bare"
   },
   {
     "id": "lichess-IH32K",
@@ -8153,7 +8691,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/5p2/5P2/6P1/p3k3/K7/2b5/2B5 w - - 10 66",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -8176,7 +8714,9 @@ export const ENDGAMES: EndgamePos[] = [
       "endgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs b",
+    "subtype": "b-vs-b"
   },
   {
     "id": "lichess-5Qqa7",
@@ -8184,7 +8724,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/8/2P5/5P2/6k1/1K4b1/8 w - - 0 68",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -8208,7 +8748,9 @@ export const ENDGAMES: EndgamePos[] = [
       "quietMove",
       "veryLong"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs b",
+    "subtype": "bare-vs-b"
   },
   {
     "id": "lichess-8xzWe",
@@ -8216,7 +8758,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "7k/8/P7/8/1KP4p/8/8/6b1 w - - 0 52",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -8240,7 +8782,9 @@ export const ENDGAMES: EndgamePos[] = [
       "quietMove",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs b",
+    "subtype": "bare-vs-b"
   },
   {
     "id": "lichess-ACm30",
@@ -8248,7 +8792,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "2b5/2P1K3/1P6/Pk6/8/8/8/8 w - - 8 53",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -8272,7 +8816,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "promotion"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs b",
+    "subtype": "bare-vs-b"
   },
   {
     "id": "lichess-7upJT",
@@ -8280,7 +8826,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/8/6P1/pB6/3k1K2/4p2P/8 b - - 1 56",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -8304,7 +8850,9 @@ export const ENDGAMES: EndgamePos[] = [
       "promotion",
       "veryLong"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs bare",
+    "subtype": "b-vs-bare"
   },
   {
     "id": "lichess-5KK7K",
@@ -8312,7 +8860,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/5k2/1B4pK/p3P3/7P/5p2/8/8 b - - 0 42",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -8336,7 +8884,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "quietMove"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs bare",
+    "subtype": "b-vs-bare"
   },
   {
     "id": "lichess-Fcv5G",
@@ -8344,7 +8894,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/5b2/5k2/2p4p/2Pp1P1P/3B4/4K3/8 b - - 20 58",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -8366,7 +8916,9 @@ export const ENDGAMES: EndgamePos[] = [
       "endgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs b",
+    "subtype": "b-vs-b"
   },
   {
     "id": "lichess-FhouG",
@@ -8374,7 +8926,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/3p4/p2Pp1k1/P2pP3/3P1bP1/3K4/3B4 b - - 9 45",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -8397,7 +8949,9 @@ export const ENDGAMES: EndgamePos[] = [
       "master",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs b",
+    "subtype": "b-vs-b"
   },
   {
     "id": "lichess-B8Oj8",
@@ -8405,7 +8959,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/5p2/8/3kPPp1/p1p3P1/P1B1K3/8/3b4 w - - 4 43",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -8427,7 +8981,9 @@ export const ENDGAMES: EndgamePos[] = [
       "endgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs b",
+    "subtype": "b-vs-b"
   },
   {
     "id": "lichess-27myy",
@@ -8435,7 +8991,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/8/8/3PK3/3B4/5p2/3b2k1 b - - 6 49",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -8460,7 +9016,9 @@ export const ENDGAMES: EndgamePos[] = [
       "promotion",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs b",
+    "subtype": "b-vs-b"
   },
   {
     "id": "lichess-Dr7pc",
@@ -8468,7 +9026,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/p6p/1p6/1Pp1p3/P1P1P1Bk/3K1P2/8/2b5 b - - 1 46",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -8490,7 +9048,9 @@ export const ENDGAMES: EndgamePos[] = [
       "endgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs b",
+    "subtype": "b-vs-b"
   },
   {
     "id": "lichess-0TNCt",
@@ -8498,7 +9058,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/p2p4/B1p1p2k/P1P1Pp2/6bP/6K1/8 w - - 4 50",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -8520,7 +9080,9 @@ export const ENDGAMES: EndgamePos[] = [
       "endgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs b",
+    "subtype": "b-vs-b"
   },
   {
     "id": "lichess-Gq0sN",
@@ -8528,7 +9090,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "4B3/6k1/8/p4K1P/4p3/8/7P/8 b - - 0 46",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -8551,7 +9113,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "quietMove"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs bare",
+    "subtype": "b-vs-bare"
   },
   {
     "id": "lichess-CMVHo",
@@ -8559,7 +9123,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/4k3/4P1p1/3PKbP1/8/8/8/8 w - - 3 83",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -8584,7 +9148,9 @@ export const ENDGAMES: EndgamePos[] = [
       "exposedKing",
       "veryLong"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs b",
+    "subtype": "bare-vs-b"
   },
   {
     "id": "lichess-8REg2",
@@ -8592,7 +9158,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/7p/6p1/4p3/8/2pk1BPP/8/2K5 b - - 1 49",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -8614,7 +9180,9 @@ export const ENDGAMES: EndgamePos[] = [
       "endgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs bare",
+    "subtype": "b-vs-bare"
   },
   {
     "id": "lichess-Hgtnt",
@@ -8622,7 +9190,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/8/4Bp1p/3K1P2/6k1/8/8 b - - 3 59",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -8645,7 +9213,9 @@ export const ENDGAMES: EndgamePos[] = [
       "quietMove",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs bare",
+    "subtype": "b-vs-bare"
   },
   {
     "id": "lichess-9hRza",
@@ -8653,7 +9223,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "4K3/8/p2k1B2/bp1p1P2/8/8/8/8 w - - 0 74",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -8676,7 +9246,9 @@ export const ENDGAMES: EndgamePos[] = [
       "endgame",
       "veryLong"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs b",
+    "subtype": "b-vs-b"
   },
   {
     "id": "lichess-DkwoD",
@@ -8684,7 +9256,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/1P1p4/p2b2k1/8/6Kp/8/3B4 w - - 0 63",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -8707,7 +9279,9 @@ export const ENDGAMES: EndgamePos[] = [
       "endgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs b",
+    "subtype": "b-vs-b"
   },
   {
     "id": "lichess-JVwl9",
@@ -8715,7 +9289,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "3k4/6p1/2Pp4/Pp5p/1P3b2/3K1P2/8/8 w - - 1 45",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -8739,7 +9313,9 @@ export const ENDGAMES: EndgamePos[] = [
       "master",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs b",
+    "subtype": "bare-vs-b"
   },
   {
     "id": "lichess-8blzk",
@@ -8747,7 +9323,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/p2P4/1b6/1P1B4/P3pk2/6p1/8/5K2 b - - 3 48",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -8769,7 +9345,9 @@ export const ENDGAMES: EndgamePos[] = [
       "endgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs b",
+    "subtype": "b-vs-b"
   },
   {
     "id": "lichess-KNA1W",
@@ -8777,7 +9355,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "2b5/5p2/pk2p1p1/1p1pP3/1P1P1PKP/P7/1B6/8 w - - 1 31",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -8799,7 +9377,9 @@ export const ENDGAMES: EndgamePos[] = [
       "endgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs b",
+    "subtype": "b-vs-b"
   },
   {
     "id": "lichess-H8sE3",
@@ -8807,7 +9387,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/4Pb2/3P4/2k2p2/5Pp1/6K1/8 w - - 0 45",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -8831,7 +9411,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "promotion"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs b",
+    "subtype": "bare-vs-b"
   },
   {
     "id": "lichess-8VVor",
@@ -8839,7 +9421,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/2b2k2/p2p1B2/Pp1Pp1K1/1P1pP3/3P4/8/8 b - - 2 51",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -8863,7 +9445,9 @@ export const ENDGAMES: EndgamePos[] = [
       "quietMove",
       "sacrifice"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs b",
+    "subtype": "b-vs-b"
   },
   {
     "id": "lichess-9IsqG",
@@ -8871,7 +9455,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/2p5/2P1K1k1/1Pb5/4P3/8/8 w - - 2 41",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -8896,7 +9480,9 @@ export const ENDGAMES: EndgamePos[] = [
       "master",
       "quietMove"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs b",
+    "subtype": "bare-vs-b"
   },
   {
     "id": "lichess-8OLZx",
@@ -8904,7 +9490,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/1pKb4/p2Pkp1p/6p1/1P4P1/P1B5/8/8 w - - 1 47",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -8928,7 +9514,9 @@ export const ENDGAMES: EndgamePos[] = [
       "master",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs b",
+    "subtype": "b-vs-b"
   },
   {
     "id": "lichess-CHlqG",
@@ -8936,7 +9524,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/3k3p/1b1P4/1pp1Pp1P/5P2/1P1KB3/8 b - - 1 42",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -8959,7 +9547,9 @@ export const ENDGAMES: EndgamePos[] = [
       "exposedKing",
       "long"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs b",
+    "subtype": "b-vs-b"
   },
   {
     "id": "lichess-7J9hw",
@@ -8967,7 +9557,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/6bK/5kP1/8/7P/8/8/8 w - - 5 70",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -8991,7 +9581,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "quietMove"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs b",
+    "subtype": "bare-vs-b"
   },
   {
     "id": "lichess-FdP8d",
@@ -8999,7 +9591,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/B6p/1bk2pp1/5P2/p1P3P1/2K3P1/8 w - - 0 46",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -9021,7 +9613,9 @@ export const ENDGAMES: EndgamePos[] = [
       "endgame",
       "long"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs b",
+    "subtype": "b-vs-b"
   },
   {
     "id": "lichess-E6gtR",
@@ -9029,7 +9623,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/4b3/6k1/3p4/2pP2Pp/1pP1B2K/1P6/8 b - - 1 52",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -9052,7 +9646,9 @@ export const ENDGAMES: EndgamePos[] = [
       "short",
       "zugzwang"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs b",
+    "subtype": "b-vs-b"
   },
   {
     "id": "lichess-4uU4d",
@@ -9060,7 +9656,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/p7/1p6/1B6/P1P5/3k2p1/5bK1/8 w - - 6 50",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -9084,7 +9680,9 @@ export const ENDGAMES: EndgamePos[] = [
       "endgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs b",
+    "subtype": "b-vs-b"
   },
   {
     "id": "lichess-7Gq39",
@@ -9092,7 +9690,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/5k2/6p1/1pB3K1/p6P/8/8 b - - 5 68",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -9114,7 +9712,9 @@ export const ENDGAMES: EndgamePos[] = [
       "endgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs bare",
+    "subtype": "b-vs-bare"
   },
   {
     "id": "lichess-1HWTM",
@@ -9122,7 +9722,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/7p/7K/5kP1/4pb2/4B3/5P2/8 b - - 6 51",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -9144,7 +9744,9 @@ export const ENDGAMES: EndgamePos[] = [
       "endgame",
       "long"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs b",
+    "subtype": "b-vs-b"
   },
   {
     "id": "lichess-IT5JC",
@@ -9152,7 +9754,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/4k3/1p6/1Pp2p1p/p1P1bP2/P6P/6B1/6K1 w - - 1 40",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -9175,7 +9777,9 @@ export const ENDGAMES: EndgamePos[] = [
       "master",
       "veryLong"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs b",
+    "subtype": "b-vs-b"
   },
   {
     "id": "lichess-0yD7f",
@@ -9183,7 +9787,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "7b/7P/4BkPK/p1p5/PpPp4/1P6/4P3/8 b - - 0 55",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -9206,7 +9810,9 @@ export const ENDGAMES: EndgamePos[] = [
       "intermezzo",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs b",
+    "subtype": "b-vs-b"
   },
   {
     "id": "lichess-5AwDv",
@@ -9214,7 +9820,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/4bk1p/p1p3p1/1pB2p2/1K6/1PP5/1P3PPP/8 b - - 1 28",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -9237,7 +9843,9 @@ export const ENDGAMES: EndgamePos[] = [
       "endgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs b",
+    "subtype": "b-vs-b"
   },
   {
     "id": "lichess-EY4C6",
@@ -9245,7 +9853,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/p7/3P3p/5K1P/8/2b5/k7/8 w - - 0 53",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -9269,7 +9877,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "master"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs b",
+    "subtype": "bare-vs-b"
   },
   {
     "id": "lichess-B12wl",
@@ -9277,7 +9887,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "4b3/p6B/8/p5P1/4pk1P/2K5/2P5/8 w - - 1 38",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -9300,7 +9910,9 @@ export const ENDGAMES: EndgamePos[] = [
       "endgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs b",
+    "subtype": "b-vs-b"
   },
   {
     "id": "lichess-3APYc",
@@ -9308,7 +9920,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/3k4/8/1p1P1p1p/4p2b/1K2P1BP/5P2/8 b - - 13 54",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -9330,7 +9942,9 @@ export const ENDGAMES: EndgamePos[] = [
       "endgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs b",
+    "subtype": "b-vs-b"
   },
   {
     "id": "lichess-6FLMG",
@@ -9338,7 +9952,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/k7/7p/7K/1p4P1/pB6/8 b - - 1 50",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -9361,7 +9975,9 @@ export const ENDGAMES: EndgamePos[] = [
       "endgame",
       "long"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs bare",
+    "subtype": "b-vs-bare"
   },
   {
     "id": "lichess-3dOY6",
@@ -9369,7 +9985,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/8/2P2b2/PK3k2/8/1P5p/7B b - - 2 55",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -9392,7 +10008,9 @@ export const ENDGAMES: EndgamePos[] = [
       "endgame",
       "long"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs b",
+    "subtype": "b-vs-b"
   },
   {
     "id": "lichess-BuviT",
@@ -9400,7 +10018,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/2p3pK/1pP2k2/P3p2P/4B3/8/3b4 w - - 0 43",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -9423,7 +10041,9 @@ export const ENDGAMES: EndgamePos[] = [
       "quietMove",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs b",
+    "subtype": "b-vs-b"
   },
   {
     "id": "lichess-Cwg58",
@@ -9431,7 +10051,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/6p1/8/7p/pB5P/Pk4P1/2pK4/8 b - - 1 54",
     "category": "Bishop endgame",
     "pieceGroup": "bishop",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -9454,7 +10074,9 @@ export const ENDGAMES: EndgamePos[] = [
       "endgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs bare",
+    "subtype": "b-vs-bare"
   },
   {
     "id": "lichess-ICqWO",
@@ -9462,7 +10084,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "7n/8/pp2kP1K/2p3P1/P1p5/2P5/8/8 w - - 2 47",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -9484,7 +10106,9 @@ export const ENDGAMES: EndgamePos[] = [
       "knightEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs n",
+    "subtype": "bare-vs-n"
   },
   {
     "id": "lichess-BdpUo",
@@ -9492,7 +10116,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/1p2N3/p4n1k/3p2nP/2pP2PK/P7/8/8 w - - 8 59",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -9515,7 +10139,9 @@ export const ENDGAMES: EndgamePos[] = [
       "knightEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "n vs nn",
+    "subtype": "n-vs-nn"
   },
   {
     "id": "lichess-8S9xs",
@@ -9523,7 +10149,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/3N4/1p5p/p7/7P/1k1K4/8/8 b - - 1 52",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -9547,7 +10173,9 @@ export const ENDGAMES: EndgamePos[] = [
       "quietMove",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "n vs bare",
+    "subtype": "n-vs-bare"
   },
   {
     "id": "lichess-DV4RR",
@@ -9555,7 +10183,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/2Pk4/3n3K/6p1/3N4/4p3/6PP/8 b - - 0 52",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -9579,7 +10207,9 @@ export const ENDGAMES: EndgamePos[] = [
       "sacrifice",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "n vs n",
+    "subtype": "n-vs-n"
   },
   {
     "id": "lichess-2nU27",
@@ -9587,7 +10217,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "3k4/7p/3P4/3K4/n3N2P/5p2/8/8 b - - 1 56",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -9612,7 +10242,9 @@ export const ENDGAMES: EndgamePos[] = [
       "promotion",
       "sacrifice"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "n vs n",
+    "subtype": "n-vs-n"
   },
   {
     "id": "lichess-F54rN",
@@ -9620,7 +10252,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "4N1k1/6n1/7K/1p6/8/P7/8/8 w - - 0 51",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -9643,7 +10275,9 @@ export const ENDGAMES: EndgamePos[] = [
       "knightEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "n vs n",
+    "subtype": "n-vs-n"
   },
   {
     "id": "lichess-B2Ge6",
@@ -9651,7 +10285,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "6k1/5p2/4p2K/3pP1NP/3P4/8/5n2/8 b - - 4 47",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -9674,7 +10308,9 @@ export const ENDGAMES: EndgamePos[] = [
       "mateIn1",
       "oneMove"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "n vs n",
+    "subtype": "n-vs-n"
   },
   {
     "id": "lichess-8X0E0",
@@ -9682,7 +10318,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/5NK1/p7/6pp/6k1/P5P1/8 b - - 0 51",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -9705,7 +10341,9 @@ export const ENDGAMES: EndgamePos[] = [
       "master",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "n vs bare",
+    "subtype": "n-vs-bare"
   },
   {
     "id": "lichess-FFBCV",
@@ -9713,7 +10351,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/8/6p1/7p/4K3/5Nk1/8 b - - 1 49",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -9737,7 +10375,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "promotion"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "n vs bare",
+    "subtype": "n-vs-bare"
   },
   {
     "id": "lichess-ICQVI",
@@ -9745,7 +10385,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "5k2/8/8/4N3/3pn3/1p6/1PP3PP/6K1 b - - 0 43",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -9768,7 +10408,9 @@ export const ENDGAMES: EndgamePos[] = [
       "knightEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "n vs n",
+    "subtype": "n-vs-n"
   },
   {
     "id": "lichess-BukRD",
@@ -9776,7 +10418,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/1p3ppp/p3p3/k2pPPK1/P2P2PP/1P1nN3/8/8 b - - 7 38",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -9799,7 +10441,9 @@ export const ENDGAMES: EndgamePos[] = [
       "mateIn2",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "n vs n",
+    "subtype": "n-vs-n"
   },
   {
     "id": "lichess-Eq2zY",
@@ -9807,7 +10451,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/6p1/4k2p/5P1P/3K1P2/p1N5/8 b - - 0 52",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -9829,7 +10473,9 @@ export const ENDGAMES: EndgamePos[] = [
       "knightEndgame",
       "long"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "n vs bare",
+    "subtype": "n-vs-bare"
   },
   {
     "id": "lichess-Bp58n",
@@ -9837,7 +10483,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/8/7P/1k6/1npK4/8/8 w - - 2 51",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -9862,7 +10508,9 @@ export const ENDGAMES: EndgamePos[] = [
       "promotion",
       "veryLong"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs n",
+    "subtype": "bare-vs-n"
   },
   {
     "id": "lichess-D4rFz",
@@ -9870,7 +10518,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/3nN3/8/2p3pp/2P1ppk1/2K1P3/5PPP/8 w - - 4 36",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -9893,7 +10541,9 @@ export const ENDGAMES: EndgamePos[] = [
       "mateIn2",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "n vs n",
+    "subtype": "n-vs-n"
   },
   {
     "id": "lichess-DZhcS",
@@ -9901,7 +10551,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/4n3/1p3k2/5P1p/4K2P/4N3/8 b - - 1 57",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -9924,7 +10574,9 @@ export const ENDGAMES: EndgamePos[] = [
       "quietMove",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "n vs n",
+    "subtype": "n-vs-n"
   },
   {
     "id": "lichess-FN6yT",
@@ -9932,7 +10584,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/8/1P2k3/2P1pn2/4K1p1/8/4N3 b - - 0 58",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -9956,7 +10608,9 @@ export const ENDGAMES: EndgamePos[] = [
       "master",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "n vs n",
+    "subtype": "n-vs-n"
   },
   {
     "id": "lichess-ANO0s",
@@ -9964,7 +10618,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/5n2/ppp2P2/2p3p1/2PkN1P1/1P3K2/P7/8 b - - 0 39",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -9987,7 +10641,9 @@ export const ENDGAMES: EndgamePos[] = [
       "knightEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "n vs n",
+    "subtype": "n-vs-n"
   },
   {
     "id": "lichess-14ROk",
@@ -9995,7 +10651,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/2k5/1p1p1n2/1Pp1p1pp/2P1P3/2NP1K2/6P1/8 w - - 0 32",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -10017,7 +10673,9 @@ export const ENDGAMES: EndgamePos[] = [
       "knightEndgame",
       "veryLong"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "n vs n",
+    "subtype": "n-vs-n"
   },
   {
     "id": "lichess-DxXzd",
@@ -10025,7 +10683,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/8/8/3N2pp/5k2/7K/8 b - - 13 70",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -10051,7 +10709,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "zugzwang"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "n vs bare",
+    "subtype": "n-vs-bare"
   },
   {
     "id": "lichess-5c8M6",
@@ -10059,7 +10719,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/5k2/8/3N4/1p2K3/8/8 b - - 1 56",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -10083,7 +10743,9 @@ export const ENDGAMES: EndgamePos[] = [
       "promotion",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "n vs bare",
+    "subtype": "n-vs-bare"
   },
   {
     "id": "lichess-64KIb",
@@ -10091,7 +10753,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "5k2/8/5p2/7p/4P2P/2p1KnN1/8/8 w - - 4 62",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -10116,7 +10778,9 @@ export const ENDGAMES: EndgamePos[] = [
       "master",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "n vs n",
+    "subtype": "n-vs-n"
   },
   {
     "id": "lichess-39WoB",
@@ -10124,7 +10788,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/7n/7P/6P1/3kp3/8/4K3/8 w - - 1 57",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -10147,7 +10811,9 @@ export const ENDGAMES: EndgamePos[] = [
       "knightEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs n",
+    "subtype": "bare-vs-n"
   },
   {
     "id": "lichess-0dZ7j",
@@ -10155,7 +10821,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/p1N3p1/1nP2k1p/1P4pP/4K1P1/8/8 w - - 0 53",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -10177,7 +10843,9 @@ export const ENDGAMES: EndgamePos[] = [
       "knightEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "n vs n",
+    "subtype": "n-vs-n"
   },
   {
     "id": "lichess-GN4tC",
@@ -10185,7 +10853,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "4k3/6pp/3P4/4N3/pP4P1/1n1K3P/8/8 b - - 0 35",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -10209,7 +10877,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "promotion"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "n vs n",
+    "subtype": "n-vs-n"
   },
   {
     "id": "lichess-AtRmK",
@@ -10217,7 +10887,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "4n3/8/P1k4p/1N4p1/2pK2P1/7P/8/8 b - - 2 46",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -10242,7 +10912,9 @@ export const ENDGAMES: EndgamePos[] = [
       "master",
       "quietMove"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "n vs n",
+    "subtype": "n-vs-n"
   },
   {
     "id": "lichess-BIyQd",
@@ -10250,7 +10922,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/pp3kpp/2p5/6P1/7P/P1P2N2/1PKp2n1/3N4 b - - 2 40",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -10273,7 +10945,9 @@ export const ENDGAMES: EndgamePos[] = [
       "master",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "nn vs n",
+    "subtype": "nn-vs-n"
   },
   {
     "id": "lichess-9RSz4",
@@ -10281,7 +10955,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/3N3P/4k1n1/6p1/3pp3/8/3K1P2/8 w - - 1 49",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -10306,7 +10980,9 @@ export const ENDGAMES: EndgamePos[] = [
       "promotion",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "n vs n",
+    "subtype": "n-vs-n"
   },
   {
     "id": "lichess-FTWvb",
@@ -10314,7 +10990,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/3n2K1/P7/Pk3P2/8/8/8 w - - 1 46",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -10337,7 +11013,9 @@ export const ENDGAMES: EndgamePos[] = [
       "knightEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs n",
+    "subtype": "bare-vs-n"
   },
   {
     "id": "lichess-9nO5A",
@@ -10345,7 +11023,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/5pp1/4p3/2n1P1PP/1k6/4K3/8/8 w - - 1 42",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -10369,7 +11047,9 @@ export const ENDGAMES: EndgamePos[] = [
       "promotion",
       "veryLong"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs n",
+    "subtype": "bare-vs-n"
   },
   {
     "id": "lichess-0S8an",
@@ -10377,7 +11057,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/5n1p/2k2Pp1/PNp5/2K3P1/7P/8/8 b - - 0 47",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -10401,7 +11081,9 @@ export const ENDGAMES: EndgamePos[] = [
       "master",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "n vs n",
+    "subtype": "n-vs-n"
   },
   {
     "id": "lichess-1pkeV",
@@ -10409,7 +11091,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/p7/8/7k/7P/1N1p2K1/8 b - - 7 52",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -10432,7 +11114,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "quietMove"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "n vs bare",
+    "subtype": "n-vs-bare"
   },
   {
     "id": "lichess-HRVWj",
@@ -10440,7 +11124,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/4k3/3n1p1N/6pP/1p1K2P1/6P1/8/8 w - - 1 51",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -10462,7 +11146,9 @@ export const ENDGAMES: EndgamePos[] = [
       "knightEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "n vs n",
+    "subtype": "n-vs-n"
   },
   {
     "id": "lichess-8EYyn",
@@ -10470,7 +11156,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/7P/2N1p1n1/3k4/3P4/8/5p2/5K2 w - - 5 65",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -10495,7 +11181,9 @@ export const ENDGAMES: EndgamePos[] = [
       "promotion",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "n vs n",
+    "subtype": "n-vs-n"
   },
   {
     "id": "lichess-A1jvQ",
@@ -10503,7 +11191,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/p7/3p4/p2Np1k1/2P1P1p1/3P1pK1/8/8 b - - 1 46",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -10526,7 +11214,9 @@ export const ENDGAMES: EndgamePos[] = [
       "quietMove",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "n vs bare",
+    "subtype": "n-vs-bare"
   },
   {
     "id": "lichess-DpybV",
@@ -10534,7 +11224,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/3n1k2/2N1p2p/6p1/2PKP1P1/8/8/8 w - - 0 35",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -10556,7 +11246,9 @@ export const ENDGAMES: EndgamePos[] = [
       "knightEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "n vs n",
+    "subtype": "n-vs-n"
   },
   {
     "id": "lichess-0oGsH",
@@ -10564,7 +11256,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/2p5/1p1p2kp/3P1n2/1PP2KNP/8/8 w - - 2 47",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -10587,7 +11279,9 @@ export const ENDGAMES: EndgamePos[] = [
       "knightEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "n vs n",
+    "subtype": "n-vs-n"
   },
   {
     "id": "lichess-J4131",
@@ -10595,7 +11289,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/5n1P/6N1/8/6p1/5k2/3p4/3K4 w - - 3 78",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -10621,7 +11315,9 @@ export const ENDGAMES: EndgamePos[] = [
       "promotion",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "n vs n",
+    "subtype": "n-vs-n"
   },
   {
     "id": "lichess-1FNCf",
@@ -10629,7 +11325,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/1k3pp1/3p4/p2P2P1/n1PK3P/8/8/8 w - - 0 40",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -10652,7 +11348,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "quietMove"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs n",
+    "subtype": "bare-vs-n"
   },
   {
     "id": "lichess-5ix1u",
@@ -10660,7 +11358,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "6k1/6p1/2PKpp2/4n3/4P3/3P3p/8/8 w - - 1 50",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -10685,7 +11383,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "promotion"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs n",
+    "subtype": "bare-vs-n"
   },
   {
     "id": "lichess-ArfKg",
@@ -10693,7 +11393,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/7p/2k2pp1/2P1p3/6PP/2nN1K2/5P2/8 b - - 2 42",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -10716,7 +11416,9 @@ export const ENDGAMES: EndgamePos[] = [
       "knightEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "n vs n",
+    "subtype": "n-vs-n"
   },
   {
     "id": "lichess-BGq5J",
@@ -10724,7 +11426,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/8/6KP/2p3p1/7k/8/1N6 b - - 0 46",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -10747,7 +11449,9 @@ export const ENDGAMES: EndgamePos[] = [
       "knightEndgame",
       "veryLong"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "n vs bare",
+    "subtype": "n-vs-bare"
   },
   {
     "id": "lichess-2nd1k",
@@ -10755,7 +11459,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/p1n5/p1p5/1PP2k2/3P3p/5P1P/6PK/8 w - - 0 45",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -10778,7 +11482,9 @@ export const ENDGAMES: EndgamePos[] = [
       "knightEndgame",
       "long"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs n",
+    "subtype": "bare-vs-n"
   },
   {
     "id": "lichess-9B3Vb",
@@ -10786,7 +11492,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/P1p1K3/1nP5/3p4/8/5k2/8/8 w - - 0 63",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -10808,7 +11514,9 @@ export const ENDGAMES: EndgamePos[] = [
       "knightEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs n",
+    "subtype": "bare-vs-n"
   },
   {
     "id": "lichess-HLqLm",
@@ -10816,7 +11524,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/5N1n/7P/1K3kp1/8/P7/8/8 b - - 2 53",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -10840,7 +11548,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "quietMove"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "n vs n",
+    "subtype": "n-vs-n"
   },
   {
     "id": "lichess-1dB3I",
@@ -10848,7 +11558,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/1P1N4/2n4p/8/6k1/2K5/8 w - - 0 64",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -10872,7 +11582,9 @@ export const ENDGAMES: EndgamePos[] = [
       "sacrifice",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "n vs n",
+    "subtype": "n-vs-n"
   },
   {
     "id": "lichess-4NryO",
@@ -10880,7 +11592,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/3knp2/5K2/2P2P2/1N6/p7/8 b - - 7 52",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -10906,7 +11618,9 @@ export const ENDGAMES: EndgamePos[] = [
       "promotion",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "n vs n",
+    "subtype": "n-vs-n"
   },
   {
     "id": "lichess-AwQcr",
@@ -10914,7 +11628,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/7K/7P/1p6/p1k5/8/N7 b - - 2 63",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -10938,7 +11652,9 @@ export const ENDGAMES: EndgamePos[] = [
       "promotion",
       "veryLong"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "n vs bare",
+    "subtype": "n-vs-bare"
   },
   {
     "id": "lichess-8N6AA",
@@ -10946,7 +11662,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/pp6/2p5/2P2p2/3NnPpk/1P6/P5K1/8 w - - 1 39",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -10969,7 +11685,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "zugzwang"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "n vs n",
+    "subtype": "n-vs-n"
   },
   {
     "id": "lichess-9meoT",
@@ -10977,7 +11695,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "2n5/6p1/1k3pP1/3p1P2/3P1K2/1N6/8/8 w - - 0 48",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -11001,7 +11719,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "quietMove"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "n vs n",
+    "subtype": "n-vs-n"
   },
   {
     "id": "lichess-83XPl",
@@ -11009,7 +11729,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/1k2K2p/3P4/6p1/1p3n2/8/8/8 w - - 1 46",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -11034,7 +11754,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "promotion"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs n",
+    "subtype": "bare-vs-n"
   },
   {
     "id": "lichess-9zm5W",
@@ -11042,7 +11764,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/3k4/3p2p1/8/3N1KPp/5P2/8 b - - 1 62",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -11065,7 +11787,9 @@ export const ENDGAMES: EndgamePos[] = [
       "knightEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "n vs bare",
+    "subtype": "n-vs-bare"
   },
   {
     "id": "lichess-0nEYQ",
@@ -11073,7 +11797,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/3P2n1/2K3k1/8/7p/8/8 w - - 0 54",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -11098,7 +11822,9 @@ export const ENDGAMES: EndgamePos[] = [
       "promotion",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs n",
+    "subtype": "bare-vs-n"
   },
   {
     "id": "lichess-BOmlW",
@@ -11106,7 +11832,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/5p1k/4pK1P/4P3/6Nn/8/8/8 w - - 11 78",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -11129,7 +11855,9 @@ export const ENDGAMES: EndgamePos[] = [
       "master",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "n vs n",
+    "subtype": "n-vs-n"
   },
   {
     "id": "lichess-3KJBD",
@@ -11137,7 +11865,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/2p5/4k3/p4P1N/p5K1/8/6P1/8 b - - 0 48",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -11161,7 +11889,9 @@ export const ENDGAMES: EndgamePos[] = [
       "knightEndgame",
       "long"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "n vs bare",
+    "subtype": "n-vs-bare"
   },
   {
     "id": "lichess-7uvov",
@@ -11169,7 +11899,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/8/5N2/2k5/5PP1/3p3P/1n1K4 b - - 1 57",
     "category": "Knight endgame",
     "pieceGroup": "knight",
-    "difficulty": "beginner",
+    "difficulty": "intermediate",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -11192,7 +11922,9 @@ export const ENDGAMES: EndgamePos[] = [
       "mateIn2",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "n vs n",
+    "subtype": "n-vs-n"
   },
   {
     "id": "lichess-59YMm",
@@ -11200,7 +11932,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "1q6/6k1/7p/1p3Qp1/1K6/2P4P/1P6/8 b - - 4 54",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -11222,7 +11954,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "queenEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "q vs q",
+    "subtype": "q-vs-q"
   },
   {
     "id": "lichess-FUSXo",
@@ -11230,7 +11964,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "6K1/1p4Q1/kq6/8/8/5P2/8/8 w - - 10 66",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -11256,7 +11990,9 @@ export const ENDGAMES: EndgamePos[] = [
       "quietMove",
       "veryLong"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "q vs q",
+    "subtype": "q-vs-q"
   },
   {
     "id": "lichess-K6IVC",
@@ -11264,7 +12000,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "4k3/1R2P3/p4K2/7p/1P4p1/4r1P1/8/3q4 w - - 0 63",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -11288,7 +12024,9 @@ export const ENDGAMES: EndgamePos[] = [
       "queenRookEndgame",
       "skewer"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs qr",
+    "subtype": "r-vs-qr"
   },
   {
     "id": "lichess-Il84b",
@@ -11296,7 +12034,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/p7/1p2kpQp/2p1p3/4P3/1q4P1/5PK1/8 w - - 0 49",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -11319,7 +12057,9 @@ export const ENDGAMES: EndgamePos[] = [
       "short",
       "skewer"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "q vs q",
+    "subtype": "q-vs-q"
   },
   {
     "id": "lichess-EMIFG",
@@ -11327,7 +12067,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/6pk/4Q2p/6P1/5P1K/1pq4P/8/8 w - - 0 54",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -11350,7 +12090,9 @@ export const ENDGAMES: EndgamePos[] = [
       "queenEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "q vs q",
+    "subtype": "q-vs-q"
   },
   {
     "id": "lichess-46RIq",
@@ -11358,7 +12100,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/5pk1/4p1p1/8/Pq6/6QP/1P5K/8 w - - 6 44",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -11380,7 +12122,9 @@ export const ENDGAMES: EndgamePos[] = [
       "queenEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "q vs q",
+    "subtype": "q-vs-q"
   },
   {
     "id": "lichess-4F4po",
@@ -11388,7 +12132,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/6p1/4pp1k/2P5/3q1PP1/6K1/P2p4/1Q6 w - - 2 49",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -11411,7 +12155,9 @@ export const ENDGAMES: EndgamePos[] = [
       "queenEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "q vs q",
+    "subtype": "q-vs-q"
   },
   {
     "id": "lichess-E3rxx",
@@ -11419,7 +12165,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "2Q5/5pkp/6p1/8/P7/5q2/1K5P/8 w - - 2 49",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -11442,7 +12188,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "queenEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "q vs q",
+    "subtype": "q-vs-q"
   },
   {
     "id": "lichess-1vjJW",
@@ -11450,7 +12198,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "6k1/2r4p/p5pP/4Q3/2r5/8/P4PP1/6K1 w - - 1 35",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -11473,7 +12221,9 @@ export const ENDGAMES: EndgamePos[] = [
       "oneMove",
       "queenRookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "q vs rr",
+    "subtype": "q-vs-rr"
   },
   {
     "id": "lichess-IsFwA",
@@ -11481,7 +12231,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "6k1/8/5pp1/7p/3PQ3/5PKP/5P2/3q4 b - - 8 59",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -11505,7 +12255,9 @@ export const ENDGAMES: EndgamePos[] = [
       "queenEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "q vs q",
+    "subtype": "q-vs-q"
   },
   {
     "id": "lichess-I52b8",
@@ -11513,7 +12265,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/5p1p/7k/6p1/1p3Q2/3K1PP1/q1p4P/8 w - - 0 44",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -11536,7 +12288,9 @@ export const ENDGAMES: EndgamePos[] = [
       "mateIn3",
       "queenEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "q vs q",
+    "subtype": "q-vs-q"
   },
   {
     "id": "lichess-743Zm",
@@ -11544,7 +12298,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "6k1/2q3pp/5p2/p7/8/P1Q2P1P/1P4P1/7K b - - 8 40",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -11567,7 +12321,9 @@ export const ENDGAMES: EndgamePos[] = [
       "queenEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "q vs q",
+    "subtype": "q-vs-q"
   },
   {
     "id": "lichess-FjB2F",
@@ -11575,7 +12331,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "1R6/5P2/3K4/4Pk2/8/p7/8/3q4 w - - 2 56",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -11601,7 +12357,9 @@ export const ENDGAMES: EndgamePos[] = [
       "queenRookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs q",
+    "subtype": "r-vs-q"
   },
   {
     "id": "lichess-8tV9o",
@@ -11609,7 +12367,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/2p1k3/2Qq4/P1pPp2p/2P3p1/8/6PP/6K1 b - - 0 39",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -11631,7 +12389,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "queenEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "q vs q",
+    "subtype": "q-vs-q"
   },
   {
     "id": "lichess-KIZic",
@@ -11639,7 +12399,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/2pk4/3p1Q2/1p4r1/5K2/6r1/3R4/8 b - - 5 49",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -11662,7 +12422,9 @@ export const ENDGAMES: EndgamePos[] = [
       "queenRookEndgame",
       "skewer"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "qr vs rr",
+    "subtype": "qr-vs-rr"
   },
   {
     "id": "lichess-5nBcG",
@@ -11670,7 +12432,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "1r4k1/5pp1/1R2p2p/1Pr1P3/1Q6/7P/5PP1/6K1 b - - 0 33",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -11693,7 +12455,9 @@ export const ENDGAMES: EndgamePos[] = [
       "queenRookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "qr vs rr",
+    "subtype": "qr-vs-rr"
   },
   {
     "id": "lichess-C8sH5",
@@ -11701,7 +12465,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "3R4/2k5/7p/2P2pp1/1P2p3/7P/2pr1PP1/4Q1K1 b - - 0 41",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -11725,7 +12489,9 @@ export const ENDGAMES: EndgamePos[] = [
       "queenRookEndgame",
       "veryLong"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "qr vs r",
+    "subtype": "qr-vs-r"
   },
   {
     "id": "lichess-9sfe4",
@@ -11733,7 +12499,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/4Q3/6p1/p6p/3pqk1P/P7/KP4P1/8 w - - 6 41",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -11757,7 +12523,9 @@ export const ENDGAMES: EndgamePos[] = [
       "oneMove",
       "queenEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "q vs q",
+    "subtype": "q-vs-q"
   },
   {
     "id": "lichess-A8qOR",
@@ -11765,7 +12533,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/8/6kp/KP3q2/8/8/2Q5 w - - 3 69",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -11788,7 +12556,9 @@ export const ENDGAMES: EndgamePos[] = [
       "queenEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "q vs q",
+    "subtype": "q-vs-q"
   },
   {
     "id": "lichess-DovCt",
@@ -11796,7 +12566,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "7k/8/2p5/p1Pp4/4q1p1/1P2Q3/5PK1/8 w - - 4 50",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -11818,7 +12588,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "queenEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "q vs q",
+    "subtype": "q-vs-q"
   },
   {
     "id": "lichess-E6Txq",
@@ -11826,7 +12598,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "1Q6/5p1k/8/5p1p/P6P/6PK/8/3q4 b - - 0 51",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -11849,7 +12621,9 @@ export const ENDGAMES: EndgamePos[] = [
       "oneMove",
       "queenEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "q vs q",
+    "subtype": "q-vs-q"
   },
   {
     "id": "lichess-FuMJs",
@@ -11857,7 +12631,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/1Q2q1pp/4k3/8/4P1K1/8/8 w - - 0 41",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -11881,7 +12655,9 @@ export const ENDGAMES: EndgamePos[] = [
       "short",
       "swallowstailMate"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "q vs q",
+    "subtype": "q-vs-q"
   },
   {
     "id": "lichess-09jUo",
@@ -11889,7 +12665,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "QK6/8/2qk4/8/8/8/8/8 b - - 0 66",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -11912,7 +12688,9 @@ export const ENDGAMES: EndgamePos[] = [
       "oneMove",
       "queenEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "q vs q",
+    "subtype": "q-vs-q"
   },
   {
     "id": "lichess-AF0kp",
@@ -11920,7 +12698,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/5k2/6p1/4pq2/8/4p1R1/4R1K1 w - - 0 43",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -11943,7 +12721,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pin",
       "queenRookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "rr vs q",
+    "subtype": "rr-vs-q"
   },
   {
     "id": "lichess-98KNM",
@@ -11951,7 +12731,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/6pk/8/P7/5qP1/8/Q3K2P/8 b - - 12 72",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -11976,7 +12756,9 @@ export const ENDGAMES: EndgamePos[] = [
       "short",
       "skewer"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "q vs q",
+    "subtype": "q-vs-q"
   },
   {
     "id": "lichess-2aisU",
@@ -11984,7 +12766,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/7Q/5kp1/3q1p1P/p4P2/8/6P1/7K b - - 0 59",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -12006,7 +12788,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "queenEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "q vs q",
+    "subtype": "q-vs-q"
   },
   {
     "id": "lichess-4WWUV",
@@ -12014,7 +12798,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/5pk1/6pp/8/6PK/4r3/3Q4 b - - 5 59",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -12038,7 +12822,9 @@ export const ENDGAMES: EndgamePos[] = [
       "queenRookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "q vs r",
+    "subtype": "q-vs-r"
   },
   {
     "id": "lichess-JgaJc",
@@ -12046,7 +12832,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/3q4/6p1/3p2kp/1P1Q4/6KP/6P1/8 w - - 3 48",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -12069,7 +12855,9 @@ export const ENDGAMES: EndgamePos[] = [
       "oneMove",
       "queenEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "q vs q",
+    "subtype": "q-vs-q"
   },
   {
     "id": "lichess-5zZTY",
@@ -12077,7 +12865,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/p4Pk1/3p4/5q2/1p6/1P1R1p2/P1K2R2/8 b - - 0 33",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -12101,7 +12889,9 @@ export const ENDGAMES: EndgamePos[] = [
       "master",
       "queenRookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "rr vs q",
+    "subtype": "rr-vs-q"
   },
   {
     "id": "lichess-EmQ1H",
@@ -12109,7 +12899,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "2k5/2P1R3/p2P1r2/2P5/3K4/8/6p1/5q2 w - - 0 50",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -12135,7 +12925,9 @@ export const ENDGAMES: EndgamePos[] = [
       "promotion",
       "queenRookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs qr",
+    "subtype": "r-vs-qr"
   },
   {
     "id": "lichess-4lGmE",
@@ -12143,7 +12935,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/2K5/8/2P2qp1/1Q4k1/8/8 b - - 0 65",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -12167,7 +12959,9 @@ export const ENDGAMES: EndgamePos[] = [
       "queenEndgame",
       "veryLong"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "q vs q",
+    "subtype": "q-vs-q"
   },
   {
     "id": "lichess-7Rmai",
@@ -12175,7 +12969,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "7k/1R6/6K1/8/1pP5/6PP/5r2/q7 w - - 0 45",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -12198,7 +12992,9 @@ export const ENDGAMES: EndgamePos[] = [
       "queenRookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs qr",
+    "subtype": "r-vs-qr"
   },
   {
     "id": "lichess-BT5Ek",
@@ -12206,7 +13002,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/6k1/5p2/3P2pp/1p4P1/1P3PKP/P2Q4/1q6 b - - 0 49",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -12229,7 +13025,9 @@ export const ENDGAMES: EndgamePos[] = [
       "queenEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "q vs q",
+    "subtype": "q-vs-q"
   },
   {
     "id": "lichess-3Dx87",
@@ -12237,7 +13035,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/pp6/8/2pP2p1/5qk1/7p/P4Q2/6K1 w - - 12 51",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -12260,7 +13058,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "queenEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "q vs q",
+    "subtype": "q-vs-q"
   },
   {
     "id": "lichess-4w6fB",
@@ -12268,7 +13068,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/p7/1pk5/7P/1PKQ4/P4q2/8 b - - 2 48",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -12291,7 +13091,9 @@ export const ENDGAMES: EndgamePos[] = [
       "oneMove",
       "queenEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "q vs q",
+    "subtype": "q-vs-q"
   },
   {
     "id": "lichess-75YZa",
@@ -12299,7 +13101,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "3Q4/5pkp/3p2p1/1P1Pp1P1/4Pq2/5P2/6K1/8 w - - 4 38",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -12322,7 +13124,9 @@ export const ENDGAMES: EndgamePos[] = [
       "queenEndgame",
       "veryLong"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "q vs q",
+    "subtype": "q-vs-q"
   },
   {
     "id": "lichess-GsLVe",
@@ -12330,7 +13134,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "5R2/1p4kp/3q2p1/p7/6PP/7K/5R2/8 w - - 5 41",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -12354,7 +13158,9 @@ export const ENDGAMES: EndgamePos[] = [
       "mateIn3",
       "queenRookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "rr vs q",
+    "subtype": "rr-vs-q"
   },
   {
     "id": "lichess-9Ik6v",
@@ -12362,7 +13168,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/1p4q1/pk1KP3/4Q3/3P3P/8/8/8 b - - 6 73",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -12385,7 +13191,9 @@ export const ENDGAMES: EndgamePos[] = [
       "queenEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "q vs q",
+    "subtype": "q-vs-q"
   },
   {
     "id": "lichess-12Xq3",
@@ -12393,7 +13201,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/1p6/p7/4pQ2/8/2PK2P1/PP4k1/4q3 b - - 2 53",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -12416,7 +13224,9 @@ export const ENDGAMES: EndgamePos[] = [
       "short",
       "skewer"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "q vs q",
+    "subtype": "q-vs-q"
   },
   {
     "id": "lichess-Az85C",
@@ -12424,7 +13234,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "7k/6p1/7p/4P3/3Q1P2/8/1r1p2PP/2r3RK b - - 6 37",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -12449,7 +13259,9 @@ export const ENDGAMES: EndgamePos[] = [
       "queenRookEndgame",
       "veryLong"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "qr vs rr",
+    "subtype": "qr-vs-rr"
   },
   {
     "id": "lichess-2doON",
@@ -12457,7 +13269,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "2Q5/7p/6p1/6P1/1p1k1K2/1P6/8/4q3 w - - 0 46",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -12480,7 +13292,9 @@ export const ENDGAMES: EndgamePos[] = [
       "oneMove",
       "queenEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "q vs q",
+    "subtype": "q-vs-q"
   },
   {
     "id": "lichess-AKjqK",
@@ -12488,7 +13302,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "2KQ4/k7/8/P2q4/8/8/8/8 b - - 1 79",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -12511,7 +13325,9 @@ export const ENDGAMES: EndgamePos[] = [
       "oneMove",
       "queenEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "q vs q",
+    "subtype": "q-vs-q"
   },
   {
     "id": "lichess-B5zQd",
@@ -12519,7 +13335,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "1Q2q3/4kp2/4p1p1/3pP3/8/8/6PK/8 w - - 11 49",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -12542,7 +13358,9 @@ export const ENDGAMES: EndgamePos[] = [
       "oneMove",
       "queenEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "q vs q",
+    "subtype": "q-vs-q"
   },
   {
     "id": "lichess-CMIfN",
@@ -12550,7 +13368,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/p6p/1p1q4/3Pkp2/1P6/P2Q3P/6K1/8 b - - 2 39",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -12572,7 +13390,9 @@ export const ENDGAMES: EndgamePos[] = [
       "queenEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "q vs q",
+    "subtype": "q-vs-q"
   },
   {
     "id": "lichess-9Hzm7",
@@ -12580,7 +13400,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "6r1/pp5P/3kp3/8/7Q/8/PP3P1K/6r1 b - - 0 47",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -12604,7 +13424,9 @@ export const ENDGAMES: EndgamePos[] = [
       "queenRookEndgame",
       "skewer"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "q vs rr",
+    "subtype": "q-vs-rr"
   },
   {
     "id": "lichess-7arJC",
@@ -12612,7 +13434,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/1p3p1k/p1p1qQp1/7p/8/2P2PK1/1P4PP/8 w - - 4 28",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -12634,7 +13456,9 @@ export const ENDGAMES: EndgamePos[] = [
       "queenEndgame",
       "veryLong"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "q vs q",
+    "subtype": "q-vs-q"
   },
   {
     "id": "lichess-3nxwz",
@@ -12642,7 +13466,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/6p1/p2PQp1p/P3pq2/4k2P/6PK/8 w - - 1 45",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -12665,7 +13489,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "queenEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "q vs q",
+    "subtype": "q-vs-q"
   },
   {
     "id": "lichess-9TRH6",
@@ -12673,7 +13499,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/5kp1/p1pR1p2/8/PPR5/2P1q3/6P1/7K b - - 1 34",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -12695,7 +13521,9 @@ export const ENDGAMES: EndgamePos[] = [
       "queenRookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "rr vs q",
+    "subtype": "rr-vs-q"
   },
   {
     "id": "lichess-FBNET",
@@ -12703,7 +13531,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "1Q6/8/3p1ppk/2pPq2p/4P2P/6P1/5PK1/8 w - - 4 40",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -12726,7 +13554,9 @@ export const ENDGAMES: EndgamePos[] = [
       "oneMove",
       "queenEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "q vs q",
+    "subtype": "q-vs-q"
   },
   {
     "id": "lichess-HGTzR",
@@ -12734,7 +13564,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "3Q4/1p5p/1Pq1p1p1/4Pk2/8/7P/6PK/8 w - - 9 42",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -12757,7 +13587,9 @@ export const ENDGAMES: EndgamePos[] = [
       "queenEndgame",
       "veryLong"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "q vs q",
+    "subtype": "q-vs-q"
   },
   {
     "id": "lichess-JNCFh",
@@ -12765,7 +13597,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "4Q3/3P4/1K5p/6k1/5p2/8/3qp3/8 w - - 4 59",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -12789,7 +13621,9 @@ export const ENDGAMES: EndgamePos[] = [
       "queenEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "q vs q",
+    "subtype": "q-vs-q"
   },
   {
     "id": "lichess-FP45S",
@@ -12797,7 +13631,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "6k1/p5pp/2P5/3P4/2Q1KPr1/P6r/8/8 b - - 4 42",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -12822,7 +13656,9 @@ export const ENDGAMES: EndgamePos[] = [
       "sacrifice",
       "skewer"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "q vs rr",
+    "subtype": "q-vs-rr"
   },
   {
     "id": "lichess-IFua3",
@@ -12830,7 +13666,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "5r2/1P4rk/8/P4Kp1/2Q2p2/5P2/8/8 w - - 3 88",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -12855,7 +13691,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "queenRookEndgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "q vs rr",
+    "subtype": "q-vs-rr"
   },
   {
     "id": "lichess-6AZqf",
@@ -12863,7 +13701,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/1k6/8/2p1P3/8/1P1P2qp/1PP5/1K5Q b - - 0 42",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -12887,7 +13725,9 @@ export const ENDGAMES: EndgamePos[] = [
       "queenEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "q vs q",
+    "subtype": "q-vs-q"
   },
   {
     "id": "lichess-63H0t",
@@ -12895,7 +13735,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/8/2qkp3/PR4P1/1KP5/8/8 w - - 7 45",
     "category": "Queen endgame",
     "pieceGroup": "queen",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -12919,7 +13759,9 @@ export const ENDGAMES: EndgamePos[] = [
       "queenRookEndgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs q",
+    "subtype": "r-vs-q"
   },
   {
     "id": "lichess-0SZVm",
@@ -12927,7 +13769,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "5rk1/pp2R1p1/7p/3p4/2p5/2P2bP1/PPQB1qPK/8 w - - 4 27",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -12952,7 +13794,9 @@ export const ENDGAMES: EndgamePos[] = [
       "master",
       "sacrifice"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bqr vs bqr",
+    "subtype": "bqr-vs-bqr"
   },
   {
     "id": "lichess-0dtBe",
@@ -12960,7 +13804,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/6p1/3b3p/8/6Pk/7P/6K1/4N3 w - - 3 45",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -12982,7 +13826,9 @@ export const ENDGAMES: EndgamePos[] = [
       "mateIn1",
       "oneMove"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "n vs b",
+    "subtype": "n-vs-b"
   },
   {
     "id": "lichess-1Yc4Z",
@@ -12990,7 +13836,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "7k/R7/5pK1/5p2/8/b7/5P2/7r w - - 0 61",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -13014,7 +13860,9 @@ export const ENDGAMES: EndgamePos[] = [
       "mateIn2",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs br",
+    "subtype": "r-vs-br"
   },
   {
     "id": "lichess-1ZtDm",
@@ -13022,7 +13870,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "7r/p7/1p6/2p2p2/3k1N2/1P3P2/P1PK4/8 w - - 1 34",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -13044,7 +13892,9 @@ export const ENDGAMES: EndgamePos[] = [
       "fork",
       "long"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "n vs r",
+    "subtype": "n-vs-r"
   },
   {
     "id": "lichess-1zC53",
@@ -13052,7 +13902,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/p1pK2k1/1pr5/4P1pp/8/8/7P/8 w - - 0 35",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -13073,7 +13923,9 @@ export const ENDGAMES: EndgamePos[] = [
       "endgame",
       "long"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs r",
+    "subtype": "bare-vs-r"
   },
   {
     "id": "lichess-2DL3w",
@@ -13081,7 +13933,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/4Qp1k/2R1p1pp/2p1P3/2P2P1P/1P4PK/q2r4/8 b - - 3 49",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -13104,7 +13956,9 @@ export const ENDGAMES: EndgamePos[] = [
       "mateIn2",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "qr vs qr",
+    "subtype": "qr-vs-qr"
   },
   {
     "id": "lichess-318oF",
@@ -13112,7 +13966,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "3r2k1/3P1p2/2p4p/4N1p1/4n3/2P5/P1q2PPP/3R1RK1 w - - 1 23",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -13133,7 +13987,9 @@ export const ENDGAMES: EndgamePos[] = [
       "equality",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "nrr vs nqr",
+    "subtype": "nrr-vs-nqr"
   },
   {
     "id": "lichess-3xnyb",
@@ -13141,7 +13997,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "2k1r3/ppp3b1/5p2/8/2Qp3p/P4qB1/1PP2P1P/R5K1 w - - 0 22",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -13164,7 +14020,9 @@ export const ENDGAMES: EndgamePos[] = [
       "oneMove",
       "queensideAttack"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bqr vs bqr",
+    "subtype": "bqr-vs-bqr"
   },
   {
     "id": "lichess-5eqc8",
@@ -13172,7 +14030,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/pR3r1k/7p/3Q2pK/P5P1/4q2P/1R6/8 b - - 1 36",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -13194,7 +14052,9 @@ export const ENDGAMES: EndgamePos[] = [
       "mateIn1",
       "oneMove"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "qrr vs qr",
+    "subtype": "qrr-vs-qr"
   },
   {
     "id": "lichess-5kin4",
@@ -13202,7 +14062,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/p4ppk/3p2q1/3P1R1p/2r5/6r1/P5P1/1Q3RK1 w - - 2 32",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -13225,7 +14085,9 @@ export const ENDGAMES: EndgamePos[] = [
       "mateIn3",
       "pin"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "qrr vs qrr",
+    "subtype": "qrr-vs-qrr"
   },
   {
     "id": "lichess-5qAyj",
@@ -13233,7 +14095,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/5bk1/1P3p1p/Q3q1p1/8/7P/6PK/8 w - - 1 39",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -13255,7 +14117,9 @@ export const ENDGAMES: EndgamePos[] = [
       "endgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "q vs bq",
+    "subtype": "q-vs-bq"
   },
   {
     "id": "lichess-6FW5Y",
@@ -13263,7 +14127,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "6Q1/4p3/r1ppk1p1/8/2qPn3/Pp3P2/1P1R2P1/1K5R b - - 4 29",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -13287,7 +14151,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "sacrifice"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "qrr vs nqr",
+    "subtype": "qrr-vs-nqr"
   },
   {
     "id": "lichess-6X79q",
@@ -13295,7 +14161,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "6k1/8/p7/2Np4/3P2q1/2P5/P4K2/4R3 w - - 0 32",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -13317,7 +14183,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pin",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "nr vs q",
+    "subtype": "nr-vs-q"
   },
   {
     "id": "lichess-6r1OG",
@@ -13325,7 +14193,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "6k1/1Q3n1p/8/pP3Kp1/P7/3r2P1/7P/8 b - - 3 45",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -13348,7 +14216,9 @@ export const ENDGAMES: EndgamePos[] = [
       "master",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "q vs nr",
+    "subtype": "q-vs-nr"
   },
   {
     "id": "lichess-7AhlZ",
@@ -13356,7 +14226,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "6k1/p4pbp/2p3p1/8/P2q4/1Pr5/4QR1P/3B2K1 w - - 0 28",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -13379,7 +14249,9 @@ export const ENDGAMES: EndgamePos[] = [
       "mate",
       "mateIn3"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bqr vs bqr",
+    "subtype": "bqr-vs-bqr"
   },
   {
     "id": "lichess-7ImUu",
@@ -13387,7 +14259,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "5rk1/ppp3pp/6q1/2PR4/PP6/5PQ1/7P/6K1 b - - 0 26",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -13409,7 +14281,9 @@ export const ENDGAMES: EndgamePos[] = [
       "fork",
       "long"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "qr vs qr",
+    "subtype": "qr-vs-qr"
   },
   {
     "id": "lichess-7pjL8",
@@ -13417,7 +14291,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "6k1/1p4pp/p7/3NQ3/2P5/5r1b/PP1K3P/q7 w - - 0 30",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -13440,7 +14314,9 @@ export const ENDGAMES: EndgamePos[] = [
       "mate",
       "mateIn3"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "nq vs bqr",
+    "subtype": "nq-vs-bqr"
   },
   {
     "id": "lichess-8DIuo",
@@ -13448,7 +14324,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/5B1K/n5P1/6k1/1p6/8/8 w - - 2 60",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -13471,7 +14347,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "promotion"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs n",
+    "subtype": "b-vs-n"
   },
   {
     "id": "lichess-8QvSH",
@@ -13479,7 +14357,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "5B2/7R/8/1p1b1p2/1P2pPk1/4b3/6PK/3r4 w - - 2 41",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -13501,7 +14379,9 @@ export const ENDGAMES: EndgamePos[] = [
       "mate",
       "mateIn3"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "br vs bbr",
+    "subtype": "br-vs-bbr"
   },
   {
     "id": "lichess-8biQw",
@@ -13509,7 +14389,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/R7/6p1/N1p4p/5k2/1P5P/2r3P1/7K b - - 0 36",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -13531,7 +14411,9 @@ export const ENDGAMES: EndgamePos[] = [
       "mate",
       "mateIn3"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "nr vs r",
+    "subtype": "nr-vs-r"
   },
   {
     "id": "lichess-8xMCm",
@@ -13539,7 +14421,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "1rr3k1/p4pp1/5p1p/8/3P4/2P3PP/qP3P2/1QKRR3 b - - 3 23",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -13563,7 +14445,9 @@ export const ENDGAMES: EndgamePos[] = [
       "mate",
       "mateIn3"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "qrr vs qrr",
+    "subtype": "qrr-vs-qrr"
   },
   {
     "id": "lichess-AuCrD",
@@ -13571,7 +14455,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/1k6/1P6/p1Pq4/2K5/8/8 w - - 3 82",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -13593,7 +14477,9 @@ export const ENDGAMES: EndgamePos[] = [
       "hangingPiece",
       "veryLong"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs q",
+    "subtype": "bare-vs-q"
   },
   {
     "id": "lichess-BLHuN",
@@ -13601,7 +14487,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/4R1pk/3R4/1p4r1/8/1P3K1p/P7/8 b - - 0 43",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -13620,7 +14506,9 @@ export const ENDGAMES: EndgamePos[] = [
     "themes": [
       "endgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "rr vs r",
+    "subtype": "rr-vs-r"
   },
   {
     "id": "lichess-Bz3Vn",
@@ -13628,7 +14516,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "1r4k1/7p/3q2p1/2pP3P/3bPQ2/6K1/PP4P1/1R5R b - - 2 26",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -13648,7 +14536,9 @@ export const ENDGAMES: EndgamePos[] = [
       "endgame",
       "master"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "qrr vs bqr",
+    "subtype": "qrr-vs-bqr"
   },
   {
     "id": "lichess-CGh2h",
@@ -13656,7 +14546,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "3q3k/pB1r1pp1/1p2pn1p/8/8/1P2Q2P/P4PP1/2R3K1 w - - 2 28",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -13678,7 +14568,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "pin"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bqr vs nqr",
+    "subtype": "bqr-vs-nqr"
   },
   {
     "id": "lichess-EGQ92",
@@ -13686,7 +14578,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "r5k1/npp3p1/p3N1pp/P2P4/1Pq5/5Q1P/8/5R1K w - - 0 29",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -13708,7 +14600,9 @@ export const ENDGAMES: EndgamePos[] = [
       "mateIn2",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "nqr vs nqr",
+    "subtype": "nqr-vs-nqr"
   },
   {
     "id": "lichess-Ebx1g",
@@ -13716,7 +14610,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "2r3k1/ppQ2pp1/4b2p/3p4/P7/3B2P1/1q3PP1/2R3K1 w - - 1 27",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -13738,7 +14632,9 @@ export const ENDGAMES: EndgamePos[] = [
       "mateIn2",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bqr vs bqr",
+    "subtype": "bqr-vs-bqr"
   },
   {
     "id": "lichess-Ecee5",
@@ -13746,7 +14642,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "r5k1/1R3ppp/8/r5P1/3P1P1b/2P5/1R5P/6K1 w - - 0 34",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -13769,7 +14665,9 @@ export const ENDGAMES: EndgamePos[] = [
       "mateIn2",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "rr vs brr",
+    "subtype": "rr-vs-brr"
   },
   {
     "id": "lichess-EoOOU",
@@ -13777,7 +14675,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "6k1/1pb3q1/8/6pp/3B1p2/3Q1PnP/PP4PN/6K1 b - - 0 30",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -13801,7 +14699,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "sacrifice"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bnq vs bnq",
+    "subtype": "bnq-vs-bnq"
   },
   {
     "id": "lichess-Exc2V",
@@ -13809,7 +14709,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "6Bk/p1R5/6r1/5p2/4bP2/5p2/PP5P/5R1K b - - 0 42",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -13833,7 +14733,9 @@ export const ENDGAMES: EndgamePos[] = [
       "mateIn1",
       "oneMove"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "brr vs br",
+    "subtype": "brr-vs-br"
   },
   {
     "id": "lichess-FeyL7",
@@ -13841,7 +14743,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "4rk2/1bp2p1Q/p7/1p6/5p2/P1NPqP2/1PP3PP/1R5K b - - 0 26",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -13865,7 +14767,9 @@ export const ENDGAMES: EndgamePos[] = [
       "sacrifice",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "nqr vs bqr",
+    "subtype": "nqr-vs-bqr"
   },
   {
     "id": "lichess-GbUwy",
@@ -13873,7 +14777,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/p7/8/2kP1K2/2P1n2p/1P6/P7/8 w - - 0 56",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -13895,7 +14799,9 @@ export const ENDGAMES: EndgamePos[] = [
       "hangingPiece",
       "veryLong"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs n",
+    "subtype": "bare-vs-n"
   },
   {
     "id": "lichess-HSGIU",
@@ -13903,7 +14809,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "6k1/6p1/p6p/1p1p3P/2pPb3/2P3q1/PP4r1/K2BQ1R1 w - - 0 35",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -13925,7 +14831,9 @@ export const ENDGAMES: EndgamePos[] = [
       "short",
       "xRayAttack"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bqr vs bqr",
+    "subtype": "bqr-vs-bqr"
   },
   {
     "id": "lichess-Ha1kc",
@@ -13933,7 +14841,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "2k5/ppp2Bpb/7p/7P/6r1/8/PPPK4/4R3 w - - 0 25",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -13955,7 +14863,9 @@ export const ENDGAMES: EndgamePos[] = [
       "fork",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "br vs br",
+    "subtype": "br-vs-br"
   },
   {
     "id": "lichess-I0Mdm",
@@ -13963,7 +14873,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "3r2k1/p5p1/7p/1N2p3/3b4/8/P4PPP/3R2K1 b - - 4 25",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -13985,7 +14895,9 @@ export const ENDGAMES: EndgamePos[] = [
       "endgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "nr vs br",
+    "subtype": "nr-vs-br"
   },
   {
     "id": "lichess-IRoeW",
@@ -13993,7 +14905,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/6k1/4B2p/1p2p2K/1p1pn1P1/1P1P4/P7/8 w - - 0 41",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -14015,7 +14927,9 @@ export const ENDGAMES: EndgamePos[] = [
       "hangingPiece",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "b vs n",
+    "subtype": "b-vs-n"
   },
   {
     "id": "lichess-JFMLC",
@@ -14023,7 +14937,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "6k1/p2q1pp1/1p1r4/2p5/P3rRPP/6QK/3R4/8 w - - 0 36",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -14045,7 +14959,9 @@ export const ENDGAMES: EndgamePos[] = [
       "master",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "qrr vs qrr",
+    "subtype": "qrr-vs-qrr"
   },
   {
     "id": "lichess-15NLm",
@@ -14053,7 +14969,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "4r3/5p2/1k3n1r/1PNPp3/2K5/7p/8/4RR2 w - - 0 42",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -14078,7 +14994,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "sacrifice"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "nrr vs nrr",
+    "subtype": "nrr-vs-nrr"
   },
   {
     "id": "lichess-1IiYQ",
@@ -14086,7 +15004,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/1p1k2r1/p1n2Rp1/8/1PP2P1P/P1K3P1/8/8 b - - 2 48",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -14109,7 +15027,9 @@ export const ENDGAMES: EndgamePos[] = [
       "short",
       "trappedPiece"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs nr",
+    "subtype": "r-vs-nr"
   },
   {
     "id": "lichess-2VCo8",
@@ -14117,7 +15037,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/p4kpp/1p3p2/2b1n3/8/2P1P1PP/r4PB1/2B1R1K1 w - - 0 28",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -14140,7 +15060,9 @@ export const ENDGAMES: EndgamePos[] = [
       "fork",
       "long"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bbr vs bnr",
+    "subtype": "bbr-vs-bnr"
   },
   {
     "id": "lichess-3f7Ae",
@@ -14148,7 +15070,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "2k5/pp4bp/2p3p1/2P2pB1/1P6/P7/2r1r1PP/3R2RK w - - 2 30",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -14171,7 +15093,9 @@ export const ENDGAMES: EndgamePos[] = [
       "endgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "brr vs brr",
+    "subtype": "brr-vs-brr"
   },
   {
     "id": "lichess-3jPkj",
@@ -14179,7 +15103,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "5b1k/5p1p/3p1Np1/2pP2P1/P3QP2/1Pq4P/3p2K1/8 w - - 0 38",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -14202,7 +15126,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pin",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "nq vs bq",
+    "subtype": "nq-vs-bq"
   },
   {
     "id": "lichess-4GLdr",
@@ -14210,7 +15136,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "6k1/6pp/p3R3/1p4p1/4N3/P3P3/1r5r/2R2K2 w - - 0 31",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -14232,7 +15158,9 @@ export const ENDGAMES: EndgamePos[] = [
       "mateIn2",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "nrr vs rr",
+    "subtype": "nrr-vs-rr"
   },
   {
     "id": "lichess-4kOnL",
@@ -14240,7 +15168,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/1P5p/2n2p2/8/3k1P2/1Ppr2P1/4KP1P/3R4 b - - 2 46",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -14259,7 +15187,9 @@ export const ENDGAMES: EndgamePos[] = [
     "themes": [
       "endgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs nr",
+    "subtype": "r-vs-nr"
   },
   {
     "id": "lichess-4kiZi",
@@ -14267,7 +15197,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "4r1k1/pQ3p1p/6pP/4q3/3pP1PK/5R2/8/8 w - - 4 38",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -14290,7 +15220,9 @@ export const ENDGAMES: EndgamePos[] = [
       "mateIn3",
       "sacrifice"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "qr vs qr",
+    "subtype": "qr-vs-qr"
   },
   {
     "id": "lichess-5kPCL",
@@ -14298,7 +15230,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "r5k1/3R1p1p/4p1p1/8/1R2P3/1P1Q1P2/pBq3PP/K7 b - - 0 36",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -14324,7 +15256,9 @@ export const ENDGAMES: EndgamePos[] = [
       "mateIn3",
       "promotion"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bqrr vs qr",
+    "subtype": "bqrr-vs-qr"
   },
   {
     "id": "lichess-7wX2O",
@@ -14332,7 +15266,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "5q1k/1pQ3pp/p7/3R2b1/P1P5/7P/1P4P1/6K1 b - - 2 39",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -14351,7 +15285,9 @@ export const ENDGAMES: EndgamePos[] = [
     "themes": [
       "endgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "qr vs bq",
+    "subtype": "qr-vs-bq"
   },
   {
     "id": "lichess-8OUmI",
@@ -14359,7 +15295,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/4k1p1/5pPp/2bp1P1P/p1pK4/PpP5/1P6/8 w - - 0 45",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -14380,7 +15316,9 @@ export const ENDGAMES: EndgamePos[] = [
       "endgame",
       "long"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bare vs b",
+    "subtype": "bare-vs-b"
   },
   {
     "id": "lichess-8yIjh",
@@ -14388,7 +15326,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "7k/1p4p1/2p1b2p/8/6P1/Q4P1K/5q1P/5B2 w - - 1 44",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -14409,7 +15347,9 @@ export const ENDGAMES: EndgamePos[] = [
       "endgame",
       "long"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bq vs bq",
+    "subtype": "bq-vs-bq"
   },
   {
     "id": "lichess-9Mv6A",
@@ -14417,7 +15357,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "3B4/3n2p1/3Qp1kp/1p6/3P2K1/2R1P1P1/P6q/8 b - - 0 35",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -14439,7 +15379,9 @@ export const ENDGAMES: EndgamePos[] = [
       "mateIn2",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bqr vs nq",
+    "subtype": "bqr-vs-nq"
   },
   {
     "id": "lichess-9vgLR",
@@ -14447,7 +15389,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "6k1/5ppp/4p3/2Pp4/1P3P2/1nP2P2/5qPP/r2Q1R1K w - - 2 28",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -14468,7 +15410,9 @@ export const ENDGAMES: EndgamePos[] = [
       "endgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "qr vs nqr",
+    "subtype": "qr-vs-nqr"
   },
   {
     "id": "lichess-A4uxe",
@@ -14476,7 +15420,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "2B5/6R1/pb5p/1p5P/4K1Pk/P1pr4/1P6/8 w - - 0 45",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -14497,7 +15441,9 @@ export const ENDGAMES: EndgamePos[] = [
       "endgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "br vs br",
+    "subtype": "br-vs-br"
   },
   {
     "id": "lichess-AA7xs",
@@ -14505,7 +15451,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/3r2p1/6p1/3RRn2/5PKP/p1k5/8/8 b - - 0 53",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -14528,7 +15474,9 @@ export const ENDGAMES: EndgamePos[] = [
       "fork",
       "long"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "rr vs nr",
+    "subtype": "rr-vs-nr"
   },
   {
     "id": "lichess-AKmMx",
@@ -14536,7 +15484,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "5r2/6pk/7p/2Q3qr/1P1PP3/P1P1RP2/5KP1/R7 b - - 2 37",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -14558,7 +15506,9 @@ export const ENDGAMES: EndgamePos[] = [
       "endgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "qrr vs qrr",
+    "subtype": "qrr-vs-qrr"
   },
   {
     "id": "lichess-AjulM",
@@ -14566,7 +15516,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/7p/ppp2kp1/P4n2/2K1R3/2P2P2/2P4P/8 b - - 0 33",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -14589,7 +15539,9 @@ export const ENDGAMES: EndgamePos[] = [
       "fork",
       "long"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs n",
+    "subtype": "r-vs-n"
   },
   {
     "id": "lichess-AxrmN",
@@ -14597,7 +15549,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "4r3/1p4pk/pq2p3/6Q1/P5r1/8/1P3PP1/1R4K1 w - - 0 27",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -14619,7 +15571,9 @@ export const ENDGAMES: EndgamePos[] = [
       "fork",
       "long"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "qr vs qrr",
+    "subtype": "qr-vs-qrr"
   },
   {
     "id": "lichess-BIbgo",
@@ -14627,7 +15581,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "2k4r/pp5p/2p2q1b/8/5Q1p/6P1/PP2PPB1/2KR4 w - - 2 26",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -14646,7 +15600,9 @@ export const ENDGAMES: EndgamePos[] = [
     "themes": [
       "endgame"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bqr vs bqr",
+    "subtype": "bqr-vs-bqr"
   },
   {
     "id": "lichess-BZTfT",
@@ -14654,7 +15610,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/7p/1R6/2p1K1pk/6r1/8/PP1N1p2/8 b - - 3 40",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -14676,7 +15632,9 @@ export const ENDGAMES: EndgamePos[] = [
       "master",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "nr vs r",
+    "subtype": "nr-vs-r"
   },
   {
     "id": "lichess-CxWwj",
@@ -14684,7 +15642,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "3r4/k5p1/5p2/1ppBpP2/3bP2p/1P5r/2RBK3/8 w - - 0 41",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -14707,7 +15665,9 @@ export const ENDGAMES: EndgamePos[] = [
       "exposedKing",
       "veryLong"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bbr vs brr",
+    "subtype": "bbr-vs-brr"
   },
   {
     "id": "lichess-DHX7y",
@@ -14715,7 +15675,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "1k6/ppp5/2b5/8/1P1rP3/P2P4/1KPq2P1/5R2 w - - 0 34",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -14738,7 +15698,9 @@ export const ENDGAMES: EndgamePos[] = [
       "mate",
       "mateIn3"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs bqr",
+    "subtype": "r-vs-bqr"
   },
   {
     "id": "lichess-DgmIe",
@@ -14746,7 +15708,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "5r1k/7p/pp3qpb/2p1P3/6p1/1BP5/PPQ3PP/4R1K1 b - - 0 30",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -14770,7 +15732,9 @@ export const ENDGAMES: EndgamePos[] = [
       "mateIn3",
       "sacrifice"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bqr vs bqr",
+    "subtype": "bqr-vs-bqr"
   },
   {
     "id": "lichess-DiXBa",
@@ -14778,7 +15742,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "2Q1R3/r3np1k/1p4qp/p1p5/2Pp1P2/P2P2P1/1P4K1/8 w - - 4 37",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -14801,7 +15765,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "pin"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "qr vs nqr",
+    "subtype": "qr-vs-nqr"
   },
   {
     "id": "lichess-EmLdn",
@@ -14809,7 +15775,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/2n3Rp/5p2/4p3/5k2/1r2N3/5KPP/8 w - - 1 37",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -14831,7 +15797,9 @@ export const ENDGAMES: EndgamePos[] = [
       "mateIn1",
       "oneMove"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "nr vs nr",
+    "subtype": "nr-vs-nr"
   },
   {
     "id": "lichess-FK2Jq",
@@ -14839,7 +15807,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "6k1/p2q4/2rP1Q2/6p1/1B6/P7/1P3PP1/6K1 b - - 0 35",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -14860,7 +15828,9 @@ export const ENDGAMES: EndgamePos[] = [
       "endgame",
       "veryLong"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bq vs qr",
+    "subtype": "bq-vs-qr"
   },
   {
     "id": "lichess-FkE5D",
@@ -14868,7 +15838,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "6k1/p3pp1p/p2q2p1/2p1Q3/b1P3N1/3P4/P1P2PPP/6K1 w - - 2 24",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -14891,7 +15861,9 @@ export const ENDGAMES: EndgamePos[] = [
       "mateIn2",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "nq vs bq",
+    "subtype": "nq-vs-bq"
   },
   {
     "id": "lichess-Fvxv7",
@@ -14899,7 +15871,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "5rk1/2R2pp1/p6p/1p1b4/3n4/6P1/P3BP1P/5RK1 b - - 0 26",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -14922,7 +15894,9 @@ export const ENDGAMES: EndgamePos[] = [
       "mateIn1",
       "oneMove"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "brr vs bnr",
+    "subtype": "brr-vs-bnr"
   },
   {
     "id": "lichess-G5Glc",
@@ -14930,7 +15904,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "6k1/p5p1/1pp3rp/5r2/3PR3/7P/PP1N1P1K/6R1 b - - 4 27",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -14952,7 +15926,9 @@ export const ENDGAMES: EndgamePos[] = [
       "fork",
       "long"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "nrr vs rr",
+    "subtype": "nrr-vs-rr"
   },
   {
     "id": "lichess-G61Yg",
@@ -14960,7 +15936,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/5N2/1P4q1/8/4k1P1/5R2/6K1 b - - 0 63",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -14982,7 +15958,9 @@ export const ENDGAMES: EndgamePos[] = [
       "exposedKing",
       "long"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "nr vs q",
+    "subtype": "nr-vs-q"
   },
   {
     "id": "lichess-IGgYe",
@@ -14990,7 +15968,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "5Q2/p1p5/1bk5/8/4q3/1p6/7P/5K2 w - - 0 48",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -15012,7 +15990,9 @@ export const ENDGAMES: EndgamePos[] = [
       "short",
       "skewer"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "q vs bq",
+    "subtype": "q-vs-bq"
   },
   {
     "id": "lichess-J8JV4",
@@ -15020,7 +16000,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "6k1/3b2r1/2p1pQ1B/1p1p4/p2P4/2P2K2/PP6/8 b - - 3 44",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -15042,7 +16022,9 @@ export const ENDGAMES: EndgamePos[] = [
       "pin",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bq vs br",
+    "subtype": "bq-vs-br"
   },
   {
     "id": "lichess-JdGuj",
@@ -15050,7 +16032,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "2r3k1/6pp/R2p4/2qP2P1/4pPp1/1Q2P3/1K4P1/8 w - - 2 30",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -15072,7 +16054,9 @@ export const ENDGAMES: EndgamePos[] = [
       "endgame",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "qr vs qr",
+    "subtype": "qr-vs-qr"
   },
   {
     "id": "lichess-JkPNk",
@@ -15080,7 +16064,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/1k4b1/p2B1p2/Pp2pPp1/3P1n2/2P2K2/1P4r1/R2R4 b - - 2 32",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -15102,7 +16086,9 @@ export const ENDGAMES: EndgamePos[] = [
       "mateIn2",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "brr vs bnr",
+    "subtype": "brr-vs-bnr"
   },
   {
     "id": "lichess-0Kxcn",
@@ -15110,7 +16096,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "4N3/pR6/6kp/5p2/6p1/1P4Kn/5r2/8 w - - 0 40",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -15133,7 +16119,9 @@ export const ENDGAMES: EndgamePos[] = [
       "mateIn2",
       "short"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "nr vs nr",
+    "subtype": "nr-vs-nr"
   },
   {
     "id": "lichess-0bkTK",
@@ -15141,7 +16129,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/6b1/6k1/3p2p1/3N3p/4PP2/5K1P/8 b - - 1 42",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -15163,7 +16151,9 @@ export const ENDGAMES: EndgamePos[] = [
       "veryLong",
       "zugzwang"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "n vs b",
+    "subtype": "n-vs-b"
   },
   {
     "id": "lichess-21C8n",
@@ -15171,7 +16161,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "3r3k/5Q2/p5Bp/PpP3q1/1P6/2P1p2P/6P1/6K1 b - - 0 33",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -15192,7 +16182,9 @@ export const ENDGAMES: EndgamePos[] = [
       "endgame",
       "long"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bq vs qr",
+    "subtype": "bq-vs-qr"
   },
   {
     "id": "lichess-2TZyy",
@@ -15200,7 +16192,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/2p5/k2p4/R6p/4PK1P/8/8/8 b - - 0 45",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -15222,7 +16214,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "quietMove"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "r vs bare",
+    "subtype": "r-vs-bare"
   },
   {
     "id": "lichess-2ctvT",
@@ -15230,7 +16224,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "1r4k1/5p1p/3p1QpP/3Pq3/8/5RP1/6BK/q7 w - - 0 33",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "w",
     "objective": "win",
     "mateIn": null,
@@ -15253,7 +16247,9 @@ export const ENDGAMES: EndgamePos[] = [
       "mateIn3",
       "sacrifice"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "bqr vs qqr",
+    "subtype": "bqr-vs-qqr"
   },
   {
     "id": "lichess-2xztV",
@@ -15261,7 +16257,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "8/8/5p2/1p1r1Bp1/p2k2P1/P3p3/1P2R3/1K6 b - - 0 37",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -15284,7 +16280,9 @@ export const ENDGAMES: EndgamePos[] = [
       "long",
       "sacrifice"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "br vs r",
+    "subtype": "br-vs-r"
   },
   {
     "id": "lichess-3Jd12",
@@ -15292,7 +16290,7 @@ export const ENDGAMES: EndgamePos[] = [
     "fen": "5r2/8/1R1p4/1Pp1k3/2P3b1/2P1K1P1/4N3/8 b - - 6 47",
     "category": "Practical endgame",
     "pieceGroup": "mixed",
-    "difficulty": "beginner",
+    "difficulty": "advanced",
     "userSide": "b",
     "objective": "win",
     "mateIn": null,
@@ -15313,6 +16311,1944 @@ export const ENDGAMES: EndgamePos[] = [
       "endgame",
       "long"
     ],
-    "updatedAt": 1766577600000
+    "updatedAt": 1766577600000,
+    "materialClass": "nr vs br",
+    "subtype": "nr-vs-br"
+  },
+  {
+    "id": "study-1",
+    "title": "Knight and bishop mate",
+    "fen": "8/8/3k4/3B4/3K4/8/3N4/8 w - - 0 1",
+    "category": "Piece Checkmates II · bn vs bare",
+    "pieceGroup": "basic",
+    "difficulty": "expert",
+    "userSide": "w",
+    "objective": "checkmate",
+    "mateIn": null,
+    "maxMoves": 60,
+    "holdMoves": null,
+    "notes": "Named technique: Knight and bishop mate #2. Exact material: bn vs bare. Follow the sourced Lichess lesson and use Hint to study the principal line.",
+    "solution": [
+      "d2c4",
+      "d6d7",
+      "d4e5",
+      "d7e7",
+      "c4b6",
+      "e7f8",
+      "e5f6",
+      "f8e8",
+      "d5b3",
+      "e8f8",
+      "b6d7",
+      "f8e8",
+      "f6e6",
+      "e8d8",
+      "e6d6",
+      "d8e8",
+      "b3a2",
+      "e8d8",
+      "a2f7",
+      "d8c8",
+      "d7c5",
+      "c8d8",
+      "c5b7",
+      "d8c8",
+      "d6c6",
+      "c8b8",
+      "b7d6",
+      "b8a7",
+      "f7c4",
+      "a7b8",
+      "c6b6",
+      "b8a8",
+      "b6c7",
+      "a8a7",
+      "d6c8",
+      "a7a8",
+      "c4d5"
+    ],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/Rg2cMBZ6/dkyqC39B",
+    "sourceName": "Lichess Practice · Piece Checkmates II",
+    "materialClass": "bn vs bare",
+    "themes": [
+      "named-technique",
+      "checkmate"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "bishop-and-knight-mate"
+  },
+  {
+    "id": "study-2",
+    "title": "Two knights vs pawn",
+    "fen": "6k1/6p1/8/4K3/4NN2/8/8/8 w - - 0 1",
+    "category": "Piece Checkmates II · nn vs bare",
+    "pieceGroup": "rook",
+    "difficulty": "advanced",
+    "userSide": "w",
+    "objective": "win",
+    "mateIn": null,
+    "maxMoves": 60,
+    "holdMoves": null,
+    "notes": "Named technique: Two knights vs pawn. Exact material: nn vs bare. Follow the sourced Lichess lesson and use Hint to study the principal line.",
+    "solution": [
+      "e5e6",
+      "g8f8",
+      "e4d6",
+      "g7g5",
+      "f4h5",
+      "g5g4",
+      "h5g3",
+      "f8g7",
+      "e6e7",
+      "g7g6",
+      "d6e4",
+      "g6g7",
+      "e4c5",
+      "g7g6",
+      "c5e6",
+      "g6h7",
+      "e7f6",
+      "h7g8",
+      "f6g6",
+      "g8h8",
+      "g6f7",
+      "h8h7",
+      "g3f5",
+      "h7h8",
+      "e6f8",
+      "g4g3",
+      "f5e7",
+      "g3g2",
+      "e7g6"
+    ],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/Rg2cMBZ6/XiaWAd1B",
+    "sourceName": "Lichess Practice · Piece Checkmates II",
+    "materialClass": "nn vs bare",
+    "themes": [
+      "named-technique",
+      "win"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "two-knights-vs-pawn"
+  },
+  {
+    "id": "study-3",
+    "title": "Introduction",
+    "fen": "4k3/8/8/8/8/8/8/4KBN1 w - - 0 1",
+    "category": "Knight & Bishop Mate · bn vs bare",
+    "pieceGroup": "rook",
+    "difficulty": "advanced",
+    "userSide": "w",
+    "objective": "win",
+    "mateIn": null,
+    "maxMoves": 60,
+    "holdMoves": null,
+    "notes": "Named technique: Introduction. Exact material: bn vs bare. Follow the sourced Lichess lesson and use Hint to study the principal line.",
+    "solution": [
+      "e1e2",
+      "e8e7",
+      "e2e3",
+      "e7e6",
+      "e3e4"
+    ],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/ByhlXnmM/D23EYigW",
+    "sourceName": "Lichess Practice · Knight & Bishop Mate",
+    "materialClass": "bn vs bare",
+    "themes": [
+      "named-technique",
+      "win"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "bn-vs-bare"
+  },
+  {
+    "id": "study-4",
+    "title": "Exercise: Restricting the King to the First Triangle",
+    "fen": "6k1/5N2/5K2/8/2B5/8/8/8 w - - 20 11",
+    "category": "Knight & Bishop Mate · bn vs bare",
+    "pieceGroup": "rook",
+    "difficulty": "advanced",
+    "userSide": "w",
+    "objective": "win",
+    "mateIn": null,
+    "maxMoves": 60,
+    "holdMoves": null,
+    "notes": "Named technique: Exercise: Restricting the King to the First Triangle. Exact material: bn vs bare. Follow the sourced Lichess lesson and use Hint to study the principal line.",
+    "solution": [
+      "f6g6"
+    ],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/ByhlXnmM/mXNCYwCt",
+    "sourceName": "Lichess Practice · Knight & Bishop Mate",
+    "materialClass": "bn vs bare",
+    "themes": [
+      "named-technique",
+      "win"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "bn-vs-bare"
+  },
+  {
+    "id": "study-5",
+    "title": "Restricting the King to the Second Triangle",
+    "fen": "8/8/3k2K1/8/8/1B1N4/8/8 b - - 29 15",
+    "category": "Knight & Bishop Mate · bn vs bare",
+    "pieceGroup": "rook",
+    "difficulty": "advanced",
+    "userSide": "b",
+    "objective": "win",
+    "mateIn": null,
+    "maxMoves": 60,
+    "holdMoves": null,
+    "notes": "Named technique: Restricting the King to the Second Triangle. Exact material: bn vs bare. Follow the sourced Lichess lesson and use Hint to study the principal line.",
+    "solution": [
+      "d6e7",
+      "g6g7",
+      "e7e8",
+      "b3c4",
+      "e8e7",
+      "c4f7",
+      "e7d6",
+      "g7f8",
+      "d6d7",
+      "f7b3",
+      "d7d6",
+      "f8e8",
+      "d6c7",
+      "e8e7",
+      "c7c6",
+      "e7e6",
+      "c6b5",
+      "e6d6",
+      "b5a5",
+      "d6c5",
+      "a5a6",
+      "b3a4",
+      "a6b7",
+      "d3f4",
+      "b7c8",
+      "f4d5",
+      "c8d8",
+      "c5d6",
+      "d8c8",
+      "d6e7",
+      "c8b7",
+      "a4b5"
+    ],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/ByhlXnmM/HcO0b869",
+    "sourceName": "Lichess Practice · Knight & Bishop Mate",
+    "materialClass": "bn vs bare",
+    "themes": [
+      "named-technique",
+      "win"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "bn-vs-bare"
+  },
+  {
+    "id": "study-6",
+    "title": "Exercise: Restricting the King to the Second Triangle",
+    "fen": "8/4k1K1/8/8/2B5/3N4/8/8 w - - 34 18",
+    "category": "Knight & Bishop Mate · bn vs bare",
+    "pieceGroup": "rook",
+    "difficulty": "advanced",
+    "userSide": "w",
+    "objective": "win",
+    "mateIn": null,
+    "maxMoves": 60,
+    "holdMoves": null,
+    "notes": "Named technique: Exercise: Restricting the King to the Second Triangle. Exact material: bn vs bare. Follow the sourced Lichess lesson and use Hint to study the principal line.",
+    "solution": [
+      "c4f7",
+      "e7d6",
+      "g7f8"
+    ],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/ByhlXnmM/1u8PEnNu",
+    "sourceName": "Lichess Practice · Knight & Bishop Mate",
+    "materialClass": "bn vs bare",
+    "themes": [
+      "named-technique",
+      "win"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "bn-vs-bare"
+  },
+  {
+    "id": "study-7",
+    "title": "Restricting the King to the Third Triangle",
+    "fen": "8/1k2K3/8/1B1N4/8/8/8/8 b - - 61 31",
+    "category": "Knight & Bishop Mate · bn vs bare",
+    "pieceGroup": "rook",
+    "difficulty": "advanced",
+    "userSide": "b",
+    "objective": "win",
+    "mateIn": null,
+    "maxMoves": 60,
+    "holdMoves": null,
+    "notes": "Named technique: Restricting the King to the Third Triangle. Exact material: bn vs bare. Follow the sourced Lichess lesson and use Hint to study the principal line.",
+    "solution": [
+      "b7a7",
+      "e7d6",
+      "a7b7",
+      "d6d7",
+      "b7a7",
+      "d7c7",
+      "a7a8",
+      "b5a6",
+      "a8a7",
+      "a6c8",
+      "a7a8"
+    ],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/ByhlXnmM/uCdoXMPb",
+    "sourceName": "Lichess Practice · Knight & Bishop Mate",
+    "materialClass": "bn vs bare",
+    "themes": [
+      "named-technique",
+      "win"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "bn-vs-bare"
+  },
+  {
+    "id": "study-8",
+    "title": "Delivering Mate",
+    "fen": "2B5/k1K5/8/3N4/8/8/8/8 b - - 0 1",
+    "category": "Knight & Bishop Mate · bn vs bare",
+    "pieceGroup": "rook",
+    "difficulty": "advanced",
+    "userSide": "b",
+    "objective": "checkmate",
+    "mateIn": null,
+    "maxMoves": 60,
+    "holdMoves": null,
+    "notes": "Named technique: Delivering Mate. Exact material: bn vs bare. Follow the sourced Lichess lesson and use Hint to study the principal line.",
+    "solution": [
+      "a7a8",
+      "d5b4",
+      "a8a7",
+      "b4c6",
+      "a7a8",
+      "c8b7"
+    ],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/ByhlXnmM/PTdX46vW",
+    "sourceName": "Lichess Practice · Knight & Bishop Mate",
+    "materialClass": "bn vs bare",
+    "themes": [
+      "named-technique",
+      "checkmate"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "bn-vs-bare"
+  },
+  {
+    "id": "study-9",
+    "title": "Exercise: Delivering Mate",
+    "fen": "k1B5/2K5/8/3N4/8/8/8/8 b - - 0 1",
+    "category": "Knight & Bishop Mate · bn vs bare",
+    "pieceGroup": "rook",
+    "difficulty": "advanced",
+    "userSide": "b",
+    "objective": "checkmate",
+    "mateIn": null,
+    "maxMoves": 60,
+    "holdMoves": null,
+    "notes": "Named technique: Exercise: Delivering Mate. Exact material: bn vs bare. Follow the sourced Lichess lesson and use Hint to study the principal line.",
+    "solution": [
+      "a8a7",
+      "d5b4",
+      "a7a8",
+      "c8b7",
+      "a8a7",
+      "b4c6"
+    ],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/ByhlXnmM/EAfC0cJn",
+    "sourceName": "Lichess Practice · Knight & Bishop Mate",
+    "materialClass": "bn vs bare",
+    "themes": [
+      "named-technique",
+      "checkmate"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "bn-vs-bare"
+  },
+  {
+    "id": "study-10",
+    "title": "Vancura Position",
+    "fen": "R7/6k1/P4r2/3K4/8/8/8/8 b - - 0 1",
+    "category": "Intermediate Rook Endings · r vs r",
+    "pieceGroup": "rook",
+    "difficulty": "advanced",
+    "userSide": "b",
+    "objective": "draw",
+    "mateIn": null,
+    "maxMoves": null,
+    "holdMoves": 10,
+    "notes": "Named technique: Vancura Position. Exact material: r vs r. Follow the sourced Lichess lesson and use Hint to study the principal line.",
+    "solution": [
+      "f6f5",
+      "d5c6",
+      "f5f6",
+      "c6b7",
+      "f6f7",
+      "b7b6",
+      "f7f6",
+      "b6c5",
+      "f6f5",
+      "c5d4",
+      "f5f6",
+      "a6a7",
+      "f6a6"
+    ],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/heQDnvq7/YAqTqI8s",
+    "sourceName": "Lichess Practice · Intermediate Rook Endings",
+    "materialClass": "r vs r",
+    "themes": [
+      "named-technique",
+      "draw"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "vancura"
+  },
+  {
+    "id": "study-11",
+    "title": "Frontal Defense",
+    "fen": "2r5/8/4k3/8/1P6/1K1R4/8/8 b - - 0 1",
+    "category": "Intermediate Rook Endings · r vs r",
+    "pieceGroup": "rook",
+    "difficulty": "advanced",
+    "userSide": "b",
+    "objective": "draw",
+    "mateIn": null,
+    "maxMoves": null,
+    "holdMoves": 10,
+    "notes": "Named technique: Frontal Defense. Exact material: r vs r. Follow the sourced Lichess lesson and use Hint to study the principal line.",
+    "solution": [
+      "c8b8",
+      "b3a4",
+      "b8a8",
+      "a4b5",
+      "a8b8",
+      "b5c5",
+      "b8c8",
+      "c5b6",
+      "c8b8",
+      "b6a5",
+      "b8a8",
+      "a5b5",
+      "a8b8"
+    ],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/heQDnvq7/5lIa27XB",
+    "sourceName": "Lichess Practice · Intermediate Rook Endings",
+    "materialClass": "r vs r",
+    "themes": [
+      "named-technique",
+      "draw"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "r-vs-r"
+  },
+  {
+    "id": "study-12",
+    "title": "Holding Against a Rook Pawn",
+    "fen": "K7/P3k3/8/8/8/8/3R4/1r6 b - - 0 1",
+    "category": "Intermediate Rook Endings · r vs r",
+    "pieceGroup": "rook",
+    "difficulty": "advanced",
+    "userSide": "b",
+    "objective": "draw",
+    "mateIn": null,
+    "maxMoves": null,
+    "holdMoves": 10,
+    "notes": "Named technique: Holding Against a Rook Pawn. Exact material: r vs r. Follow the sourced Lichess lesson and use Hint to study the principal line.",
+    "solution": [
+      "b1b3",
+      "d2d1",
+      "b3b2",
+      "d1h1",
+      "e7d7",
+      "h1h8",
+      "d7c7",
+      "h8b8",
+      "b2h2",
+      "b8b7"
+    ],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/heQDnvq7/4vQVBOaV",
+    "sourceName": "Lichess Practice · Intermediate Rook Endings",
+    "materialClass": "r vs r",
+    "themes": [
+      "named-technique",
+      "draw"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "rook-pawn-ending"
+  },
+  {
+    "id": "study-13",
+    "title": "Advanced Philidor",
+    "fen": "4k3/7R/8/3KPr2/8/8/8/8 b - - 0 1",
+    "category": "Intermediate Rook Endings · r vs r",
+    "pieceGroup": "rook",
+    "difficulty": "advanced",
+    "userSide": "b",
+    "objective": "win",
+    "mateIn": null,
+    "maxMoves": 60,
+    "holdMoves": null,
+    "notes": "Named technique: Advanced Philidor. Exact material: r vs r. Follow the sourced Lichess lesson and use Hint to study the principal line.",
+    "solution": [
+      "f5f2",
+      "d5d6",
+      "f2e2",
+      "h7h8",
+      "e8f7",
+      "h8h7",
+      "f7g6",
+      "h7h1",
+      "g6f7",
+      "h1f1",
+      "f7e8",
+      "f1a1",
+      "e8f7",
+      "a1a7",
+      "f7e8",
+      "d6e6",
+      "e8d8",
+      "a7a8",
+      "d8c7",
+      "a8a5",
+      "c7d8",
+      "e6d6",
+      "e2d2",
+      "d6e6",
+      "d2e2"
+    ],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/heQDnvq7/WGNZ2n0k",
+    "sourceName": "Lichess Practice · Intermediate Rook Endings",
+    "materialClass": "r vs r",
+    "themes": [
+      "named-technique",
+      "win"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "philidor"
+  },
+  {
+    "id": "study-14",
+    "title": "A Position From Dvoretsky",
+    "fen": "8/8/8/3K4/8/p7/7R/1k6 w - - 0 1",
+    "category": "Intermediate Rook Endings · r vs bare",
+    "pieceGroup": "rook",
+    "difficulty": "advanced",
+    "userSide": "w",
+    "objective": "win",
+    "mateIn": null,
+    "maxMoves": 60,
+    "holdMoves": null,
+    "notes": "Named technique: A Position From Dvoretsky. Exact material: r vs bare. Follow the sourced Lichess lesson and use Hint to study the principal line.",
+    "solution": [
+      "d5c4",
+      "a3a2",
+      "c4b3",
+      "a2a1q",
+      "h2h1"
+    ],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/heQDnvq7/L3kh6vbe",
+    "sourceName": "Lichess Practice · Intermediate Rook Endings",
+    "materialClass": "r vs bare",
+    "themes": [
+      "named-technique",
+      "win"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "r-vs-bare"
+  },
+  {
+    "id": "study-15",
+    "title": "Rook versus Two Pawns",
+    "fen": "1k6/8/7P/5KP1/8/8/8/7r w - - 0 1",
+    "category": "Intermediate Rook Endings · bare vs r",
+    "pieceGroup": "rook",
+    "difficulty": "advanced",
+    "userSide": "w",
+    "objective": "win",
+    "mateIn": null,
+    "maxMoves": 60,
+    "holdMoves": null,
+    "notes": "Named technique: Rook versus Two Pawns. Exact material: bare vs r. Follow the sourced Lichess lesson and use Hint to study the principal line.",
+    "solution": [
+      "f5g6",
+      "b8c7",
+      "g6h7",
+      "c7d7",
+      "g5g6",
+      "d7e7",
+      "g6g7"
+    ],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/heQDnvq7/qvNhB8Io",
+    "sourceName": "Lichess Practice · Intermediate Rook Endings",
+    "materialClass": "bare vs r",
+    "themes": [
+      "named-technique",
+      "win"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "rook-vs-multiple-pawns"
+  },
+  {
+    "id": "study-16",
+    "title": "A study by Saavedra",
+    "fen": "8/8/1KP5/3r4/8/8/8/k7 w - - 0 1",
+    "category": "Intermediate Rook Endings · bare vs r",
+    "pieceGroup": "rook",
+    "difficulty": "advanced",
+    "userSide": "w",
+    "objective": "win",
+    "mateIn": null,
+    "maxMoves": 60,
+    "holdMoves": null,
+    "notes": "Named technique: A study by Saavedra. Exact material: bare vs r. Follow the sourced Lichess lesson and use Hint to study the principal line.",
+    "solution": [
+      "c6c7",
+      "d5d6",
+      "b6b5",
+      "d6d5",
+      "b5b4",
+      "d5d4",
+      "b4c3",
+      "d4d1",
+      "c3c2",
+      "d1d4",
+      "c7c8r",
+      "d4a4",
+      "c2b3"
+    ],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/heQDnvq7/n9DF8U7O",
+    "sourceName": "Lichess Practice · Intermediate Rook Endings",
+    "materialClass": "bare vs r",
+    "themes": [
+      "named-technique",
+      "win"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "saavedra"
+  },
+  {
+    "id": "study-17",
+    "title": "A Tricky Resource",
+    "fen": "8/8/2R5/4K1k1/8/pp6/8/8 w - - 0 1",
+    "category": "Intermediate Rook Endings · r vs bare",
+    "pieceGroup": "rook",
+    "difficulty": "advanced",
+    "userSide": "w",
+    "objective": "win",
+    "mateIn": null,
+    "maxMoves": 60,
+    "holdMoves": null,
+    "notes": "Named technique: A Tricky Resource. Exact material: r vs bare. Follow the sourced Lichess lesson and use Hint to study the principal line.",
+    "solution": [
+      "c6c1",
+      "a3a2",
+      "c1g1",
+      "g5h4",
+      "e5f4",
+      "h4h3",
+      "f4f3",
+      "h3h4",
+      "f3f4",
+      "h4h5"
+    ],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/heQDnvq7/pUZlG36u",
+    "sourceName": "Lichess Practice · Intermediate Rook Endings",
+    "materialClass": "r vs bare",
+    "themes": [
+      "named-technique",
+      "win"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "r-vs-bare"
+  },
+  {
+    "id": "study-18",
+    "title": "4 vs 4 - A trick",
+    "fen": "6k1/1R3p2/5Ppp/4P3/p7/7P/2r3P1/6K1 w - - 0 1",
+    "category": "Practical Rook Endings · r vs r",
+    "pieceGroup": "rook",
+    "difficulty": "advanced",
+    "userSide": "w",
+    "objective": "win",
+    "mateIn": null,
+    "maxMoves": 60,
+    "holdMoves": null,
+    "notes": "Named technique: 4 vs 4 - A trick. Exact material: r vs r. Follow the sourced Lichess lesson and use Hint to study the principal line.",
+    "solution": [
+      "b7b8",
+      "g8h7",
+      "e5e6",
+      "c2c1",
+      "g1h2",
+      "f7e6",
+      "f6f7",
+      "c1f1"
+    ],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/wS23j5Tm/hrOXELq2",
+    "sourceName": "Lichess Practice · Practical Rook Endings",
+    "materialClass": "r vs r",
+    "themes": [
+      "named-technique",
+      "win"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "r-vs-r"
+  },
+  {
+    "id": "study-19",
+    "title": "R2p vs R - Stalemate Trick",
+    "fen": "8/8/8/2r4k/6p1/1R4Kp/8/8 w - - 0 1",
+    "category": "Practical Rook Endings · r vs r",
+    "pieceGroup": "rook",
+    "difficulty": "intermediate",
+    "userSide": "w",
+    "objective": "checkmate",
+    "mateIn": null,
+    "maxMoves": 60,
+    "holdMoves": null,
+    "notes": "Named technique: R2p vs R - Stalemate Trick. Exact material: r vs r. Follow the sourced Lichess lesson and use Hint to study the principal line.",
+    "solution": [
+      "b3a3",
+      "h5g5",
+      "a3b3",
+      "c5c1",
+      "b3b5",
+      "g5f6",
+      "b5b4",
+      "c1g1",
+      "g3h2",
+      "g1g2",
+      "h2h1",
+      "g2g3",
+      "h1h2",
+      "g3g2",
+      "h2h1",
+      "f6g5",
+      "b4b5",
+      "g5h4",
+      "b5h5",
+      "h4g3",
+      "h5h3",
+      "g4h3"
+    ],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/wS23j5Tm/ceGQbK3C",
+    "sourceName": "Lichess Practice · Practical Rook Endings",
+    "materialClass": "r vs r",
+    "themes": [
+      "named-technique",
+      "checkmate"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "r-vs-r"
+  },
+  {
+    "id": "study-20",
+    "title": "Kasparian's Draw",
+    "fen": "8/6k1/8/8/7p/1R4p1/2r5/6K1 w - - 0 1",
+    "category": "Practical Rook Endings · r vs r",
+    "pieceGroup": "rook",
+    "difficulty": "advanced",
+    "userSide": "w",
+    "objective": "draw",
+    "mateIn": null,
+    "maxMoves": null,
+    "holdMoves": 10,
+    "notes": "Named technique: Kasparian's Draw. Exact material: r vs r. Follow the sourced Lichess lesson and use Hint to study the principal line.",
+    "solution": [
+      "b3b4",
+      "c2h2",
+      "b4b6",
+      "h2e2",
+      "b6b4",
+      "e2h2",
+      "b4b6",
+      "g7f7",
+      "b6h6",
+      "f7e7",
+      "h6g6",
+      "e7d7",
+      "g6h6",
+      "d7e7",
+      "h6g6",
+      "h2a2",
+      "g6g4"
+    ],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/wS23j5Tm/Jg3nkOvR",
+    "sourceName": "Lichess Practice · Practical Rook Endings",
+    "materialClass": "r vs r",
+    "themes": [
+      "named-technique",
+      "draw"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "r-vs-r"
+  },
+  {
+    "id": "study-1-file",
+    "title": "Knight and bishop mate · file-mirrored variation",
+    "fen": "8/8/4k3/4B3/4K3/8/4N3/8 w - - 0 1",
+    "category": "Piece Checkmates II · bn vs bare",
+    "pieceGroup": "basic",
+    "difficulty": "expert",
+    "userSide": "w",
+    "objective": "checkmate",
+    "mateIn": null,
+    "maxMoves": 60,
+    "holdMoves": null,
+    "notes": "Named technique: Knight and bishop mate #2. Exact material: bn vs bare. Follow the sourced Lichess lesson and use Hint to study the principal line. This is a symmetry-preserving variation of the sourced position.",
+    "solution": [
+      "e2f4",
+      "e6e7",
+      "e4d5",
+      "e7d7",
+      "f4g6",
+      "d7c8",
+      "d5c6",
+      "c8d8",
+      "e5g3",
+      "d8c8",
+      "g6e7",
+      "c8d8",
+      "c6d6",
+      "d8e8",
+      "d6e6",
+      "e8d8",
+      "g3h2",
+      "d8e8",
+      "h2c7",
+      "e8f8",
+      "e7f5",
+      "f8e8",
+      "f5g7",
+      "e8f8",
+      "e6f6",
+      "f8g8",
+      "g7e6",
+      "g8h7",
+      "c7f4",
+      "h7g8",
+      "f6g6",
+      "g8h8",
+      "g6f7",
+      "h8h7",
+      "e6f8",
+      "h7h8",
+      "f4e5"
+    ],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/Rg2cMBZ6/dkyqC39B",
+    "sourceName": "Lichess Practice · Piece Checkmates II",
+    "materialClass": "bn vs bare",
+    "themes": [
+      "named-technique",
+      "checkmate"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "bishop-and-knight-mate"
+  },
+  {
+    "id": "study-2-file",
+    "title": "Two knights vs pawn · file-mirrored variation",
+    "fen": "1k6/1p6/8/3K4/2NN4/8/8/8 w - - 0 1",
+    "category": "Piece Checkmates II · nn vs bare",
+    "pieceGroup": "rook",
+    "difficulty": "advanced",
+    "userSide": "w",
+    "objective": "win",
+    "mateIn": null,
+    "maxMoves": 60,
+    "holdMoves": null,
+    "notes": "Named technique: Two knights vs pawn. Exact material: nn vs bare. Follow the sourced Lichess lesson and use Hint to study the principal line. This is a symmetry-preserving variation of the sourced position.",
+    "solution": [
+      "d5d6",
+      "b8c8",
+      "d4e6",
+      "b7b5",
+      "c4a5",
+      "b5b4",
+      "a5b3",
+      "c8b7",
+      "d6d7",
+      "b7b6",
+      "e6d4",
+      "b6b7",
+      "d4f5",
+      "b7b6",
+      "f5d6",
+      "b6a7",
+      "d7c6",
+      "a7b8",
+      "c6b6",
+      "b8a8",
+      "b6c7",
+      "a8a7",
+      "b3c5",
+      "a7a8",
+      "d6c8",
+      "b4b3",
+      "c5d7",
+      "b3b2",
+      "d7b6"
+    ],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/Rg2cMBZ6/XiaWAd1B",
+    "sourceName": "Lichess Practice · Piece Checkmates II",
+    "materialClass": "nn vs bare",
+    "themes": [
+      "named-technique",
+      "win"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "two-knights-vs-pawn"
+  },
+  {
+    "id": "study-3-file",
+    "title": "Introduction · file-mirrored variation",
+    "fen": "3k4/8/8/8/8/8/8/1NBK4 w - - 0 1",
+    "category": "Knight & Bishop Mate · bn vs bare",
+    "pieceGroup": "rook",
+    "difficulty": "advanced",
+    "userSide": "w",
+    "objective": "win",
+    "mateIn": null,
+    "maxMoves": 60,
+    "holdMoves": null,
+    "notes": "Named technique: Introduction. Exact material: bn vs bare. Follow the sourced Lichess lesson and use Hint to study the principal line. This is a symmetry-preserving variation of the sourced position.",
+    "solution": [
+      "d1d2",
+      "d8d7",
+      "d2d3",
+      "d7d6",
+      "d3d4"
+    ],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/ByhlXnmM/D23EYigW",
+    "sourceName": "Lichess Practice · Knight & Bishop Mate",
+    "materialClass": "bn vs bare",
+    "themes": [
+      "named-technique",
+      "win"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "bn-vs-bare"
+  },
+  {
+    "id": "study-4-file",
+    "title": "Exercise: Restricting the King to the First Triangle · file-mirrored variation",
+    "fen": "1k6/2N5/2K5/8/5B2/8/8/8 w - - 20 11",
+    "category": "Knight & Bishop Mate · bn vs bare",
+    "pieceGroup": "rook",
+    "difficulty": "advanced",
+    "userSide": "w",
+    "objective": "win",
+    "mateIn": null,
+    "maxMoves": 60,
+    "holdMoves": null,
+    "notes": "Named technique: Exercise: Restricting the King to the First Triangle. Exact material: bn vs bare. Follow the sourced Lichess lesson and use Hint to study the principal line. This is a symmetry-preserving variation of the sourced position.",
+    "solution": [
+      "c6b6"
+    ],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/ByhlXnmM/mXNCYwCt",
+    "sourceName": "Lichess Practice · Knight & Bishop Mate",
+    "materialClass": "bn vs bare",
+    "themes": [
+      "named-technique",
+      "win"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "bn-vs-bare"
+  },
+  {
+    "id": "study-5-file",
+    "title": "Restricting the King to the Second Triangle · file-mirrored variation",
+    "fen": "8/8/1K2k3/8/8/4N1B1/8/8 b - - 29 15",
+    "category": "Knight & Bishop Mate · bn vs bare",
+    "pieceGroup": "rook",
+    "difficulty": "advanced",
+    "userSide": "b",
+    "objective": "win",
+    "mateIn": null,
+    "maxMoves": 60,
+    "holdMoves": null,
+    "notes": "Named technique: Restricting the King to the Second Triangle. Exact material: bn vs bare. Follow the sourced Lichess lesson and use Hint to study the principal line. This is a symmetry-preserving variation of the sourced position.",
+    "solution": [
+      "e6d7",
+      "b6b7",
+      "d7d8",
+      "g3f4",
+      "d8d7",
+      "f4c7",
+      "d7e6",
+      "b7c8",
+      "e6e7",
+      "c7g3",
+      "e7e6",
+      "c8d8",
+      "e6f7",
+      "d8d7",
+      "f7f6",
+      "d7d6",
+      "f6g5",
+      "d6e6",
+      "g5h5",
+      "e6f5",
+      "h5h6",
+      "g3h4",
+      "h6g7",
+      "e3c4",
+      "g7f8",
+      "c4e5",
+      "f8e8",
+      "f5e6",
+      "e8f8",
+      "e6d7",
+      "f8g7",
+      "h4g5"
+    ],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/ByhlXnmM/HcO0b869",
+    "sourceName": "Lichess Practice · Knight & Bishop Mate",
+    "materialClass": "bn vs bare",
+    "themes": [
+      "named-technique",
+      "win"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "bn-vs-bare"
+  },
+  {
+    "id": "study-6-file",
+    "title": "Exercise: Restricting the King to the Second Triangle · file-mirrored variation",
+    "fen": "8/1K1k4/8/8/5B2/4N3/8/8 w - - 34 18",
+    "category": "Knight & Bishop Mate · bn vs bare",
+    "pieceGroup": "rook",
+    "difficulty": "advanced",
+    "userSide": "w",
+    "objective": "win",
+    "mateIn": null,
+    "maxMoves": 60,
+    "holdMoves": null,
+    "notes": "Named technique: Exercise: Restricting the King to the Second Triangle. Exact material: bn vs bare. Follow the sourced Lichess lesson and use Hint to study the principal line. This is a symmetry-preserving variation of the sourced position.",
+    "solution": [
+      "f4c7",
+      "d7e6",
+      "b7c8"
+    ],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/ByhlXnmM/1u8PEnNu",
+    "sourceName": "Lichess Practice · Knight & Bishop Mate",
+    "materialClass": "bn vs bare",
+    "themes": [
+      "named-technique",
+      "win"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "bn-vs-bare"
+  },
+  {
+    "id": "study-7-file",
+    "title": "Restricting the King to the Third Triangle · file-mirrored variation",
+    "fen": "8/3K2k1/8/4N1B1/8/8/8/8 b - - 61 31",
+    "category": "Knight & Bishop Mate · bn vs bare",
+    "pieceGroup": "rook",
+    "difficulty": "advanced",
+    "userSide": "b",
+    "objective": "win",
+    "mateIn": null,
+    "maxMoves": 60,
+    "holdMoves": null,
+    "notes": "Named technique: Restricting the King to the Third Triangle. Exact material: bn vs bare. Follow the sourced Lichess lesson and use Hint to study the principal line. This is a symmetry-preserving variation of the sourced position.",
+    "solution": [
+      "g7h7",
+      "d7e6",
+      "h7g7",
+      "e6e7",
+      "g7h7",
+      "e7f7",
+      "h7h8",
+      "g5h6",
+      "h8h7",
+      "h6f8",
+      "h7h8"
+    ],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/ByhlXnmM/uCdoXMPb",
+    "sourceName": "Lichess Practice · Knight & Bishop Mate",
+    "materialClass": "bn vs bare",
+    "themes": [
+      "named-technique",
+      "win"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "bn-vs-bare"
+  },
+  {
+    "id": "study-8-file",
+    "title": "Delivering Mate · file-mirrored variation",
+    "fen": "5B2/5K1k/8/4N3/8/8/8/8 b - - 0 1",
+    "category": "Knight & Bishop Mate · bn vs bare",
+    "pieceGroup": "rook",
+    "difficulty": "advanced",
+    "userSide": "b",
+    "objective": "checkmate",
+    "mateIn": null,
+    "maxMoves": 60,
+    "holdMoves": null,
+    "notes": "Named technique: Delivering Mate. Exact material: bn vs bare. Follow the sourced Lichess lesson and use Hint to study the principal line. This is a symmetry-preserving variation of the sourced position.",
+    "solution": [
+      "h7h8",
+      "e5g4",
+      "h8h7",
+      "g4f6",
+      "h7h8",
+      "f8g7"
+    ],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/ByhlXnmM/PTdX46vW",
+    "sourceName": "Lichess Practice · Knight & Bishop Mate",
+    "materialClass": "bn vs bare",
+    "themes": [
+      "named-technique",
+      "checkmate"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "bn-vs-bare"
+  },
+  {
+    "id": "study-9-file",
+    "title": "Exercise: Delivering Mate · file-mirrored variation",
+    "fen": "5B1k/5K2/8/4N3/8/8/8/8 b - - 0 1",
+    "category": "Knight & Bishop Mate · bn vs bare",
+    "pieceGroup": "rook",
+    "difficulty": "advanced",
+    "userSide": "b",
+    "objective": "checkmate",
+    "mateIn": null,
+    "maxMoves": 60,
+    "holdMoves": null,
+    "notes": "Named technique: Exercise: Delivering Mate. Exact material: bn vs bare. Follow the sourced Lichess lesson and use Hint to study the principal line. This is a symmetry-preserving variation of the sourced position.",
+    "solution": [
+      "h8h7",
+      "e5g4",
+      "h7h8",
+      "f8g7",
+      "h8h7",
+      "g4f6"
+    ],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/ByhlXnmM/EAfC0cJn",
+    "sourceName": "Lichess Practice · Knight & Bishop Mate",
+    "materialClass": "bn vs bare",
+    "themes": [
+      "named-technique",
+      "checkmate"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "bn-vs-bare"
+  },
+  {
+    "id": "study-10-file",
+    "title": "Vancura Position · file-mirrored variation",
+    "fen": "7R/1k6/2r4P/4K3/8/8/8/8 b - - 0 1",
+    "category": "Intermediate Rook Endings · r vs r",
+    "pieceGroup": "rook",
+    "difficulty": "advanced",
+    "userSide": "b",
+    "objective": "draw",
+    "mateIn": null,
+    "maxMoves": null,
+    "holdMoves": 10,
+    "notes": "Named technique: Vancura Position. Exact material: r vs r. Follow the sourced Lichess lesson and use Hint to study the principal line. This is a symmetry-preserving variation of the sourced position.",
+    "solution": [
+      "c6c5",
+      "e5f6",
+      "c5c6",
+      "f6g7",
+      "c6c7",
+      "g7g6",
+      "c7c6",
+      "g6f5",
+      "c6c5",
+      "f5e4",
+      "c5c6",
+      "h6h7",
+      "c6h6"
+    ],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/heQDnvq7/YAqTqI8s",
+    "sourceName": "Lichess Practice · Intermediate Rook Endings",
+    "materialClass": "r vs r",
+    "themes": [
+      "named-technique",
+      "draw"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "vancura"
+  },
+  {
+    "id": "study-11-file",
+    "title": "Frontal Defense · file-mirrored variation",
+    "fen": "5r2/8/3k4/8/6P1/4R1K1/8/8 b - - 0 1",
+    "category": "Intermediate Rook Endings · r vs r",
+    "pieceGroup": "rook",
+    "difficulty": "advanced",
+    "userSide": "b",
+    "objective": "draw",
+    "mateIn": null,
+    "maxMoves": null,
+    "holdMoves": 10,
+    "notes": "Named technique: Frontal Defense. Exact material: r vs r. Follow the sourced Lichess lesson and use Hint to study the principal line. This is a symmetry-preserving variation of the sourced position.",
+    "solution": [
+      "f8g8",
+      "g3h4",
+      "g8h8",
+      "h4g5",
+      "h8g8",
+      "g5f5",
+      "g8f8",
+      "f5g6",
+      "f8g8",
+      "g6h5",
+      "g8h8",
+      "h5g5",
+      "h8g8"
+    ],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/heQDnvq7/5lIa27XB",
+    "sourceName": "Lichess Practice · Intermediate Rook Endings",
+    "materialClass": "r vs r",
+    "themes": [
+      "named-technique",
+      "draw"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "r-vs-r"
+  },
+  {
+    "id": "study-12-file",
+    "title": "Holding Against a Rook Pawn · file-mirrored variation",
+    "fen": "7K/3k3P/8/8/8/8/4R3/6r1 b - - 0 1",
+    "category": "Intermediate Rook Endings · r vs r",
+    "pieceGroup": "rook",
+    "difficulty": "advanced",
+    "userSide": "b",
+    "objective": "draw",
+    "mateIn": null,
+    "maxMoves": null,
+    "holdMoves": 10,
+    "notes": "Named technique: Holding Against a Rook Pawn. Exact material: r vs r. Follow the sourced Lichess lesson and use Hint to study the principal line. This is a symmetry-preserving variation of the sourced position.",
+    "solution": [
+      "g1g3",
+      "e2e1",
+      "g3g2",
+      "e1a1",
+      "d7e7",
+      "a1a8",
+      "e7f7",
+      "a8g8",
+      "g2a2",
+      "g8g7"
+    ],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/heQDnvq7/4vQVBOaV",
+    "sourceName": "Lichess Practice · Intermediate Rook Endings",
+    "materialClass": "r vs r",
+    "themes": [
+      "named-technique",
+      "draw"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "rook-pawn-ending"
+  },
+  {
+    "id": "study-13-file",
+    "title": "Advanced Philidor · file-mirrored variation",
+    "fen": "3k4/R7/8/2rPK3/8/8/8/8 b - - 0 1",
+    "category": "Intermediate Rook Endings · r vs r",
+    "pieceGroup": "rook",
+    "difficulty": "advanced",
+    "userSide": "b",
+    "objective": "win",
+    "mateIn": null,
+    "maxMoves": 60,
+    "holdMoves": null,
+    "notes": "Named technique: Advanced Philidor. Exact material: r vs r. Follow the sourced Lichess lesson and use Hint to study the principal line. This is a symmetry-preserving variation of the sourced position.",
+    "solution": [
+      "c5c2",
+      "e5e6",
+      "c2d2",
+      "a7a8",
+      "d8c7",
+      "a8a7",
+      "c7b6",
+      "a7a1",
+      "b6c7",
+      "a1c1",
+      "c7d8",
+      "c1h1",
+      "d8c7",
+      "h1h7",
+      "c7d8",
+      "e6d6",
+      "d8e8",
+      "h7h8",
+      "e8f7",
+      "h8h5",
+      "f7e8",
+      "d6e6",
+      "d2e2",
+      "e6d6",
+      "e2d2"
+    ],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/heQDnvq7/WGNZ2n0k",
+    "sourceName": "Lichess Practice · Intermediate Rook Endings",
+    "materialClass": "r vs r",
+    "themes": [
+      "named-technique",
+      "win"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "philidor"
+  },
+  {
+    "id": "study-14-file",
+    "title": "A Position From Dvoretsky · file-mirrored variation",
+    "fen": "8/8/8/4K3/8/7p/R7/6k1 w - - 0 1",
+    "category": "Intermediate Rook Endings · r vs bare",
+    "pieceGroup": "rook",
+    "difficulty": "advanced",
+    "userSide": "w",
+    "objective": "win",
+    "mateIn": null,
+    "maxMoves": 60,
+    "holdMoves": null,
+    "notes": "Named technique: A Position From Dvoretsky. Exact material: r vs bare. Follow the sourced Lichess lesson and use Hint to study the principal line. This is a symmetry-preserving variation of the sourced position.",
+    "solution": [
+      "e5f4",
+      "h3h2",
+      "f4g3",
+      "h2h1q",
+      "a2a1"
+    ],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/heQDnvq7/L3kh6vbe",
+    "sourceName": "Lichess Practice · Intermediate Rook Endings",
+    "materialClass": "r vs bare",
+    "themes": [
+      "named-technique",
+      "win"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "r-vs-bare"
+  },
+  {
+    "id": "study-15-file",
+    "title": "Rook versus Two Pawns · file-mirrored variation",
+    "fen": "6k1/8/P7/1PK5/8/8/8/r7 w - - 0 1",
+    "category": "Intermediate Rook Endings · bare vs r",
+    "pieceGroup": "rook",
+    "difficulty": "advanced",
+    "userSide": "w",
+    "objective": "win",
+    "mateIn": null,
+    "maxMoves": 60,
+    "holdMoves": null,
+    "notes": "Named technique: Rook versus Two Pawns. Exact material: bare vs r. Follow the sourced Lichess lesson and use Hint to study the principal line. This is a symmetry-preserving variation of the sourced position.",
+    "solution": [
+      "c5b6",
+      "g8f7",
+      "b6a7",
+      "f7e7",
+      "b5b6",
+      "e7d7",
+      "b6b7"
+    ],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/heQDnvq7/qvNhB8Io",
+    "sourceName": "Lichess Practice · Intermediate Rook Endings",
+    "materialClass": "bare vs r",
+    "themes": [
+      "named-technique",
+      "win"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "rook-vs-multiple-pawns"
+  },
+  {
+    "id": "study-16-file",
+    "title": "A study by Saavedra · file-mirrored variation",
+    "fen": "8/8/5PK1/4r3/8/8/8/7k w - - 0 1",
+    "category": "Intermediate Rook Endings · bare vs r",
+    "pieceGroup": "rook",
+    "difficulty": "advanced",
+    "userSide": "w",
+    "objective": "win",
+    "mateIn": null,
+    "maxMoves": 60,
+    "holdMoves": null,
+    "notes": "Named technique: A study by Saavedra. Exact material: bare vs r. Follow the sourced Lichess lesson and use Hint to study the principal line. This is a symmetry-preserving variation of the sourced position.",
+    "solution": [
+      "f6f7",
+      "e5e6",
+      "g6g5",
+      "e6e5",
+      "g5g4",
+      "e5e4",
+      "g4f3",
+      "e4e1",
+      "f3f2",
+      "e1e4",
+      "f7f8r",
+      "e4h4",
+      "f2g3"
+    ],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/heQDnvq7/n9DF8U7O",
+    "sourceName": "Lichess Practice · Intermediate Rook Endings",
+    "materialClass": "bare vs r",
+    "themes": [
+      "named-technique",
+      "win"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "saavedra"
+  },
+  {
+    "id": "study-17-file",
+    "title": "A Tricky Resource · file-mirrored variation",
+    "fen": "8/8/5R2/1k1K4/8/6pp/8/8 w - - 0 1",
+    "category": "Intermediate Rook Endings · r vs bare",
+    "pieceGroup": "rook",
+    "difficulty": "advanced",
+    "userSide": "w",
+    "objective": "win",
+    "mateIn": null,
+    "maxMoves": 60,
+    "holdMoves": null,
+    "notes": "Named technique: A Tricky Resource. Exact material: r vs bare. Follow the sourced Lichess lesson and use Hint to study the principal line. This is a symmetry-preserving variation of the sourced position.",
+    "solution": [
+      "f6f1",
+      "h3h2",
+      "f1b1",
+      "b5a4",
+      "d5c4",
+      "a4a3",
+      "c4c3",
+      "a3a4",
+      "c3c4",
+      "a4a5"
+    ],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/heQDnvq7/pUZlG36u",
+    "sourceName": "Lichess Practice · Intermediate Rook Endings",
+    "materialClass": "r vs bare",
+    "themes": [
+      "named-technique",
+      "win"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "r-vs-bare"
+  },
+  {
+    "id": "study-18-file",
+    "title": "4 vs 4 - A trick · file-mirrored variation",
+    "fen": "1k6/2p3R1/ppP5/3P4/7p/P7/1P3r2/1K6 w - - 0 1",
+    "category": "Practical Rook Endings · r vs r",
+    "pieceGroup": "rook",
+    "difficulty": "advanced",
+    "userSide": "w",
+    "objective": "win",
+    "mateIn": null,
+    "maxMoves": 60,
+    "holdMoves": null,
+    "notes": "Named technique: 4 vs 4 - A trick. Exact material: r vs r. Follow the sourced Lichess lesson and use Hint to study the principal line. This is a symmetry-preserving variation of the sourced position.",
+    "solution": [
+      "g7g8",
+      "b8a7",
+      "d5d6",
+      "f2f1",
+      "b1a2",
+      "c7d6",
+      "c6c7",
+      "f1c1"
+    ],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/wS23j5Tm/hrOXELq2",
+    "sourceName": "Lichess Practice · Practical Rook Endings",
+    "materialClass": "r vs r",
+    "themes": [
+      "named-technique",
+      "win"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "r-vs-r"
+  },
+  {
+    "id": "study-19-file",
+    "title": "R2p vs R - Stalemate Trick · file-mirrored variation",
+    "fen": "8/8/8/k4r2/1p6/pK4R1/8/8 w - - 0 1",
+    "category": "Practical Rook Endings · r vs r",
+    "pieceGroup": "rook",
+    "difficulty": "intermediate",
+    "userSide": "w",
+    "objective": "checkmate",
+    "mateIn": null,
+    "maxMoves": 60,
+    "holdMoves": null,
+    "notes": "Named technique: R2p vs R - Stalemate Trick. Exact material: r vs r. Follow the sourced Lichess lesson and use Hint to study the principal line. This is a symmetry-preserving variation of the sourced position.",
+    "solution": [
+      "g3h3",
+      "a5b5",
+      "h3g3",
+      "f5f1",
+      "g3g5",
+      "b5c6",
+      "g5g4",
+      "f1b1",
+      "b3a2",
+      "b1b2",
+      "a2a1",
+      "b2b3",
+      "a1a2",
+      "b3b2",
+      "a2a1",
+      "c6b5",
+      "g4g5",
+      "b5a4",
+      "g5a5",
+      "a4b3",
+      "a5a3",
+      "b4a3"
+    ],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/wS23j5Tm/ceGQbK3C",
+    "sourceName": "Lichess Practice · Practical Rook Endings",
+    "materialClass": "r vs r",
+    "themes": [
+      "named-technique",
+      "checkmate"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "r-vs-r"
+  },
+  {
+    "id": "study-20-file",
+    "title": "Kasparian's Draw · file-mirrored variation",
+    "fen": "8/1k6/8/8/p7/1p4R1/5r2/1K6 w - - 0 1",
+    "category": "Practical Rook Endings · r vs r",
+    "pieceGroup": "rook",
+    "difficulty": "advanced",
+    "userSide": "w",
+    "objective": "draw",
+    "mateIn": null,
+    "maxMoves": null,
+    "holdMoves": 10,
+    "notes": "Named technique: Kasparian's Draw. Exact material: r vs r. Follow the sourced Lichess lesson and use Hint to study the principal line. This is a symmetry-preserving variation of the sourced position.",
+    "solution": [
+      "g3g4",
+      "f2a2",
+      "g4g6",
+      "a2d2",
+      "g6g4",
+      "d2a2",
+      "g4g6",
+      "b7c7",
+      "g6a6",
+      "c7d7",
+      "a6b6",
+      "d7e7",
+      "b6a6",
+      "e7d7",
+      "a6b6",
+      "a2h2",
+      "b6b4"
+    ],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/wS23j5Tm/Jg3nkOvR",
+    "sourceName": "Lichess Practice · Practical Rook Endings",
+    "materialClass": "r vs r",
+    "themes": [
+      "named-technique",
+      "draw"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "r-vs-r"
+  },
+  {
+    "id": "study-1",
+    "title": "Queen vs bishop mate",
+    "fen": "8/8/3kb3/8/8/3KQ3/8/8 w - - 0 1",
+    "category": "Piece Checkmates II · q vs b",
+    "pieceGroup": "basic",
+    "difficulty": "advanced",
+    "userSide": "w",
+    "objective": "checkmate",
+    "mateIn": null,
+    "maxMoves": 60,
+    "holdMoves": null,
+    "notes": "Named technique: Queen vs bishop mate. Exact material: q vs b. Follow the sourced Lichess lesson and use Hint to study the principal line.",
+    "solution": [],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/Rg2cMBZ6/qooQw3mQ",
+    "sourceName": "Lichess Practice · Piece Checkmates II",
+    "materialClass": "q vs b",
+    "themes": [
+      "named-technique",
+      "checkmate"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "queen-vs-bishop"
+  },
+  {
+    "id": "study-2",
+    "title": "Queen vs knight mate",
+    "fen": "8/8/3kn3/8/8/3KQ3/8/8 w - - 0 1",
+    "category": "Piece Checkmates II · q vs n",
+    "pieceGroup": "basic",
+    "difficulty": "advanced",
+    "userSide": "w",
+    "objective": "checkmate",
+    "mateIn": null,
+    "maxMoves": 60,
+    "holdMoves": null,
+    "notes": "Named technique: Queen vs knight mate. Exact material: q vs n. Follow the sourced Lichess lesson and use Hint to study the principal line.",
+    "solution": [],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/Rg2cMBZ6/duxBgZ8t",
+    "sourceName": "Lichess Practice · Piece Checkmates II",
+    "materialClass": "q vs n",
+    "themes": [
+      "named-technique",
+      "checkmate"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "queen-vs-knight"
+  },
+  {
+    "id": "study-3",
+    "title": "Queen vs rook mate",
+    "fen": "8/3kr3/8/3KQ3/8/8/8/8 w - - 0 1",
+    "category": "Piece Checkmates II · q vs r",
+    "pieceGroup": "basic",
+    "difficulty": "advanced",
+    "userSide": "w",
+    "objective": "checkmate",
+    "mateIn": null,
+    "maxMoves": 60,
+    "holdMoves": null,
+    "notes": "Named technique: Queen vs rook mate. Exact material: q vs r. Follow the sourced Lichess lesson and use Hint to study the principal line.",
+    "solution": [],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/Rg2cMBZ6/807Ghffh",
+    "sourceName": "Lichess Practice · Piece Checkmates II",
+    "materialClass": "q vs r",
+    "themes": [
+      "named-technique",
+      "checkmate"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "queen-vs-rook"
+  },
+  {
+    "id": "study-4",
+    "title": "Two bishop mate",
+    "fen": "8/8/3k4/8/8/2BBK3/8/8 w - - 0 1",
+    "category": "Piece Checkmates II · bb vs bare",
+    "pieceGroup": "basic",
+    "difficulty": "advanced",
+    "userSide": "w",
+    "objective": "checkmate",
+    "mateIn": null,
+    "maxMoves": 60,
+    "holdMoves": null,
+    "notes": "Named technique: Two bishop mate. Exact material: bb vs bare. Follow the sourced Lichess lesson and use Hint to study the principal line.",
+    "solution": [],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/Rg2cMBZ6/17sHdtD6",
+    "sourceName": "Lichess Practice · Piece Checkmates II",
+    "materialClass": "bb vs bare",
+    "themes": [
+      "named-technique",
+      "checkmate"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "two-bishop-mate"
+  },
+  {
+    "id": "study-5",
+    "title": "Knight and bishop mate",
+    "fen": "8/8/1k1K4/8/2BN4/8/8/8 w - - 0 1",
+    "category": "Piece Checkmates II · bn vs bare",
+    "pieceGroup": "basic",
+    "difficulty": "expert",
+    "userSide": "w",
+    "objective": "checkmate",
+    "mateIn": null,
+    "maxMoves": 60,
+    "holdMoves": null,
+    "notes": "Named technique: Knight and bishop mate #1. Exact material: bn vs bare. Follow the sourced Lichess lesson and use Hint to study the principal line.",
+    "solution": [],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/Rg2cMBZ6/9CYWkR3I",
+    "sourceName": "Lichess Practice · Piece Checkmates II",
+    "materialClass": "bn vs bare",
+    "themes": [
+      "named-technique",
+      "checkmate"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "bishop-and-knight-mate"
+  },
+  {
+    "id": "study-6",
+    "title": "Exercise: Checkmate the Engine - DSB Edition",
+    "fen": "4k3/8/8/8/8/8/8/4KNB1 w - - 0 1",
+    "category": "Knight & Bishop Mate · bn vs bare",
+    "pieceGroup": "rook",
+    "difficulty": "advanced",
+    "userSide": "w",
+    "objective": "checkmate",
+    "mateIn": null,
+    "maxMoves": 60,
+    "holdMoves": null,
+    "notes": "Named technique: Exercise: Checkmate the Engine - DSB Edition. Exact material: bn vs bare. Follow the sourced Lichess lesson and use Hint to study the principal line.",
+    "solution": [],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/ByhlXnmM/HDj6qwSe",
+    "sourceName": "Lichess Practice · Knight & Bishop Mate",
+    "materialClass": "bn vs bare",
+    "themes": [
+      "named-technique",
+      "checkmate"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "bn-vs-bare"
+  },
+  {
+    "id": "study-1-file",
+    "title": "Queen vs bishop mate · file-mirrored variation",
+    "fen": "8/8/3bk3/8/8/3QK3/8/8 w - - 0 1",
+    "category": "Piece Checkmates II · q vs b",
+    "pieceGroup": "basic",
+    "difficulty": "advanced",
+    "userSide": "w",
+    "objective": "checkmate",
+    "mateIn": null,
+    "maxMoves": 60,
+    "holdMoves": null,
+    "notes": "Named technique: Queen vs bishop mate. Exact material: q vs b. Follow the sourced Lichess lesson and use Hint to study the principal line. This is a symmetry-preserving variation of the sourced position.",
+    "solution": [],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/Rg2cMBZ6/qooQw3mQ",
+    "sourceName": "Lichess Practice · Piece Checkmates II",
+    "materialClass": "q vs b",
+    "themes": [
+      "named-technique",
+      "checkmate"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "queen-vs-bishop"
+  },
+  {
+    "id": "study-2-file",
+    "title": "Queen vs knight mate · file-mirrored variation",
+    "fen": "8/8/3nk3/8/8/3QK3/8/8 w - - 0 1",
+    "category": "Piece Checkmates II · q vs n",
+    "pieceGroup": "basic",
+    "difficulty": "advanced",
+    "userSide": "w",
+    "objective": "checkmate",
+    "mateIn": null,
+    "maxMoves": 60,
+    "holdMoves": null,
+    "notes": "Named technique: Queen vs knight mate. Exact material: q vs n. Follow the sourced Lichess lesson and use Hint to study the principal line. This is a symmetry-preserving variation of the sourced position.",
+    "solution": [],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/Rg2cMBZ6/duxBgZ8t",
+    "sourceName": "Lichess Practice · Piece Checkmates II",
+    "materialClass": "q vs n",
+    "themes": [
+      "named-technique",
+      "checkmate"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "queen-vs-knight"
+  },
+  {
+    "id": "study-3-file",
+    "title": "Queen vs rook mate · file-mirrored variation",
+    "fen": "8/3rk3/8/3QK3/8/8/8/8 w - - 0 1",
+    "category": "Piece Checkmates II · q vs r",
+    "pieceGroup": "basic",
+    "difficulty": "advanced",
+    "userSide": "w",
+    "objective": "checkmate",
+    "mateIn": null,
+    "maxMoves": 60,
+    "holdMoves": null,
+    "notes": "Named technique: Queen vs rook mate. Exact material: q vs r. Follow the sourced Lichess lesson and use Hint to study the principal line. This is a symmetry-preserving variation of the sourced position.",
+    "solution": [],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/Rg2cMBZ6/807Ghffh",
+    "sourceName": "Lichess Practice · Piece Checkmates II",
+    "materialClass": "q vs r",
+    "themes": [
+      "named-technique",
+      "checkmate"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "queen-vs-rook"
+  },
+  {
+    "id": "study-4-file",
+    "title": "Two bishop mate · file-mirrored variation",
+    "fen": "8/8/4k3/8/8/3KBB2/8/8 w - - 0 1",
+    "category": "Piece Checkmates II · bb vs bare",
+    "pieceGroup": "basic",
+    "difficulty": "advanced",
+    "userSide": "w",
+    "objective": "checkmate",
+    "mateIn": null,
+    "maxMoves": 60,
+    "holdMoves": null,
+    "notes": "Named technique: Two bishop mate. Exact material: bb vs bare. Follow the sourced Lichess lesson and use Hint to study the principal line. This is a symmetry-preserving variation of the sourced position.",
+    "solution": [],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/Rg2cMBZ6/17sHdtD6",
+    "sourceName": "Lichess Practice · Piece Checkmates II",
+    "materialClass": "bb vs bare",
+    "themes": [
+      "named-technique",
+      "checkmate"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "two-bishop-mate"
+  },
+  {
+    "id": "study-5-file",
+    "title": "Knight and bishop mate · file-mirrored variation",
+    "fen": "8/8/4K1k1/8/4NB2/8/8/8 w - - 0 1",
+    "category": "Piece Checkmates II · bn vs bare",
+    "pieceGroup": "basic",
+    "difficulty": "expert",
+    "userSide": "w",
+    "objective": "checkmate",
+    "mateIn": null,
+    "maxMoves": 60,
+    "holdMoves": null,
+    "notes": "Named technique: Knight and bishop mate #1. Exact material: bn vs bare. Follow the sourced Lichess lesson and use Hint to study the principal line. This is a symmetry-preserving variation of the sourced position.",
+    "solution": [],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/Rg2cMBZ6/9CYWkR3I",
+    "sourceName": "Lichess Practice · Piece Checkmates II",
+    "materialClass": "bn vs bare",
+    "themes": [
+      "named-technique",
+      "checkmate"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "bishop-and-knight-mate"
+  },
+  {
+    "id": "study-6-file",
+    "title": "Exercise: Checkmate the Engine - DSB Edition · file-mirrored variation",
+    "fen": "3k4/8/8/8/8/8/8/1BNK4 w - - 0 1",
+    "category": "Knight & Bishop Mate · bn vs bare",
+    "pieceGroup": "rook",
+    "difficulty": "advanced",
+    "userSide": "w",
+    "objective": "checkmate",
+    "mateIn": null,
+    "maxMoves": 60,
+    "holdMoves": null,
+    "notes": "Named technique: Exercise: Checkmate the Engine - DSB Edition. Exact material: bn vs bare. Follow the sourced Lichess lesson and use Hint to study the principal line. This is a symmetry-preserving variation of the sourced position.",
+    "solution": [],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/ByhlXnmM/HDj6qwSe",
+    "sourceName": "Lichess Practice · Knight & Bishop Mate",
+    "materialClass": "bn vs bare",
+    "themes": [
+      "named-technique",
+      "checkmate"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "bn-vs-bare"
+  },
+  {
+    "id": "study-1",
+    "title": "Exercise: Checkmate the Engine - Rotated Edition",
+    "fen": "1NBK4/8/8/8/8/8/8/3k4 w - - 0 1",
+    "category": "Knight & Bishop Mate · bn vs bare",
+    "pieceGroup": "rook",
+    "difficulty": "advanced",
+    "userSide": "w",
+    "objective": "checkmate",
+    "mateIn": null,
+    "maxMoves": 60,
+    "holdMoves": null,
+    "notes": "Named technique: Exercise: Checkmate the Engine - Rotated Edition. Exact material: bn vs bare. Follow the sourced Lichess lesson and use Hint to study the principal line.",
+    "solution": [],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/ByhlXnmM/WyWx7sFe",
+    "sourceName": "Lichess Practice · Knight & Bishop Mate",
+    "materialClass": "bn vs bare",
+    "themes": [
+      "named-technique",
+      "checkmate"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "bn-vs-bare"
+  },
+  {
+    "id": "study-1-file",
+    "title": "Exercise: Checkmate the Engine - Rotated Edition · file-mirrored variation",
+    "fen": "4KBN1/8/8/8/8/8/8/4k3 w - - 0 1",
+    "category": "Knight & Bishop Mate · bn vs bare",
+    "pieceGroup": "rook",
+    "difficulty": "advanced",
+    "userSide": "w",
+    "objective": "checkmate",
+    "mateIn": null,
+    "maxMoves": 60,
+    "holdMoves": null,
+    "notes": "Named technique: Exercise: Checkmate the Engine - Rotated Edition. Exact material: bn vs bare. Follow the sourced Lichess lesson and use Hint to study the principal line. This is a symmetry-preserving variation of the sourced position.",
+    "solution": [],
+    "source": "builtin",
+    "sourceUrl": "https://lichess.org/study/ByhlXnmM/WyWx7sFe",
+    "sourceName": "Lichess Practice · Knight & Bishop Mate",
+    "materialClass": "bn vs bare",
+    "themes": [
+      "named-technique",
+      "checkmate"
+    ],
+    "updatedAt": 1766577600000,
+    "subtype": "bn-vs-bare"
   }
 ];

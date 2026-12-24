@@ -94,6 +94,10 @@ export type EndgamePos = {
   sourceRating?: number;
   sourcePopularity?: number;
   themes?: string[];
+  /** Explicit syllabus label such as lucena, queen-vs-rook, or bishop-and-knight-mate. */
+  subtype?: string;
+  /** Material signature used to audit exact-family coverage. */
+  materialClass?: string;
   updatedAt: number;
   deleted?: boolean;
 };
