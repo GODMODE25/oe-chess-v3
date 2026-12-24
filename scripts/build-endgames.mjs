@@ -16,6 +16,27 @@ const categories = {
   "Rook-Pieces": { family: "rook-minor", label: "Rook and minor piece", pieceGroup: "rook", weight: 2 },
   Queen: { family: "queen", label: "Queen endings", pieceGroup: "queen", weight: 2 },
 };
+const familyLabels = {
+  basic: ["Basic mates", "basic"],
+  pawn: ["Pawn endings", "pawn"],
+  bishop: ["Bishop endings", "bishop"],
+  knight: ["Knight endings", "knight"],
+  minor: ["Minor-piece endings", "mixed"],
+  rook: ["Rook endings", "rook"],
+  queen: ["Queen endings", "queen"],
+  "rook-minor": ["Rook and minor piece", "rook"],
+  practical: ["Practical and strategic", "mixed"],
+};
+const namedSubcategories = new Set([
+  "bishop-and-knight-mate", "breakthroughs", "conversion-decisions", "defensive-resources",
+  "fortresses", "key-squares", "ladder-mate", "lucena", "opposition",
+  "philidor", "promotion-races", "queen-vs-bishop", "queen-vs-knight",
+  "queen-vs-pawn", "queen-vs-king", "queen-vs-rook", "rook-pawn-ending",
+  "rook-vs-king", "rook-vs-multiple-pawns", "practical-rook", "saavedra",
+  "same-colored-bishops", "opposite-colored-bishops", "triangulation",
+  "two-bishop-mate", "two-knights-vs-pawn", "vancura", "wrong-bishop",
+  "zugzwang",
+]);
 const currentText = fs.readFileSync(catalogPath, "utf8");
 const currentExpression = currentText.slice(currentText.indexOf(" = ") + 3).replace(/;\s*$/, "");
 const currentMatch = currentExpression.match(/^JSON\.parse\((.*)\) as EndgamePos\[\]$/s);
@@ -29,11 +50,20 @@ const lessons = currentRows
   .map((row) => {
     const id = uniqueId(row.id, lessonIds);
     lessonIds.add(id);
+    const material = readMaterial(row.fen);
+    const family = familyFor(material);
+    const [category, pieceGroup] = familyLabels[family];
+    const subcategory = lessonSubcategory(row, material, family);
     return {
       ...row,
       id,
       title: cleanTitle(row.title),
-      materialClass: materialClass(row.fen),
+      category,
+      pieceGroup,
+      family,
+      subcategory,
+      subtype: subcategory,
+      materialClass: material.signature,
     };
   });
 const rows = [...lessons];
@@ -46,17 +76,6 @@ const puzzleRows = JSON.parse(fs.readFileSync("assets/db/endgames-lichess-puzzle
 if (puzzleRows.length !== 100 || new Set(puzzleRows.map((row) => row.puzzleId)).size !== puzzleRows.length) {
   throw new Error(`Expected 100 unique Lichess puzzles, got ${puzzleRows.length}`);
 }
-const familyLabels = {
-  basic: ["Basic mates", "basic"],
-  pawn: ["Pawn endings", "pawn"],
-  bishop: ["Bishop endings", "bishop"],
-  knight: ["Knight endings", "knight"],
-  minor: ["Minor-piece endings", "mixed"],
-  rook: ["Rook endings", "rook"],
-  queen: ["Queen endings", "queen"],
-  "rook-minor": ["Rook and minor piece", "rook"],
-  practical: ["Practical and strategic", "mixed"],
-};
 
 for (const category of source.categories) {
   const definition = categories[category.name];
@@ -250,6 +269,7 @@ function classifyDifficulty(category, game, material, weight) {
 
 function familyFor(material) {
   const has = (piece) => Object.values(material.sides).some((counts) => counts[piece] > 0);
+  if (isBasicMateMaterial(material)) return "basic";
   if (has("q")) return "queen";
   if (has("r") && (has("b") || has("n"))) return "rook-minor";
   if (has("r")) return "rook";
@@ -258,6 +278,35 @@ function familyFor(material) {
   if (has("n")) return "knight";
   if (has("p")) return "pawn";
   return "basic";
+}
+
+function isBasicMateMaterial(material) {
+  const [white, black] = Object.values(material.sides);
+  const active = [white, black].filter((side) => Object.values(side).some((count) => count > 0));
+  if (active.length !== 1) return false;
+  const side = active[0];
+  if (side.p > 0) return false;
+  return (
+    (side.q === 1 && side.r + side.b + side.n === 0) ||
+    (side.r === 1 && side.q + side.b + side.n === 0) ||
+    (side.r === 2 && side.q + side.b + side.n === 0) ||
+    (side.b === 2 && side.q + side.r + side.n === 0) ||
+    (side.b === 1 && side.n === 1 && side.q + side.r === 0)
+  );
+}
+
+function lessonSubcategory(row, material, family) {
+  if (family === "basic") {
+    const side = Object.values(material.sides).find((counts) => Object.values(counts).some((count) => count > 0));
+    if (side?.b === 1 && side.n === 1) return "bishop-and-knight-mate";
+    if (side?.b === 2) return "two-bishop-mate";
+    if (side?.r === 2) return "ladder-mate";
+    if (side?.q === 1) return "queen-vs-king";
+    if (side?.r === 1) return "rook-vs-king";
+  }
+  if (namedSubcategories.has(row.subcategory)) return row.subcategory;
+  if (namedSubcategories.has(row.subtype)) return row.subtype;
+  return slug(material.signature);
 }
 
 function puzzleDifficulty(rating) {
