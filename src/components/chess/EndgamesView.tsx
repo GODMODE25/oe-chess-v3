@@ -50,6 +50,7 @@ function ActionButton({
 }
 
 const RANKS: Difficulty[] = ["beginner", "intermediate", "advanced", "expert"];
+const ENDGAME_RANKS = ["Beginner", "Novice", "Apprentice", "Intermediate", "Expert", "Master", "Grandmaster"];
 /** The shelf order follows the sourced curriculum rather than a generated quota. */
 const GROUPS: Array<EndgameFamily | "custom"> = [...ENDGAME_FAMILIES.map((family) => family.id), "custom"];
 const GROUP_LABEL: Record<EndgameFamily | "custom", string> = {
@@ -339,6 +340,24 @@ export function EndgamesView() {
             </div>
             <div className="mt-3">
               <Meter value={pct(solvedCount, positions.length)} label="Solved" detail={`${solvedCount} of ${positions.length} banked`} />
+            </div>
+            <div className="mt-4">
+              <div className="flex items-center justify-between text-xs text-mist mb-1">
+                <span>Endgame Mastery</span>
+                <span className="font-semibold text-ivory">{ENDGAME_RANKS[Math.min(6, Math.floor((solvedCount / (positions.length || 1)) * 7))]}</span>
+              </div>
+              <div className="flex gap-1">
+                {ENDGAME_RANKS.map((rank, i) => {
+                  const threshold = (i + 1) / 7;
+                  const filled = (solvedCount / (positions.length || 1)) >= threshold;
+                  return (
+                    <div key={rank} className="flex-1 flex flex-col items-center gap-1">
+                      <div className={`h-2 w-full rounded-full ${filled ? "bg-brass" : "bg-line"}`} />
+                      <span className={`text-[10px] ${filled ? "text-brass" : "text-mist"}`}>{rank}</span>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </Panel>
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
