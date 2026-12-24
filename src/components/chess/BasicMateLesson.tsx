@@ -86,6 +86,14 @@ function sideName(side: Side) {
   return side === "w" ? "White" : "Black";
 }
 
+function moveLabel(startFen: string, index: number, side: Side) {
+  const fields = startFen.split(" ");
+  const firstMove = Number(fields[5]) || 1;
+  const startsBlack = fields[1] === "b";
+  const moveNumber = firstMove + Math.floor(startsBlack ? (index + 1) / 2 : index / 2);
+  return `${moveNumber}${side === "b" ? "…" : "."}`;
+}
+
 function materialFor(chess: Chess, side: Side) {
   return chess.board().flat().reduce((total, piece) => total + (piece?.color === side ? PIECE_VALUE[piece.type] ?? 0 : 0), 0);
 }
@@ -159,7 +167,7 @@ export function BasicMateLesson({
     [chess, defender, visibleMove],
   );
   const sourceName = pos.sourceName ?? "";
-  const complete = chess.isCheckmate();
+  const complete = chess.isGameOver();
 
   useEffect(() => {
     mounted.current = true;
@@ -305,13 +313,13 @@ export function BasicMateLesson({
             <Pill>{guide.title}</Pill>
             <Pill tone="brass">{pos.difficulty}</Pill>
           </div>
-          <span className="text-xs tabular-nums text-mist">Move {cursor} · {sideName(chess.turn())} to move</span>
+          <span className="text-xs tabular-nums text-mist">Ply {cursor} · {sideName(chess.turn())} to move</span>
         </div>
         <h1 className="mt-3 text-2xl">{pos.title}</h1>
         <p className="mt-2 text-sm text-mist">{guide.position}</p>
         <div className="mt-4 rounded-lg border border-line bg-surface-2 p-3" aria-live="polite">
           <p className="text-xs uppercase tracking-wide text-mist">Position note</p>
-          <p className="mt-1 text-sm">{complete ? "Checkmate. The lesson line has reached its goal." : positionComment}</p>
+          <p className="mt-1 text-sm">{chess.isCheckmate() ? "Checkmate. The lesson line has reached its goal." : chess.isStalemate() ? "Stalemate. The line has ended in a draw." : complete ? "The game is drawn. The line has reached a terminal position." : positionComment}</p>
         </div>
 
         <div className="mt-4">
@@ -329,7 +337,7 @@ export function BasicMateLesson({
                     onClick={() => { setCursor(index + 1); setHint(null); setMessage(""); }}
                     className={`w-full rounded-lg border p-2 text-left transition ${cursor === index + 1 ? "border-brass bg-brass/10" : "border-line bg-surface-2 hover:border-brass"}`}
                   >
-                    <span className="text-sm font-medium">{Math.floor(index / 2) + 1}{move.side === "b" ? "…" : "."} {move.san}</span>
+                    <span className="text-sm font-medium">{moveLabel(pos.fen, index, move.side)} {move.san}</span>
                     <span className="ml-2 text-[10px] uppercase tracking-wide text-mist">{move.source}</span>
                     <span className="mt-1 block text-xs text-mist">{move.comment}</span>
                   </button>
