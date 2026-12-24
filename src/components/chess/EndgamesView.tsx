@@ -48,7 +48,7 @@ function ActionButton({
 }
 
 const RANKS: Difficulty[] = ["beginner", "intermediate", "advanced", "expert"];
-/** The shelf order: mates first, then the piece you promote, then the messy ones. */
+/** The shelf order follows the sourced curriculum rather than a generated quota. */
 const GROUPS: Array<PieceGroup | "custom"> = ["basic", "pawn", "knight", "bishop", "rook", "queen", "mixed", "custom"];
 const GROUP_LABEL: Record<PieceGroup | "custom", string> = {
   basic: "Basic mates",
@@ -281,7 +281,8 @@ export function EndgamesView() {
                     <h2 className="text-lg">{pos.title}</h2>
                     <Pill tone={pos.difficulty === "beginner" ? "ok" : "brass"}>{pos.difficulty}</Pill>
                   </div>
-                  <p className="mt-1 text-sm text-mist">{pos.category} · you play {pos.userSide === "w" ? "White" : "Black"} · {pos.objective}</p>
+                  <p className="mt-1 text-sm text-mist">{pos.category} · you play {pos.userSide === "w" ? "White" : "Black"} · {pos.objective === "win" ? "find the winning move" : pos.objective}</p>
+                  {pos.sourceRating != null && <p className="mt-1 text-xs text-mist">Lichess rating {pos.sourceRating}{pos.themes?.length ? ` · ${pos.themes.slice(0, 2).join(", ")}` : ""}</p>}
                   <p className="mt-2 text-xs text-mist">{(row?.wins ?? 0) > 0 ? "Solved" : row ? "Not solved yet" : "Not tried"}{pos.mateIn ? ` · mate in ${pos.mateIn}` : ""}</p>
                 </button>
               );
@@ -318,7 +319,7 @@ export function EndgamesView() {
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
                 <h2 className="text-2xl">Endgames</h2>
-                <p className="mt-1 text-sm text-mist">Pick a piece group, then a difficulty.</p>
+                <p className="mt-1 text-sm text-mist">A 500-position curriculum: named Lucena, Philidor, opposition, and key-square lessons plus varied practical Lichess endgames across every major material family.</p>
               </div>
             </div>
             <div className="mt-3">
@@ -527,6 +528,12 @@ function Trainer({ pos, onExit, onNext, onSave }: { pos: EndgamePos; onExit: () 
   }, [premoves, turn, thinking, settled, sans]);
 
   async function hint() {
+    const studyMove = pos.solution[played.uci.length];
+    if (studyMove) {
+      setArrow([{ from: studyMove.slice(0, 2), to: studyMove.slice(2, 4) }]);
+      setHints((value) => value + 1);
+      return;
+    }
     const engine = getEngine();
     const best = await engine.go({ fen: pos.fen, uciMoves: played.uci, movetime: 700, strength: "max" });
     if (!best) return;
@@ -582,6 +589,12 @@ function Trainer({ pos, onExit, onNext, onSave }: { pos: EndgamePos; onExit: () 
         <Pill tone="ok">{pos.objective}</Pill>
       </div>
       <p className="mt-3 text-sm text-mist">{pos.notes}</p>
+      {pos.sourceRating != null && <p className="mt-2 text-xs text-mist">Lichess rating {pos.sourceRating}{pos.sourcePopularity != null ? ` · popularity ${pos.sourcePopularity}` : ""}</p>}
+      {pos.sourceName && (
+        <p className="mt-3 text-xs text-mist">
+          Source: {pos.sourceUrl ? <a className="text-brass underline" href={pos.sourceUrl} target="_blank" rel="noreferrer">{pos.sourceName}</a> : pos.sourceName}
+        </p>
+      )}
       <div className="mt-4 grid gap-2">
         {(["w", "b"] as Side[]).map((side) => (
           <div key={side} className="flex items-center justify-between gap-2">
@@ -596,7 +609,7 @@ function Trainer({ pos, onExit, onNext, onSave }: { pos: EndgamePos; onExit: () 
       {!hasHuman && <p className="mt-3 text-xs text-mist">Computer v computer is for analysis and never banks a solve.</p>}
       {pos.mateIn != null && <p className="mt-2 text-sm">Mate in {pos.mateIn}.</p>}
       <p className="mt-3 text-sm">Moves {judgement.userMoves}{pos.maxMoves ? ` / ${pos.maxMoves}` : ""}{pos.holdMoves ? ` · hold ${pos.holdMoves}` : ""}</p>
-      {pos.solution.length > 0 && <p className="mt-3 text-sm">Solution: {pos.solution.join(" ")}</p>}
+      {pos.solution.length > 0 && <p className="mt-3 text-sm">{pos.objective === "win" ? "Find the published practical move. Hint reveals it." : "Study line available · use Hint to reveal the next published move."}</p>}
       {analysis && (
         <div className="mt-4 border-t border-line pt-3">
           <h3 className="text-sm text-mist">Engine</h3>

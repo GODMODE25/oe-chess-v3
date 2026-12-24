@@ -24,11 +24,24 @@ export function judgeEndgame(
     objective: Objective;
     maxMoves: number | null;
     holdMoves: number | null;
+    solution?: string[];
   },
 ): Judgement {
   const history = chess.history({ verbose: true });
   const userMoves = history.filter((m) => m.color === spec.userSide).length;
   const promoted = history.some((m) => Boolean(m.promotion) && m.color === spec.userSide);
+  const last = history.at(-1);
+  const lastUci = last ? `${last.from}${last.to}${last.promotion ?? ""}` : null;
+
+  if (spec.objective === "win" && userMoves > 0 && last?.color === spec.userSide) {
+    const expected = spec.solution?.[0];
+    if (expected && lastUci !== expected) {
+      return { state: "failed", reason: "That is not the published winning move.", userMoves };
+    }
+    if (expected && lastUci === expected) {
+      return { state: "solved", reason: "Correct practical endgame move.", userMoves };
+    }
+  }
 
   if (chess.isCheckmate()) {
     const winner = chess.turn() === "w" ? "b" : "w";

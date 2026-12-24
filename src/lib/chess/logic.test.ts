@@ -158,6 +158,24 @@ describe("endgame completion", () => {
     const held = judgeEndgame(chess, { userSide: "b", objective: "draw", maxMoves: null, holdMoves: 1 });
     assert.equal(held.state, "solved");
   });
+
+  it("solves a practical sourced position only after the published move", () => {
+    const chess = new Chess("6k1/5pp1/8/8/8/5P2/5KPP/3R4 w - - 0 1");
+    chess.move("Rd8+");
+    const result = judgeEndgame(chess, {
+      userSide: "w", objective: "win", maxMoves: 1, holdMoves: null, solution: ["d1d8"],
+    });
+    assert.equal(result.state, "solved");
+  });
+
+  it("fails a practical sourced position on an incorrect first move", () => {
+    const chess = new Chess("6k1/5pp1/8/8/8/5P2/5KPP/3R4 w - - 0 1");
+    chess.move("Kg3");
+    const result = judgeEndgame(chess, {
+      userSide: "w", objective: "win", maxMoves: 1, holdMoves: null, solution: ["d1d8"],
+    });
+    assert.equal(result.state, "failed");
+  });
 });
 
 describe("sync merge", () => {

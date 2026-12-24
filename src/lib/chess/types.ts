@@ -1,6 +1,6 @@
 export type Side = "w" | "b";
 export type Difficulty = "beginner" | "intermediate" | "advanced" | "expert";
-export type Objective = "checkmate" | "promote" | "draw";
+export type Objective = "checkmate" | "promote" | "draw" | "win";
 export type LineStatus = "new" | "learning" | "review" | "mastered";
 export type Grade = "fail" | "slow" | "good" | "perfect";
 export type SyncStatus =
@@ -85,6 +85,15 @@ export type EndgamePos = {
   notes: string;
   solution: string[];
   source: "builtin" | "user";
+  /** Public source study or reference for a curated lesson. */
+  sourceUrl?: string;
+  /** Human-readable provenance shown in the lesson panel. */
+  sourceName?: string;
+  /** Lichess puzzle identity and public difficulty signals, when sourced from a puzzle. */
+  sourceId?: string;
+  sourceRating?: number;
+  sourcePopularity?: number;
+  themes?: string[];
   updatedAt: number;
   deleted?: boolean;
 };
