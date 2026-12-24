@@ -20,7 +20,7 @@ for (const row of rows) {
     failures.push(`illegal source line: ${row.id} (${error.message})`);
   }
 }
-const required = ["queen-vs-bishop", "queen-vs-knight", "queen-vs-rook", "bishop-and-knight-mate", "two-bishop-mate", "two-knights-vs-pawn", "vancura", "philidor", "lucena", "saavedra"];
+const required = ["queen-vs-king", "rook-vs-king", "ladder-mate", "queen-vs-bishop", "queen-vs-knight", "queen-vs-rook", "bishop-and-knight-mate", "two-bishop-mate", "two-knights-vs-pawn", "vancura", "philidor", "lucena", "saavedra"];
 for (const subtype of required) {
   const count = rows.filter((row) => row.subcategory === subtype || row.subtype === subtype).length;
   if (count < 2) failures.push(`${subtype}: expected >=2, got ${count}`);
@@ -30,7 +30,7 @@ for (const difficulty of ["intermediate", "advanced"]) {
   if (count < 20) failures.push(`${difficulty}: expected >=20, got ${count}`);
 }
 if (rows.filter((row) => row.difficulty === "expert").length < 4) failures.push("expert: expected >=4");
-if (rows.length <= 500) failures.push(`catalog floor violated: ${rows.length}`);
+if (rows.length < 3000) failures.push(`catalog target violated: ${rows.length} (expected at least 3000)`);
 for (const family of families) {
   const count = rows.filter((row) => row.family === family).length;
   if (count < 2) failures.push(`${family}: expected >=2 positions, got ${count}`);

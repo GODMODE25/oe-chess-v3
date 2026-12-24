@@ -174,7 +174,7 @@ if (fs.existsSync(expansionFile)) {
   const pieceGroupFor = (family) => family === "pawn" ? "pawn" : family === "bishop" ? "bishop" : family === "knight" ? "knight" : family === "rook" || family === "rook-minor" ? "rook" : family === "queen" ? "queen" : family === "basic" ? "basic" : "mixed";
   for (const item of expansion) {
     const material = materialClass(item.fen);
-    addRow({
+    const expansionRow = {
       id: item.id,
       title: item.title,
       fen: item.fen,
@@ -200,7 +200,11 @@ if (fs.existsSync(expansionFile)) {
       materialClass: material,
       sourceKind: "lichess-puzzle",
       updatedAt: 1766577600000,
-    });
+    };
+    addRow(expansionRow);
+    if (item.subcategory === "ladder-mate") {
+      addRow({ ...expansionRow, id: `${item.id}-file`, title: `${item.title} · file-mirrored variation`, fen: fenTransform(item.fen, "file"), solution: item.moves.map((move) => moveTransform(move, "file")), notes: `${expansionRow.notes} This is a symmetry-preserving variation of the sourced ladder position.` });
+    }
   }
 }
 const named = [...sourceRows];

@@ -8,14 +8,14 @@ PARQUET = Path('/tmp/lichess-puzzles-0.parquet')
 OUT = Path('/tmp/lichess-expanded-endgames.json')
 CATALOG = Path('src/lib/data/endgames.ts')
 QUOTAS = {
-    'basic': 80,
-    'pawn': 220,
-    'bishop': 180,
-    'knight': 140,
-    'rook': 260,
-    'queen': 180,
-    'rook-minor': 150,
-    'practical': 120,
+    'basic': 180,
+    'pawn': 420,
+    'bishop': 320,
+    'knight': 280,
+    'rook': 500,
+    'queen': 320,
+    'rook-minor': 300,
+    'practical': 220,
 }
 
 def material(fen):
@@ -35,6 +35,9 @@ def classify(fen, themes):
     mat = material(fen)
     a, b = mat.split(' vs ')
     sides = {a, b}
+    if sides == {'q', 'bare'}: return 'basic', 'queen-vs-king'
+    if sides == {'r', 'bare'}: return 'basic', 'rook-vs-king'
+    if sides == {'rr', 'bare'}: return 'basic', 'ladder-mate'
     if sides == {'q', 'b'}: return 'queen', 'queen-vs-bishop'
     if sides == {'q', 'n'}: return 'queen', 'queen-vs-knight'
     if sides == {'q', 'r'}: return 'queen', 'queen-vs-rook'

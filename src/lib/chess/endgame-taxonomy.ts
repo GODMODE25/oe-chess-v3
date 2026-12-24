@@ -24,6 +24,7 @@ export const ENDGAME_FAMILIES: EndgameFamilyDefinition[] = [
     subcategories: [
       sub("queen-vs-king", "Queen versus king", "Box the king in, centralize your king, and deliver the final mate.", "checkmate"),
       sub("rook-vs-king", "Rook versus king", "Cut off the king with the rook, bring your king up, and finish on the edge.", "checkmate"),
+      sub("ladder-mate", "Two-rook ladder mate", "Coordinate two rooks to drive the king across the board and deliver a clean ladder mate.", "checkmate"),
       sub("two-bishop-mate", "Two-bishop mate", "Use the bishops together to drive the king into the corner.", "checkmate"),
       sub("bishop-and-knight-mate", "Bishop-and-knight mate", "Master the triangle method, wrong-corner correction, and W manoeuvre.", "checkmate"),
       sub("queen-vs-piece", "Queen versus a minor piece", "Convert queen versus bishop or knight without stalemate tricks.", "checkmate"),

@@ -333,7 +333,7 @@ export function EndgamesView() {
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
                 <h2 className="text-2xl">Endgames</h2>
-                <p className="mt-1 text-sm text-mist">An 1,884-position source-backed curriculum: named Lucena, Philidor, Vancura, opposition, bishop-and-knight, two-bishop, queen-versus-bishop/knight/rook, rook-versus-knight, and practical Lichess endgames across every major material family.</p>
+                <p className="mt-1 text-sm text-mist">A 3,169-position source-backed curriculum: queen, rook, and two-rook ladder mates; Lucena, Philidor, Vancura, opposition, bishop-and-knight, two-bishop, queen-versus-bishop/knight/rook, rook-versus-knight, and practical Lichess endgames across every major material family.</p>
               </div>
             </div>
             <div className="mt-3">
