@@ -1,5 +1,6 @@
 import { Chess } from "chess.js";
 import type { Objective, Side } from "./types";
+export { probeTablebase } from "./tablebase.ts";
 
 export type JudgeState = "playing" | "solved" | "failed";
 
@@ -68,9 +69,4 @@ export function judgeEndgame(
   }
 
   return { state: "playing", reason: "", userMoves };
-}
-
-/** Placeholder for Syzygy WDL/DTZ. Returns null until tablebase files are installed. */
-export async function probeTablebase(_fen: string): Promise<null> {
-  return null;
 }

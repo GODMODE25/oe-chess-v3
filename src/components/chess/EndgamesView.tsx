@@ -11,12 +11,14 @@ import {
 import { Chess } from "chess.js";
 import { useEffect, useMemo, useRef, useState, type ButtonHTMLAttributes } from "react";
 import { judgeEndgame } from "@/lib/chess/endgame-result";
+import { probeTablebase, type TablebaseProbe } from "@/lib/chess/tablebase.ts";
 import { getEngine } from "@/lib/chess/engine";
 import { dequeuePremove, dropAnsweredPremove, enqueuePremove, premoveLabel, type QueuedMove } from "@/lib/chess/premove";
 import { applyUciMove, fenOk, replay } from "@/lib/chess/rules";
 import { playTone, toneForSan } from "@/lib/chess/sound";
 import { allEndgames, useOe } from "@/lib/chess/store";
-import type { Difficulty, EndgameAttempt, EndgamePos, Prefs, PieceGroup, Side } from "@/lib/chess/types";
+import { ENDGAME_FAMILIES, ENDGAME_SUBCATEGORY_MAP } from "@/lib/chess/endgame-taxonomy";
+import type { Difficulty, EndgameAttempt, EndgameFamily, EndgamePos, Prefs, Side } from "@/lib/chess/types";
 import { Board } from "./Board";
 import { EnginePanelBody } from "./EnginePanel";
 import { EvalBar } from "./EvalBar";
@@ -49,30 +51,25 @@ function ActionButton({
 
 const RANKS: Difficulty[] = ["beginner", "intermediate", "advanced", "expert"];
 /** The shelf order follows the sourced curriculum rather than a generated quota. */
-const GROUPS: Array<PieceGroup | "custom"> = ["basic", "pawn", "knight", "bishop", "rook", "queen", "mixed", "custom"];
-const GROUP_LABEL: Record<PieceGroup | "custom", string> = {
+const GROUPS: Array<EndgameFamily | "custom"> = [...ENDGAME_FAMILIES.map((family) => family.id), "custom"];
+const GROUP_LABEL: Record<EndgameFamily | "custom", string> = {
   basic: "Basic mates",
   pawn: "Pawn endings",
   knight: "Knight endings",
   bishop: "Bishop endings",
   rook: "Rook endings",
   queen: "Queen endings",
-  mixed: "Practical conversion",
+  "rook-minor": "Rook and minor piece",
+  practical: "Practical and strategic",
   custom: "Your positions",
 };
-const GROUP_HINT: Record<PieceGroup | "custom", string> = {
-  basic: "King and queen, king and rook, the two-bishop and lone-king finishes everything else is built on.",
-  pawn: "King and pawn against king: opposition, outflanking, and the squares that decide them.",
-  knight: "One knight's tempo — zugzwang, the take-off, and knights versus pawns.",
-  bishop: "Same-colour and opposite-colour bishop endings, and the wrong rook's bishop.",
-  rook: "Rook endings, from the Lucena and Philidor positions to active-rook defence.",
-  queen: "Queen endings, where the checks are the plan and pawn races decide the rest.",
-  mixed: "Converting an extra piece or pawn against anything still on the board.",
-  custom: "Positions you added from a FEN.",
-};
+const GROUP_HINT: Record<EndgameFamily | "custom", string> = Object.fromEntries([
+  ...ENDGAME_FAMILIES.map((family) => [family.id, family.description]),
+  ["custom", "Positions you added from a FEN."],
+]) as Record<EndgameFamily | "custom", string>;
 
-function groupOf(pos: EndgamePos): PieceGroup | "custom" {
-  return pos.source === "user" ? "custom" : pos.pieceGroup;
+function groupOf(pos: EndgamePos): EndgameFamily | "custom" {
+  return pos.source === "user" ? "custom" : pos.family ?? (pos.pieceGroup === "mixed" ? "practical" : pos.pieceGroup);
 }
 
 function rankLabel(rank: Difficulty) {
@@ -120,7 +117,7 @@ export function EndgamesView() {
   const [activeId, setActiveId] = useState<string | null>(null);
   const [draftFen, setDraftFen] = useState("");
   const [draftTitle, setDraftTitle] = useState("");
-  const [subtypeFilter, setSubtypeFilter] = useState("all");
+  const [subcategoryFilter, setSubcategoryFilter] = useState("all");
 
   // The shelf is a drill-down — piece group, then difficulty — and the two lists below it stay filterable.
   const prefs = settings.prefs ?? NO_PREFS;
@@ -163,15 +160,15 @@ export function EndgamesView() {
   }, [positions, stats]);
   const group = groups.find((row) => row.key === filters.piece) ?? null;
   const rank = group?.byDifficulty.find((row) => row.rank === filters.difficulty)?.rank ?? null;
-  const setGroup = (next: PieceGroup | "custom" | "all") =>
+  const setGroup = (next: EndgameFamily | "custom" | "all") =>
     patchPrefs({ endgameFilters: { ...filters, piece: next, difficulty: "all" } });
   const setRank = (next: Difficulty) => patchPrefs({ endgameFilters: { ...filters, difficulty: next } });
   const backToGroup = () => patchPrefs({ endgameFilters: { ...filters, difficulty: "all" } });
 
   const groupSubtypes = group
-    ? [...new Set(positions.filter((pos) => groupOf(pos) === group.key).map((pos) => pos.subtype).filter((value): value is string => Boolean(value)))].sort()
+    ? [...new Set(positions.filter((pos) => groupOf(pos) === group.key).map((pos) => pos.subcategory).filter((value): value is string => Boolean(value)))].sort()
     : [];
-  const slice = group ? positions.filter((pos) => groupOf(pos) === group.key && (!rank || pos.difficulty === rank) && (subtypeFilter === "all" || pos.subtype === subtypeFilter)) : positions;
+  const slice = group ? positions.filter((pos) => groupOf(pos) === group.key && (!rank || pos.difficulty === rank) && (subcategoryFilter === "all" || pos.subcategory === subcategoryFilter)) : positions;
   const filtered = slice.filter((pos) => {
     if (side !== "all" && pos.userSide !== side) return false;
     const row = stats.get(pos.id);
@@ -276,9 +273,9 @@ export function EndgamesView() {
               />
               <MenuSelect
                 label="Named family"
-                value={subtypeFilter}
-                onChange={setSubtypeFilter}
-                options={[{ value: "all", label: "All named families" }, ...groupSubtypes.map((value) => ({ value, label: value.replaceAll("-", " ") }))]}
+                value={subcategoryFilter}
+                onChange={setSubcategoryFilter}
+                options={[{ value: "all", label: "All subcategories" }, ...groupSubtypes.map((value) => ({ value, label: ENDGAME_SUBCATEGORY_MAP[value]?.name ?? value.replaceAll("-", " ") }))]}
               />
             </div>
           </Panel>
@@ -291,7 +288,7 @@ export function EndgamesView() {
                     <h2 className="text-lg">{pos.title}</h2>
                     <Pill tone={pos.difficulty === "beginner" ? "ok" : "brass"}>{pos.difficulty}</Pill>
                   </div>
-                  <p className="mt-1 text-sm text-mist">{pos.category} · {pos.subtype?.replaceAll("-", " ")} · you play {pos.userSide === "w" ? "White" : "Black"} · {pos.objective === "win" ? "find the winning move" : pos.objective}</p>
+                  <p className="mt-1 text-sm text-mist">{pos.category} · {pos.subcategory ? (ENDGAME_SUBCATEGORY_MAP[pos.subcategory]?.name ?? pos.subcategory.replaceAll("-", " ")) : pos.subtype?.replaceAll("-", " ")} · you play {pos.userSide === "w" ? "White" : "Black"} · {pos.objective === "win" ? "find the winning move" : pos.objective}</p>
                   {pos.sourceRating != null && <p className="mt-1 text-xs text-mist">Lichess rating {pos.sourceRating}{pos.themes?.length ? ` · ${pos.themes.slice(0, 2).join(", ")}` : ""}</p>}
                   <p className="mt-2 text-xs text-mist">{(row?.wins ?? 0) > 0 ? "Solved" : row ? "Not solved yet" : "Not tried"}{pos.mateIn ? ` · mate in ${pos.mateIn}` : ""}</p>
                 </button>
@@ -308,8 +305,8 @@ export function EndgamesView() {
             <p className="mt-1 text-sm text-mist">{GROUP_HINT[group.key]}</p>
             <div className="mt-3 flex flex-wrap gap-2" aria-label="Named endgame families">
               {groupSubtypes.slice(0, 12).map((value) => (
-                <button key={value} type="button" className={cn("rounded-full border px-2.5 py-1 text-xs capitalize", subtypeFilter === value ? "border-brass text-brass" : "border-line text-mist hover:text-ivory")} onClick={() => setSubtypeFilter(subtypeFilter === value ? "all" : value)}>
-                  {value.replaceAll("-", " ")}
+                <button key={value} type="button" className={cn("rounded-full border px-2.5 py-1 text-xs capitalize", subcategoryFilter === value ? "border-brass text-brass" : "border-line text-mist hover:text-ivory")} onClick={() => setSubcategoryFilter(subcategoryFilter === value ? "all" : value)}>
+                  {ENDGAME_SUBCATEGORY_MAP[value]?.name ?? value.replaceAll("-", " ")}
                 </button>
               ))}
             </div>
@@ -336,7 +333,7 @@ export function EndgamesView() {
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
                 <h2 className="text-2xl">Endgames</h2>
-                <p className="mt-1 text-sm text-mist">A 604-position source-backed curriculum: named Lucena, Philidor, Vancura, opposition, bishop-and-knight, two-bishop, queen-versus-bishop/knight/rook, and practical Lichess endgames across every major material family.</p>
+                <p className="mt-1 text-sm text-mist">An 1,884-position source-backed curriculum: named Lucena, Philidor, Vancura, opposition, bishop-and-knight, two-bishop, queen-versus-bishop/knight/rook, rook-versus-knight, and practical Lichess endgames across every major material family.</p>
               </div>
             </div>
             <div className="mt-3">
@@ -392,6 +389,7 @@ function Trainer({ pos, onExit, onNext, onSave }: { pos: EndgamePos; onExit: () 
   const [analysis, setAnalysis] = useState(false);
   const [themeOpen, setThemeOpen] = useState(false);
   const [panelTab, setPanelTab] = useState<"theme" | "moves">("theme");
+  const [tablebase, setTablebase] = useState<TablebaseProbe | null>(null);
   const [premoves, setPremoves] = useState<QueuedMove[]>([]);
   const [premoveNote, setPremoveNote] = useState("");
   const saved = useRef(false);
@@ -419,6 +417,13 @@ function Trainer({ pos, onExit, onNext, onSave }: { pos: EndgamePos; onExit: () 
     uciMoves: played.uci,
     enabled: analysis && !engineTurn && !settled && judgement.state === "playing",
   });
+
+  useEffect(() => {
+    let cancelled = false;
+    setTablebase(null);
+    void probeTablebase(pos.fen).then((result) => { if (!cancelled) setTablebase(result); });
+    return () => { cancelled = true; };
+  }, [pos.fen]);
 
   useEffect(() => {
     if (judgement.state === "playing" || saved.current) return;
@@ -606,6 +611,7 @@ function Trainer({ pos, onExit, onNext, onSave }: { pos: EndgamePos; onExit: () 
         <Pill tone="ok">{pos.objective}</Pill>
       </div>
       <p className="mt-3 text-sm text-mist">{pos.notes}</p>
+      {tablebase && <p className="mt-2 text-xs text-mist">Syzygy: <span className="capitalize text-ivory">{tablebase.category.replace("-", " ")}</span>{tablebase.dtz != null ? ` · DTZ ${tablebase.dtz}` : ""}{tablebase.dtm != null ? ` · DTM ${tablebase.dtm}` : ""}</p>}
       {pos.sourceRating != null && <p className="mt-2 text-xs text-mist">Lichess rating {pos.sourceRating}{pos.sourcePopularity != null ? ` · popularity ${pos.sourcePopularity}` : ""}</p>}
       {pos.sourceName && (
         <p className="mt-3 text-xs text-mist">

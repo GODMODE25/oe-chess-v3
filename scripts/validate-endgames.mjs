@@ -2,12 +2,17 @@ import fs from "node:fs";
 import { Chess } from "chess.js";
 
 const text = fs.readFileSync("src/lib/data/endgames.ts", "utf8");
-const rows = JSON.parse(text.slice(text.indexOf(" = ") + 3).replace(/;\s*$/, ""));
+const expression = text.slice(text.indexOf("JSON.parse(") + "JSON.parse(".length).replace(/\) as EndgamePos\[\];\s*$/, "");
+const rows = JSON.parse(JSON.parse(expression));
 const failures = [];
 const unique = new Set();
+const families = ["basic", "pawn", "bishop", "knight", "rook", "queen", "rook-minor", "practical"];
 for (const row of rows) {
   if (unique.has(row.fen)) failures.push(`duplicate FEN: ${row.id}`);
   unique.add(row.fen);
+  if (!families.includes(row.family)) failures.push(`missing/unknown family: ${row.id}`);
+  if (!row.subcategory) failures.push(`missing subcategory: ${row.id}`);
+  if (!row.sourceKind) failures.push(`missing source kind: ${row.id}`);
   try {
     const chess = new Chess(row.fen);
     if (row.solution?.[0]) chess.move({ from: row.solution[0].slice(0, 2), to: row.solution[0].slice(2, 4), promotion: row.solution[0][4] });
@@ -17,7 +22,7 @@ for (const row of rows) {
 }
 const required = ["queen-vs-bishop", "queen-vs-knight", "queen-vs-rook", "bishop-and-knight-mate", "two-bishop-mate", "two-knights-vs-pawn", "vancura", "philidor", "lucena", "saavedra"];
 for (const subtype of required) {
-  const count = rows.filter((row) => row.subtype === subtype).length;
+  const count = rows.filter((row) => row.subcategory === subtype || row.subtype === subtype).length;
   if (count < 2) failures.push(`${subtype}: expected >=2, got ${count}`);
 }
 for (const difficulty of ["intermediate", "advanced"]) {
@@ -26,6 +31,10 @@ for (const difficulty of ["intermediate", "advanced"]) {
 }
 if (rows.filter((row) => row.difficulty === "expert").length < 4) failures.push("expert: expected >=4");
 if (rows.length <= 500) failures.push(`catalog floor violated: ${rows.length}`);
+for (const family of families) {
+  const count = rows.filter((row) => row.family === family).length;
+  if (count < 2) failures.push(`${family}: expected >=2 positions, got ${count}`);
+}
 if (failures.length) {
   console.error(failures.join("\n"));
   process.exit(1);

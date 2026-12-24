@@ -2,7 +2,11 @@ import fs from "node:fs";
 import { Chess } from "chess.js";
 
 const catalogText = fs.readFileSync("src/lib/data/endgames.ts", "utf8");
-const rows = JSON.parse(catalogText.slice(catalogText.indexOf(" = ") + 3).replace(/;\s*$/, ""))
+const catalogExpression = catalogText.slice(catalogText.indexOf(" = ") + 3).replace(/;\s*$/, "");
+const catalogJson = catalogExpression.startsWith("JSON.parse(")
+  ? JSON.parse(JSON.parse(catalogExpression.match(/^JSON\.parse\((.*)\) as EndgamePos\[\]$/s)?.[1] ?? ""))
+  : JSON.parse(catalogExpression);
+const rows = catalogJson
   .filter((row) => !/-rank$|-file-rank$/.test(row.id));
 const studyFiles = [
   { file: "/tmp/eg-studies/piece-mates.pgn", study: "Lichess Practice · Piece Checkmates II" },
@@ -10,6 +14,7 @@ const studyFiles = [
   { file: "/tmp/eg-studies/intermediate-rook.pgn", study: "Lichess Practice · Intermediate Rook Endings" },
   { file: "/tmp/eg-studies/practical-rook.pgn", study: "Lichess Practice · Practical Rook Endings" },
 ];
+const expansionFile = "/tmp/lichess-expanded-endgames.json";
 const seen = new Set(rows.map((r) => r.fen));
 const sourceRows = [];
 
@@ -81,6 +86,26 @@ function inferredDifficulty(row) {
   }
   return row.difficulty;
 }
+function curriculumFor(row) {
+  const title = row.title.toLowerCase();
+  const subtype = row.subtype ?? "";
+  const material = row.materialClass ?? "";
+  if (/queen vs bishop|queen vs knight|queen vs rook|two bishop|knight and bishop|basic mate|checkmate/.test(title)) {
+    if (/queen vs/.test(title)) return ["queen", subtype || "queen-vs-piece"];
+    return ["basic", subtype || "basic-mates"];
+  }
+  if (/lucena|philidor|vancura|saavedra|rook pawn|rook versus|rook vs|frontal defense|back-rank|practical rook/.test(title)) {
+    if (/(rook.*bishop|rook.*knight|bishop.*rook|knight.*rook|rbr|rnr)/.test(`${title} ${material}`)) return ["rook-minor", subtype || "rook-minor"];
+    return ["rook", subtype || "practical-rook"];
+  }
+  if (/two knight|knight.*pawn|knightEndgame|knight ending/.test(title) || row.pieceGroup === "knight") return ["knight", subtype || "knight-endings"];
+  if (/bishopEndgame|bishop ending|opposite.colou?red|same.colou?red/.test(title) || row.pieceGroup === "bishop") return ["bishop", subtype || "bishop-endings"];
+  if (/pawn|opposition|key square|promotion|triangulation/.test(title) || row.pieceGroup === "pawn") return ["pawn", subtype || "pawn-endings"];
+  if (row.pieceGroup === "queen" || /queen/.test(material)) return ["queen", subtype || "queen-endings"];
+  if (/rook.*(bishop|knight)|(?:^| )r vs (?:b|n)/.test(`${title} ${material}`)) return ["rook-minor", subtype || "rook-minor"];
+  if (row.pieceGroup === "basic") return ["basic", subtype || "basic-mates"];
+  return ["practical", subtype || "conversion-decisions"];
+}
 function fenTransform(fen, mode) {
   const fields = fen.split(" ");
   const files = (square) => {
@@ -112,7 +137,12 @@ function moveTransform(move, mode) {
   return `${square(move.slice(0, 2))}${square(move.slice(2, 4))}${move.slice(4)}`;
 }
 function addRow(row) {
-  if ((!row.solution.length && row.objective !== "checkmate") || seen.has(row.fen)) return false;
+  if (!row.solution.length && row.objective !== "checkmate") return false;
+  if (seen.has(row.fen)) {
+    const index = rows.findIndex((existing) => existing.fen === row.fen);
+    if (index >= 0 && row.id.startsWith("lichess-expanded-")) rows[index] = row;
+    return false;
+  }
   seen.add(row.fen); rows.push(row); return true;
 }
 for (const source of studyFiles) {
@@ -134,7 +164,43 @@ for (const source of studyFiles) {
     };
     row.subtype = subtypeFor(title, material);
     row.difficulty = inferredDifficulty(row);
+    [row.family, row.subcategory] = curriculumFor(row);
+    row.sourceKind = "lichess-study";
     if (addRow(row)) sourceRows.push(row);
+  }
+}
+if (fs.existsSync(expansionFile)) {
+  const expansion = JSON.parse(fs.readFileSync(expansionFile, "utf8"));
+  const pieceGroupFor = (family) => family === "pawn" ? "pawn" : family === "bishop" ? "bishop" : family === "knight" ? "knight" : family === "rook" || family === "rook-minor" ? "rook" : family === "queen" ? "queen" : family === "basic" ? "basic" : "mixed";
+  for (const item of expansion) {
+    const material = materialClass(item.fen);
+    addRow({
+      id: item.id,
+      title: item.title,
+      fen: item.fen,
+      category: `Lichess practical · ${item.subcategory}`,
+      pieceGroup: pieceGroupFor(item.family),
+      family: item.family,
+      subcategory: item.subcategory,
+      difficulty: item.difficulty,
+      userSide: item.fen.split(" ")[1],
+      objective: item.objective,
+      mateIn: null,
+      maxMoves: item.objective === "draw" ? null : 40,
+      holdMoves: item.objective === "draw" ? 10 : null,
+      notes: `Practical Lichess endgame position classified as ${item.subcategory}. Play the published first move, then use the engine to explore the continuation. Exact material: ${material}.`,
+      solution: item.moves,
+      source: "builtin",
+      sourceUrl: `https://lichess.org/training/${item.id.replace("lichess-expanded-", "")}`,
+      sourceName: "Lichess practice puzzle",
+      sourceId: item.id.replace("lichess-expanded-", ""),
+      sourceRating: item.rating,
+      sourcePopularity: item.popularity,
+      themes: item.themes,
+      materialClass: material,
+      sourceKind: "lichess-puzzle",
+      updatedAt: 1766577600000,
+    });
   }
 }
 const named = [...sourceRows];
@@ -147,9 +213,11 @@ for (const base of named) {
 // Give every row a stable explicit material label, including the existing practical bank.
 for (const row of rows) {
   row.materialClass ??= materialClass(row.fen);
-  row.subtype = subtypeFor(row.title, row.materialClass);
+  row.subtype ??= subtypeFor(row.title, row.materialClass);
   row.difficulty = inferredDifficulty(row);
+  if (!row.family || !row.subcategory) [row.family, row.subcategory] = curriculumFor(row);
+  row.sourceKind ??= row.sourceId ? "lichess-puzzle" : "curated-lesson";
 }
-const out = `import type { EndgamePos } from "../chess/types";\n\n/** Comprehensive named-technique, tablebase-oriented, and practical Lichess endgame curriculum. */\nexport const ENDGAMES: EndgamePos[] = ${JSON.stringify(rows, null, 2)};\n`;
+const out = `import type { EndgamePos } from "../chess/types";\n\n/** Comprehensive named-technique, tablebase-oriented, and practical Lichess endgame curriculum. */\nexport const ENDGAMES = JSON.parse(${JSON.stringify(JSON.stringify(rows))}) as EndgamePos[];\n`;
 fs.writeFileSync("src/lib/data/endgames.ts", out);
 console.log(JSON.stringify({ before: rows.length - sourceRows.length - named.length * 3, named: named.length, added: rows.length - (rows.length - sourceRows.length - named.length * 3), total: rows.length }, null, 2));

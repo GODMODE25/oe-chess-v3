@@ -31,6 +31,9 @@ export const APP_THEME_LABELS: Record<AppTheme, string> = {
   glass: "Glassmorphism",
 };
 export type PieceGroup = "pawn" | "knight" | "bishop" | "rook" | "queen" | "mixed" | "basic";
+export type EndgameFamily = "basic" | "pawn" | "bishop" | "knight" | "rook" | "queen" | "rook-minor" | "practical";
+export type EndgameTarget = "checkmate" | "win" | "draw" | "promote" | "hold" | "best-line";
+export type EndgameSourceKind = "syzygy" | "lichess-study" | "lichess-puzzle" | "curated-lesson" | "engine-generated" | "reference";
 
 /** Soundness band from the build-time engine pass; undefined behaves like "c". */
 export type LineTier = "s" | "a" | "b" | "c" | "d" | "trash";
@@ -98,6 +101,20 @@ export type EndgamePos = {
   subtype?: string;
   /** Material signature used to audit exact-family coverage. */
   materialClass?: string;
+  /** Hierarchical curriculum family and subcategory. */
+  family?: EndgameFamily;
+  subcategory?: string;
+  /** Provenance class, separate from the legacy builtin/user storage flag. */
+  sourceKind?: EndgameSourceKind;
+  /** Exact Syzygy/tablebase result when the position is covered. */
+  tablebase?: {
+    supported: boolean;
+    wdl: -2 | -1 | 0 | 1 | 2;
+    dtz?: number;
+    precise: boolean;
+    queriedFen: string;
+    url: string;
+  };
   updatedAt: number;
   deleted?: boolean;
 };
@@ -300,7 +317,7 @@ export type Prefs = {
   endgameAddCollapsed?: boolean;
   endgameFilters?: {
     difficulty?: Difficulty | "all";
-    piece?: PieceGroup | "custom" | "all";
+    piece?: PieceGroup | EndgameFamily | "custom" | "all";
     status?: string;
     side?: "all" | Side;
   };
