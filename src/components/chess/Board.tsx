@@ -6,6 +6,7 @@ import type { BoardTheme, PieceSet, Side } from "@/lib/chess/types";
 import { PieceGlyph } from "./pieces";
 
 type Arrow = { from: string; to: string };
+export type SquareNote = { square: string; label: string; text: string };
 
 /** What a click places in edit mode: a piece to stamp, or the eraser. */
 export type EditTool = Placed | "erase" | null;
@@ -17,6 +18,7 @@ type BoardProps = {
   lastMove?: { from: string; to: string } | null;
   arrows?: Arrow[];
   highlights?: string[];
+  squareNotes?: SquareNote[];
   premoves?: QueuedMove[];
   /** Square to pre-select on mount or when this value changes (e.g., after opponent reply). */
   preselect?: string | null;
@@ -118,6 +120,7 @@ export function Board({
   lastMove = null,
   arrows = [],
   highlights = [],
+  squareNotes = [],
   premoves = [],
   preselect = null,
   coordinates = true,
@@ -379,13 +382,15 @@ export function Board({
             const isPremoveTarget = premoveChain?.targets.includes(sq) ?? false;
             const isPremove = premoveMarks.has(sq);
             const premoveOrder = premoveMarks.get(sq)?.to ?? [];
+            const squareNote = squareNotes.find((note) => note.square === sq);
             const hide = drag?.from === sq;
             return (
               <button
                 key={sq}
                 type="button"
                 data-sq={sq}
-                aria-label={sq}
+                aria-label={squareNote ? `${sq}: ${squareNote.text}` : sq}
+                title={squareNote?.text}
                 onPointerDown={(event) => onPointerDown(event, sq)}
                 onClick={() => onClickSquare(sq)}
                 onContextMenu={(event) => {
@@ -399,6 +404,11 @@ export function Board({
                 {checked === sq && <span data-check className="absolute inset-0 bg-danger/55" />}
                 {selectedSq === sq && <span className="absolute inset-1 rounded-sm ring-2 ring-brass" />}
                 {highlights.includes(sq) && <span className="absolute inset-0 bg-ok/35" />}
+                {squareNote && (
+                  <span className="pointer-events-none absolute right-0.5 top-0.5 z-20 grid min-h-5 min-w-5 place-items-center rounded-full border border-line bg-surface/90 px-1 text-[9px] font-bold leading-none text-ivory sm:min-h-6 sm:min-w-6 sm:text-[10px]">
+                    {squareNote.label}
+                  </span>
+                )}
                 {isPremove && <span className="absolute inset-0 bg-danger/35" />}
                 {premoveOrder.map((order) => (
                   <span

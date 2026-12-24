@@ -1,6 +1,7 @@
 import {
   ArrowLeft,
   BarChart3,
+  BookOpen,
   Info,
   Lightbulb,
   RotateCcw,
@@ -20,6 +21,7 @@ import { allEndgames, useOe } from "@/lib/chess/store";
 import { ENDGAME_FAMILIES, ENDGAME_SUBCATEGORY_MAP } from "@/lib/chess/endgame-taxonomy";
 import type { Difficulty, EndgameAttempt, EndgameFamily, EndgamePos, Prefs, Side } from "@/lib/chess/types";
 import { Board } from "./Board";
+import { BasicMateLesson } from "./BasicMateLesson";
 import { EnginePanelBody } from "./EnginePanel";
 import { EvalBar } from "./EvalBar";
 import { seatRating, SeatColumn, type SeatChipProps } from "./SeatRail";
@@ -114,9 +116,11 @@ export function EndgamesView() {
   const saveEndgame = useOe((s) => s.saveEndgame);
   const noteSuccess = useOe((s) => s.noteSuccess);
   const positions = useMemo(() => allEndgames(custom), [custom]);
+  const basicPositions = useMemo(() => positions.filter((pos) => groupOf(pos) === "basic"), [positions]);
   const drill = useOe((s) => s.drill);
   const clearDrill = useOe((s) => s.clearDrill);
   const [activeId, setActiveId] = useState<string | null>(null);
+  const [lessonId, setLessonId] = useState<string | null>(null);
   const [draftFen, setDraftFen] = useState("");
   const [draftTitle, setDraftTitle] = useState("");
   const [subcategoryFilter, setSubcategoryFilter] = useState("all");
@@ -180,6 +184,7 @@ export function EndgamesView() {
     return true;
   });
   const active = positions.find((pos) => pos.id === activeId) ?? null;
+  const activeLesson = basicPositions.find((pos) => pos.id === lessonId) ?? null;
 
   function randomOne() {
     const pick = filtered[Math.floor(Math.random() * filtered.length)];
@@ -224,6 +229,24 @@ export function EndgamesView() {
   const solvedCount = solvedIn(positions, stats);
 
   // The trainer is the full-screen, no-scroll surface; every browse view scrolls inside main.
+  if (activeLesson) {
+    return (
+      <BasicMateLesson
+        key={activeLesson.id}
+        pos={activeLesson}
+        onExit={() => setLessonId(null)}
+        onPractice={() => {
+          setLessonId(null);
+          setActiveId(activeLesson.id);
+        }}
+        onNext={() => {
+          const index = basicPositions.findIndex((pos) => pos.id === activeLesson.id);
+          const next = basicPositions[index + 1] ?? basicPositions[0];
+          if (next) setLessonId(next.id);
+        }}
+      />
+    );
+  }
   if (active) {
     return (
       <Trainer
@@ -285,15 +308,23 @@ export function EndgamesView() {
             {filtered.map((pos) => {
               const row = stats.get(pos.id);
               return (
-                <button key={pos.id} type="button" className="rounded-xl border border-line bg-surface p-3 text-left hover:border-brass" onClick={() => setActiveId(pos.id)}>
+                <article key={pos.id} className="rounded-xl border border-line bg-surface p-3 transition hover:border-brass">
                   <div className="flex items-center justify-between gap-2">
-                    <h2 className="text-lg">{pos.title}</h2>
+                    <button type="button" className="min-w-0 text-left text-lg hover:text-brass" onClick={() => setActiveId(pos.id)}>{pos.title}</button>
                     <Pill tone={pos.difficulty === "beginner" ? "ok" : "brass"}>{pos.difficulty}</Pill>
                   </div>
                   <p className="mt-1 text-sm text-mist">{pos.category} · {pos.subcategory ? (ENDGAME_SUBCATEGORY_MAP[pos.subcategory]?.name ?? pos.subcategory.replaceAll("-", " ")) : pos.subtype?.replaceAll("-", " ")} · you play {pos.userSide === "w" ? "White" : "Black"} · {pos.objective === "win" ? "find the winning move" : pos.objective}</p>
                   {pos.sourceRating != null && <p className="mt-1 text-xs text-mist">Lichess rating {pos.sourceRating}{pos.themes?.length ? ` · ${pos.themes.slice(0, 2).join(", ")}` : ""}</p>}
                   <p className="mt-2 text-xs text-mist">{(row?.wins ?? 0) > 0 ? "Solved" : row ? "Not solved yet" : "Not tried"}{pos.mateIn ? ` · mate in ${pos.mateIn}` : ""}</p>
-                </button>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    <Button variant="quiet" className="h-9 px-3" onClick={() => setActiveId(pos.id)}>Practice</Button>
+                    {group.key === "basic" && (
+                      <Button className="h-9 px-3" onClick={() => setLessonId(pos.id)}>
+                        <BookOpen className="h-4 w-4" aria-hidden /> Interactive lesson
+                      </Button>
+                    )}
+                  </div>
+                </article>
               );
             })}
           </div>
@@ -335,7 +366,7 @@ export function EndgamesView() {
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
                 <h2 className="text-2xl">Endgames</h2>
-                <p className="mt-1 text-sm text-mist">A 3,169-position source-backed curriculum: queen, rook, and two-rook ladder mates; Lucena, Philidor, Vancura, opposition, bishop-and-knight, two-bishop, queen-versus-bishop/knight/rook, rook-versus-knight, and practical Lichess endgames across every major material family.</p>
+                <p className="mt-1 text-sm text-mist">A {positions.length.toLocaleString()}-position source-backed curriculum covering basic mates, pawn and minor-piece endings, rook and queen technique, and practical endgames.</p>
               </div>
             </div>
             <div className="mt-3">
@@ -350,14 +381,26 @@ export function EndgamesView() {
                 {ENDGAME_RANKS.map((rank, i) => {
                   const threshold = (i + 1) / 7;
                   const filled = (solvedCount / (positions.length || 1)) >= threshold;
+                  const current = i === Math.min(6, Math.floor((solvedCount / (positions.length || 1)) * 7));
                   return (
                     <div key={rank} className="flex-1 flex flex-col items-center gap-1">
-                      <div className={`h-2 w-full rounded-full ${filled ? "bg-brass" : "bg-line"}`} />
-                      <span className={`text-[10px] ${filled ? "text-brass" : "text-mist"}`}>{rank}</span>
+                      <div className={`h-6 w-6 rounded-full flex items-center justify-center text-[10px] font-bold border ${filled ? "bg-brass text-ink border-brass" : current ? "bg-surface text-brass border-brass" : "bg-surface text-mist border-line"}`}>
+                        {i + 1}
+                      </div>
+                      <span className={`text-[9px] text-center leading-tight ${filled ? "text-brass" : current ? "text-ivory" : "text-mist"}`}>{rank}</span>
                     </div>
                   );
                 })}
               </div>
+              <p className="mt-3 text-xs text-mist">
+                {(() => {
+                  const ratio = solvedCount / (positions.length || 1);
+                  const nextTier = Math.min(6, Math.floor(ratio * 7) + 1);
+                  if (nextTier >= 7) return "Max rank reached — Grandmaster!";
+                  const needed = Math.ceil((nextTier / 7) * positions.length);
+                  return `Solve ${needed - solvedCount} more position${needed - solvedCount === 1 ? "" : "s"} to reach ${ENDGAME_RANKS[nextTier]}.`;
+                })()}
+              </p>
             </div>
           </Panel>
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
