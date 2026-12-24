@@ -1,5 +1,5 @@
 {
-  "generatedAt": 1797174447309,
+  "generatedAt": 1798097363357,
   "source": {
     "file": "lichess_db_puzzle.csv.zst",
     "url": "https://database.lichess.org/lichess_db_puzzle.csv.zst",
@@ -547,6 +547,13 @@
     "hard|mate-in-3|vertical": 2294,
     "hard|mate-in-4-plus|vertical": 2597,
     "hard|mate-in-3|diagonal": 1803,
+    "easy|mate-in-2|diagonal": 4390,
+    "easy|mate-in-2|neither": 13566,
+    "easy|mate-in-2|vertical": 6069,
+    "easy|mate-in-3|diagonal": 575,
+    "easy|mate-in-3|vertical": 1392,
+    "easy|mate-in-3|neither": 10644,
+    "easy|mate-in-4-plus|diagonal": 112,
     "hard|mate-in-2|diagonal": 3403,
     "hard|mate-in-2|vertical": 3080,
     "hard|mate-in-2|neither": 5937,
@@ -557,15 +564,8 @@
     "normal|mate-in-1|diagonal": 9409,
     "normal|mate-in-1|neither": 5484,
     "normal|mate-in-1|vertical": 3138,
-    "easy|mate-in-2|diagonal": 4390,
-    "easy|mate-in-2|vertical": 6069,
-    "easy|mate-in-2|neither": 13566,
     "easy|mate-in-4-plus|neither": 936,
-    "easy|mate-in-3|neither": 10644,
-    "easy|mate-in-3|vertical": 1392,
-    "easy|mate-in-3|diagonal": 575,
-    "easy|mate-in-4-plus|vertical": 314,
-    "easy|mate-in-4-plus|diagonal": 112
+    "easy|mate-in-4-plus|vertical": 314
   },
   "droppedThemeCategories": [
     {
@@ -593,366 +593,387 @@
     {
       "difficulty": "easy",
       "category": "diagonal-mate",
-      "available": 25359,
+      "available": 14330,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "easy",
       "category": "vertical-mate",
-      "available": 11219,
+      "available": 10804,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "easy",
       "category": "mate-in-1",
-      "available": 5063,
+      "available": 4402,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "easy",
       "category": "mate-in-2",
-      "available": 13566,
+      "available": 13036,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "easy",
       "category": "mate-in-3",
-      "available": 10644,
+      "available": 10590,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "easy",
       "category": "mate-in-4-plus",
-      "available": 936,
+      "available": 931,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "easy",
       "category": "fork",
-      "available": 3853,
+      "available": 3311,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "easy",
       "category": "skewer",
-      "available": 2703,
+      "available": 2674,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "easy",
       "category": "x-ray",
-      "available": 854,
+      "available": 849,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "easy",
       "category": "discovered-attack",
-      "available": 2936,
+      "available": 2500,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "easy",
       "category": "deflection",
-      "available": 1514,
+      "available": 1431,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "easy",
       "category": "attraction",
-      "available": 550,
+      "available": 524,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "easy",
       "category": "clearance",
-      "available": 503,
+      "available": 496,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "easy",
       "category": "attacking-f2f7",
-      "available": 184,
+      "available": 134,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "easy",
       "category": "sacrifice",
-      "available": 792,
+      "available": 786,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "easy",
       "category": "destruction-of-guard",
-      "available": 1574,
+      "available": 1373,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "easy",
       "category": "pinning",
-      "available": 1743,
+      "available": 1563,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "easy",
+      "category": "opening",
+      "available": 15099,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "normal",
       "category": "diagonal-mate",
-      "available": 15965,
+      "available": 11372,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "normal",
       "category": "vertical-mate",
-      "available": 13064,
+      "available": 12762,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "normal",
       "category": "mate-in-1",
-      "available": 5484,
+      "available": 4852,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "normal",
       "category": "mate-in-2",
-      "available": 8568,
+      "available": 7790,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "normal",
       "category": "mate-in-3",
-      "available": 5622,
+      "available": 5528,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "normal",
       "category": "mate-in-4-plus",
-      "available": 3169,
+      "available": 3139,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "normal",
       "category": "fork",
-      "available": 8134,
+      "available": 7281,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "normal",
       "category": "skewer",
-      "available": 2693,
+      "available": 2590,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "normal",
       "category": "x-ray",
-      "available": 865,
+      "available": 846,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "normal",
       "category": "discovered-attack",
-      "available": 3519,
+      "available": 2722,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "normal",
       "category": "deflection",
-      "available": 2664,
+      "available": 1816,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "normal",
       "category": "attraction",
-      "available": 1105,
+      "available": 823,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "normal",
       "category": "clearance",
-      "available": 852,
+      "available": 815,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "normal",
       "category": "attacking-f2f7",
-      "available": 1521,
+      "available": 1069,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "normal",
       "category": "sacrifice",
-      "available": 1778,
+      "available": 1723,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "normal",
       "category": "destruction-of-guard",
-      "available": 1709,
+      "available": 1445,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "normal",
       "category": "pinning",
-      "available": 1365,
+      "available": 1243,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "normal",
+      "category": "opening",
+      "available": 11396,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "hard",
       "category": "diagonal-mate",
-      "available": 10507,
+      "available": 9924,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "hard",
       "category": "vertical-mate",
-      "available": 10255,
+      "available": 10055,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "hard",
       "category": "mate-in-1",
-      "available": 5983,
+      "available": 5745,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "hard",
       "category": "mate-in-2",
-      "available": 5937,
+      "available": 5727,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "hard",
       "category": "mate-in-3",
-      "available": 4525,
+      "available": 4401,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "hard",
       "category": "mate-in-4-plus",
-      "available": 3891,
+      "available": 3773,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "hard",
       "category": "fork",
-      "available": 7486,
+      "available": 6668,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "hard",
       "category": "skewer",
-      "available": 2527,
+      "available": 2435,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "hard",
       "category": "x-ray",
-      "available": 1624,
+      "available": 1598,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "hard",
       "category": "discovered-attack",
-      "available": 3497,
+      "available": 2937,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "hard",
       "category": "deflection",
-      "available": 2304,
+      "available": 2072,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "hard",
       "category": "attraction",
-      "available": 2126,
+      "available": 1527,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "hard",
       "category": "clearance",
-      "available": 1351,
+      "available": 1231,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "hard",
       "category": "attacking-f2f7",
-      "available": 2995,
+      "available": 2235,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "hard",
       "category": "sacrifice",
-      "available": 3882,
+      "available": 3666,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "hard",
       "category": "destruction-of-guard",
-      "available": 1566,
+      "available": 1389,
       "selected": 100,
       "kept": true
     },
     {
       "difficulty": "hard",
       "category": "pinning",
-      "available": 1066,
+      "available": 988,
+      "selected": 100,
+      "kept": true
+    },
+    {
+      "difficulty": "hard",
+      "category": "opening",
+      "available": 6476,
       "selected": 100,
       "kept": true
     }
   ],
   "totals": {
-    "pooled": 234272,
-    "normalized": 233592,
-    "rejected": 680,
-    "keptSets": 51,
-    "keptPuzzles": 5100
+    "pooled": 237578,
+    "normalized": 236892,
+    "rejected": 686,
+    "keptSets": 54,
+    "keptPuzzles": 5400
   }
 }

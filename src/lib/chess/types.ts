@@ -105,7 +105,7 @@ export type PuzzleDifficulty = "easy" | "normal" | "hard";
 
 /**
  * Woodpecker set categories: two direction mates, four depth mates, then the
- * tactic motifs in assignment order. The union mirrors the generated
+ * tactic motifs in assignment order, with the Lichess opening set last. The union mirrors the generated
  * metadata in `@/lib/data/puzzle-index`; categories with no full set in the
  * Lichess snapshot are dropped there and must not appear here.
  */

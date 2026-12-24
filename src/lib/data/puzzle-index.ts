@@ -4,7 +4,6 @@ import type { PuzzleCategory, PuzzleDifficulty } from "../chess/types";
 export type PuzzleSetMeta = { difficulty: PuzzleDifficulty; category: PuzzleCategory; label: string; themes: string[] | null; count: number };
 
 export const PUZZLE_CATEGORY_LABELS: Record<PuzzleCategory, string> = {
- "opening": "Opening · Lines, Files, Ranks & Squares",
  "diagonal-mate": "Diagonal Mate",
  "vertical-mate": "Vertical Mate",
  "mate-in-1": "Mate in 1",
@@ -21,25 +20,13 @@ export const PUZZLE_CATEGORY_LABELS: Record<PuzzleCategory, string> = {
  "attacking-f2f7": "Attacking f2/f7",
  "sacrifice": "Sacrifice",
  "destruction-of-guard": "Destruction of Guard",
- "pinning": "Pinning"
+ "pinning": "Pinning",
+ "opening": "Opening · Lines, Files, Ranks & Squares"
 };
 
 export const PUZZLE_SETS: PuzzleSetMeta[] = [
  {
   "difficulty": "easy",
-  "category": "opening",
-  "label": "Opening · Lines, Files, Ranks & Squares",
-  "themes": [
-   "opening",
-   "lines",
-   "files",
-   "ranks",
-   "squares"
-  ],
-  "count": 100
- },
- {
-  "difficulty": "easy",
   "category": "diagonal-mate",
   "label": "Diagonal Mate",
   "themes": null,
@@ -189,7 +176,7 @@ export const PUZZLE_SETS: PuzzleSetMeta[] = [
   "count": 100
  },
  {
-  "difficulty": "normal",
+  "difficulty": "easy",
   "category": "opening",
   "label": "Opening · Lines, Files, Ranks & Squares",
   "themes": [
@@ -352,7 +339,7 @@ export const PUZZLE_SETS: PuzzleSetMeta[] = [
   "count": 100
  },
  {
-  "difficulty": "hard",
+  "difficulty": "normal",
   "category": "opening",
   "label": "Opening · Lines, Files, Ranks & Squares",
   "themes": [
@@ -511,6 +498,19 @@ export const PUZZLE_SETS: PuzzleSetMeta[] = [
   "label": "Pinning",
   "themes": [
    "pin"
+  ],
+  "count": 100
+ },
+ {
+  "difficulty": "hard",
+  "category": "opening",
+  "label": "Opening · Lines, Files, Ranks & Squares",
+  "themes": [
+   "opening",
+   "lines",
+   "files",
+   "ranks",
+   "squares"
   ],
   "count": 100
  }

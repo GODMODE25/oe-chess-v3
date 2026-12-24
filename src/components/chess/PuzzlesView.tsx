@@ -11,7 +11,6 @@ import {
 import { Chess } from "chess.js";
 import { useEffect, useMemo, useRef, useState, type ButtonHTMLAttributes } from "react";
 import { PUZZLE_SETS, type PuzzleSetMeta } from "@/lib/data/puzzle-index";
-import { PUZZLES_OPENING } from "@/lib/data/puzzles-opening";
 import { playTone, toneForSan } from "@/lib/chess/sound";
 import { useOe } from "@/lib/chess/store";
 import {
@@ -53,9 +52,9 @@ function ActionButton({
 }
 
 const LOADERS: Record<PuzzleDifficulty, () => Promise<Puzzle[]>> = {
-  easy: () => import("@/lib/data/puzzles-easy").then((mod) => [...mod.PUZZLES_EASY, ...PUZZLES_OPENING.easy]),
-  normal: () => import("@/lib/data/puzzles-normal").then((mod) => [...mod.PUZZLES_NORMAL, ...PUZZLES_OPENING.normal]),
-  hard: () => import("@/lib/data/puzzles-hard").then((mod) => [...mod.PUZZLES_HARD, ...PUZZLES_OPENING.hard]),
+  easy: () => import("@/lib/data/puzzles-easy").then((mod) => mod.PUZZLES_EASY),
+  normal: () => import("@/lib/data/puzzles-normal").then((mod) => mod.PUZZLES_NORMAL),
+  hard: () => import("@/lib/data/puzzles-hard").then((mod) => mod.PUZZLES_HARD),
 };
 
 function clockText(ms: number) {
