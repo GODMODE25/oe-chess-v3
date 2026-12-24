@@ -803,6 +803,7 @@ function scheduleAutoSync(delay = AUTO_SYNC_DELAY_MS) {
     autoSyncTimer = null;
     const state = useOe.getState();
     if (!state.cloudUid || !state.sync.dirty) return;
+    if (state.settings.autoSync === false) return;
     if (!navigator.onLine || state.sync.status === "syncing") return;
     void state.syncNow();
   }, delay);
@@ -812,6 +813,7 @@ export function startAutoSync(): void {
   if (autoSyncStarted || typeof window === "undefined") return;
   autoSyncStarted = true;
   useOe.subscribe((state) => {
+    if (state.settings.autoSync === false) return;
     if (state.cloudUid && state.sync.dirty && state.sync.status !== "error" && navigator.onLine) {
       scheduleAutoSync();
     }
@@ -819,6 +821,7 @@ export function startAutoSync(): void {
   const pull = () => {
     const state = useOe.getState();
     if (!state.cloudUid || !navigator.onLine || state.sync.status === "syncing") return;
+    if (state.settings.autoSync === false) return;
     if (Date.now() - lastAutoPullAt < AUTO_PULL_GAP_MS) return;
     lastAutoPullAt = Date.now();
     void state.syncNow();

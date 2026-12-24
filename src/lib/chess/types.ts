@@ -31,7 +31,7 @@ export const APP_THEME_LABELS: Record<AppTheme, string> = {
   glass: "Glassmorphism",
 };
 export type PieceGroup = "pawn" | "knight" | "bishop" | "rook" | "queen" | "mixed" | "basic";
-export type EndgameFamily = "basic" | "pawn" | "bishop" | "knight" | "rook" | "queen" | "rook-minor" | "practical";
+export type EndgameFamily = "basic" | "pawn" | "bishop" | "knight" | "minor" | "rook" | "queen" | "rook-minor" | "practical";
 export type EndgameTarget = "checkmate" | "win" | "draw" | "promote" | "hold" | "best-line";
 export type EndgameSourceKind = "syzygy" | "lichess-study" | "lichess-puzzle" | "curated-lesson" | "engine-generated" | "reference";
 
@@ -344,6 +344,8 @@ export type Settings = {
   shellArt?: string;
   /** How much of that backdrop shows through the theme's veil, 0–100. */
   shellArtStrength?: number;
+  /** Whether cloud sync runs automatically in the background. Absent means on. */
+  autoSync?: boolean;
   prefs?: Prefs;
 };
 

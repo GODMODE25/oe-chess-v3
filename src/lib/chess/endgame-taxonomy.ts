@@ -68,6 +68,16 @@ export const ENDGAME_FAMILIES: EndgameFamilyDefinition[] = [
     ],
   },
   {
+    id: "minor",
+    name: "Minor-piece endings",
+    description: "Bishop-and-knight matchups, minor-piece races, and mixed minor-piece material.",
+    subcategories: [
+      sub("bishop-and-knight-mate", "Bishop-and-knight mate", "Drive the king to the correct corner and coordinate the final net.", "checkmate"),
+      sub("bishop-vs-knight", "Bishop versus knight", "Use the bishop's reach or the knight's blockade to control the ending.", "best-line"),
+      sub("minor-piece-races", "Minor-piece and pawn races", "Compare piece activity, passed pawns, and promotion tempi.", "promote"),
+    ],
+  },
+  {
     id: "rook",
     name: "Rook endings",
     description: "Lucena, Philidor, active-rook defense, checking distance, and practical rook technique.",

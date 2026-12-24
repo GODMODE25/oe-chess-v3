@@ -57,6 +57,7 @@ const GROUP_LABEL: Record<EndgameFamily | "custom", string> = {
   pawn: "Pawn endings",
   knight: "Knight endings",
   bishop: "Bishop endings",
+  minor: "Minor-piece endings",
   rook: "Rook endings",
   queen: "Queen endings",
   "rook-minor": "Rook and minor piece",
@@ -539,7 +540,7 @@ function Trainer({ pos, onExit, onNext, onSave }: { pos: EndgamePos; onExit: () 
   }
 
   useEffect(() => {
-    if (settled || thinking || seats[turn] !== "you" || judgement.state !== "playing" || premoves.length === 0) return;
+    if (settled || thinking || seats[turn] !== "you" || (judgement.state !== "playing" && !exploring) || premoves.length === 0) return;
     // The head waits for its own side's turn, so a two-human queue is not judged against the other clock.
     if (premoves[0].color !== turn) return;
     if (!claimPremoveTurn()) return;
@@ -548,7 +549,7 @@ function Trainer({ pos, onExit, onNext, onSave }: { pos: EndgamePos; onExit: () 
     if (cancelled) setPremoveNote(`${premoveLabel(cancelled)} is no longer legal, so it was dropped.`);
     if (move) playMove(move.from, move.to, move.promotion);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [premoves, turn, thinking, settled, sans]);
+  }, [premoves, turn, thinking, settled, sans, exploring]);
 
   async function hint() {
     const studyMove = pos.solution[played.uci.length];
@@ -610,6 +611,9 @@ function Trainer({ pos, onExit, onNext, onSave }: { pos: EndgamePos; onExit: () 
     setSettled(false);
     setNote("Correct move recorded. Continue exploring the endgame.");
     setArrow([]);
+    setPremoves([]);
+    setPremoveNote("");
+    premoveSlot.current = "";
   }
 
   const themeCard = (

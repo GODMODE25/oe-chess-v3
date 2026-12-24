@@ -2,6 +2,23 @@
 
 The previous catalog was not sufficiently syllabus-driven. This research defines the additional families that must be represented explicitly, not left to generic Lichess tags.
 
+## Implemented catalog
+
+The catalog is rebuilt to 3,745 unique positions from the pinned
+3,571-position ECO-derived database (one exact FEN is deduplicated), the
+existing named Lichess Practice lessons, and 100 rating-stratified Lichess CC0
+endgame puzzles. Positions are
+grouped by material family (including a dedicated minor-piece family), then by
+named technique or exact material signature. Display titles omit source and
+exercise labels; provenance stays in the source field.
+
+Difficulty uses the source puzzle rating or forced-mate distance where those
+signals exist. Positions without a mate distance use the material-complexity
+heuristic documented in `endgame-sources.md`; those labels are
+curriculum estimates, not tablebase or player-rating results. The catalog
+builder and validator enforce unique FENs, complete family/difficulty labels,
+legal source lines, and the 3,000–4,000 target.
+
 ## Verified source findings
 
 Lichess Practice lists dedicated lessons for Key Squares, Opposition, 7th-Rank Rook Pawn, Basic Rook Endgames, Intermediate Rook Endings, and Practical Rook Endings. The practice index is at https://lichess.org/practice.

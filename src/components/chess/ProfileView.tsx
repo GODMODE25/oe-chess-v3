@@ -63,7 +63,9 @@ async function toSquareDataUrl(file: File): Promise<string> {
 
 export function ProfileView() {
   const prefs = useOe((s) => s.settings.prefs);
+  const settings = useOe((s) => s.settings);
   const patchPrefs = useOe((s) => s.patchPrefs);
+  const patchSettings = useOe((s) => s.patchSettings);
   const [section, setSection] = useState<ProfileSection>(prefs?.profileSection ?? "profile");
   const profile = useOe((s) => s.profile);
   const sync = useOe((s) => s.sync);
@@ -208,6 +210,15 @@ export function ProfileView() {
               {sync.lastSyncedAt && (
                 <p className="mt-1 text-xs text-mist">Last backed up {lastBackupLabel(sync.lastSyncedAt)}.</p>
               )}
+              <div className="mt-4 flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => patchSettings({ autoSync: !(settings.autoSync ?? true) })}
+                  className={`rounded-lg border px-3 py-1.5 text-sm ${(settings.autoSync ?? true) ? "border-brass text-brass" : "border-line text-mist"}`}
+                >
+                  Auto-sync: {(settings.autoSync ?? true) ? "On" : "Off"}
+                </button>
+              </div>
               <div className="mt-4 grid gap-3">
                 {cloudUid ? (
                   <div className="grid gap-2">
