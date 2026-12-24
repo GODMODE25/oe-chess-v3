@@ -63,9 +63,9 @@ def classify(fen, themes):
 
 def difficulty(family, subtype, themes, rating):
     if subtype in {'queen-vs-bishop', 'queen-vs-knight', 'queen-vs-rook', 'rook-bishop-vs-rook', 'two-knights-vs-pawn'}: return 'advanced'
-    if family in {'queen', 'rook-minor', 'practical'}: return 'advanced'
-    if family in {'rook', 'bishop', 'knight'}: return 'intermediate'
-    return 'beginner' if rating < 1360 else 'intermediate'
+    if rating < 1400: return 'beginner'
+    if rating < 1800: return 'intermediate'
+    return 'advanced'
 
 text = CATALOG.read_text()
 existing = set(re.findall(r'"fen": "([^"]+)"', text))

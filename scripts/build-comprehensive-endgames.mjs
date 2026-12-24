@@ -86,6 +86,12 @@ function inferredDifficulty(row) {
   }
   return row.difficulty;
 }
+function sourcedDifficulty(row) {
+  if (row.sourceRating == null) return row.difficulty;
+  if (row.sourceRating < 1400) return "beginner";
+  if (row.sourceRating < 1800) return "intermediate";
+  return "advanced";
+}
 function curriculumFor(row) {
   const title = row.title.toLowerCase();
   const subtype = row.subtype ?? "";
@@ -218,7 +224,7 @@ for (const base of named) {
 for (const row of rows) {
   row.materialClass ??= materialClass(row.fen);
   row.subtype ??= subtypeFor(row.title, row.materialClass);
-  row.difficulty = inferredDifficulty(row);
+  row.difficulty = row.sourceKind === "lichess-puzzle" ? sourcedDifficulty(row) : inferredDifficulty(row);
   if (!row.family || !row.subcategory) [row.family, row.subcategory] = curriculumFor(row);
   row.sourceKind ??= row.sourceId ? "lichess-puzzle" : "curated-lesson";
 }

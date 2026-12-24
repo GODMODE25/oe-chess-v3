@@ -34,6 +34,8 @@ if (rows.length < 3000) failures.push(`catalog target violated: ${rows.length} (
 for (const family of families) {
   const count = rows.filter((row) => row.family === family).length;
   if (count < 2) failures.push(`${family}: expected >=2 positions, got ${count}`);
+  const beginners = rows.filter((row) => row.family === family && row.difficulty === "beginner").length;
+  if (beginners < 10) failures.push(`${family}: expected >=10 beginner positions, got ${beginners}`);
 }
 if (failures.length) {
   console.error(failures.join("\n"));

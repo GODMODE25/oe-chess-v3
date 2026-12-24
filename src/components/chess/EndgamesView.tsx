@@ -378,6 +378,7 @@ function Trainer({ pos, onExit, onNext, onSave }: { pos: EndgamePos; onExit: () 
   const [started, setStarted] = useState(() => Date.now());
   const [attemptId, setAttemptId] = useState(() => crypto.randomUUID());
   const [settled, setSettled] = useState(false);
+  const [exploring, setExploring] = useState(false);
   const [note, setNote] = useState("");
   const [thinking, setThinking] = useState(false);
   const [seats, setSeats] = useState<Record<Side, "you" | "stockfish">>({
@@ -398,7 +399,7 @@ function Trainer({ pos, onExit, onNext, onSave }: { pos: EndgamePos; onExit: () 
   const uciKey = played.uci.join(" ");
   const judgement = judgeEndgame(played.chess, pos);
   const turn = played.chess.turn();
-  const engineTurn = !settled && judgement.state === "playing" && seats[turn] === "stockfish";
+  const engineTurn = (!settled || exploring) && (judgement.state === "playing" || exploring) && seats[turn] === "stockfish";
   const humans = (["w", "b"] as Side[]).filter((side) => seats[side] === "you");
   const hasHuman = humans.length > 0;
   const flipped = seats.b === "you" && seats.w !== "you";
@@ -415,7 +416,7 @@ function Trainer({ pos, onExit, onNext, onSave }: { pos: EndgamePos; onExit: () 
   const evalAnalysis = useEngineAnalysis({
     fen: pos.fen,
     uciMoves: played.uci,
-    enabled: analysis && !engineTurn && !settled && judgement.state === "playing",
+    enabled: analysis && !engineTurn && (!settled || exploring) && (judgement.state === "playing" || exploring),
   });
 
   useEffect(() => {
@@ -495,7 +496,7 @@ function Trainer({ pos, onExit, onNext, onSave }: { pos: EndgamePos; onExit: () 
       cancel = true;
       engine.stop();
     };
-  }, [engineTurn, pos.fen, uciKey, sans, engineNonce, settings.endgameMaximum, settings.endgameThinkMs, settings.playStrength, settings.playThinkMs]);
+  }, [engineTurn, exploring, pos.fen, uciKey, sans, engineNonce, settings.endgameMaximum, settings.endgameThinkMs, settings.playStrength, settings.playThinkMs]);
 
   function playMove(from: string, to: string, promotion?: string) {
     try {
@@ -515,7 +516,7 @@ function Trainer({ pos, onExit, onNext, onSave }: { pos: EndgamePos; onExit: () 
   }
 
   function onMove(from: string, to: string, promotion?: string) {
-    if (settled) return;
+    if (settled && !exploring) return;
     const piece = played.chess.get(from as "a1");
     if (!piece || seats[piece.color] !== "you") return;
     if (thinking || piece.color !== turn) {
@@ -565,6 +566,7 @@ function Trainer({ pos, onExit, onNext, onSave }: { pos: EndgamePos; onExit: () 
 
   function takeback() {
     setSettled(false);
+    setExploring(false);
     saved.current = false;
     setNote("");
     setPremoves([]);
@@ -580,6 +582,7 @@ function Trainer({ pos, onExit, onNext, onSave }: { pos: EndgamePos; onExit: () 
 
   function retry() {
     saved.current = false;
+    setExploring(false);
     setSans([]);
     setSettled(false);
     setNote("");
@@ -601,6 +604,13 @@ function Trainer({ pos, onExit, onNext, onSave }: { pos: EndgamePos; onExit: () 
         : "Not this time";
 
   const history = played.chess.history({ verbose: true });
+
+  function continueExploring() {
+    setExploring(true);
+    setSettled(false);
+    setNote("Correct move recorded. Continue exploring the endgame.");
+    setArrow([]);
+  }
 
   const themeCard = (
     <>
@@ -748,13 +758,14 @@ function Trainer({ pos, onExit, onNext, onSave }: { pos: EndgamePos; onExit: () 
             )}
           </div>
         </div>
-        {settled && (
+        {settled && !exploring && (
           <div className="fixed inset-0 z-40 grid place-items-center bg-scrim/70 p-4">
             <Panel className="w-full max-w-md text-center">
               <h2 className="text-2xl">{resultTitle}</h2>
               <p className="mt-2 text-sm text-mist">{note}</p>
               <div className="mt-4 flex flex-wrap justify-center gap-2">
                 <Button onClick={onNext}>Next position</Button>
+                {judgement.state === "solved" && <Button variant="quiet" onClick={continueExploring}>Continue exploring</Button>}
                 <Button variant="quiet" onClick={retry}>Try again</Button>
                 <Button variant="quiet" onClick={onExit}>Back to menu</Button>
               </div>
