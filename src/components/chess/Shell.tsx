@@ -7,7 +7,6 @@ import { useOe } from "@/lib/chess/store";
 import { isValidShellArt, type NavId, type SyncStatus } from "@/lib/chess/types";
 import { AboutView } from "./AboutView";
 import { AchievementCelebration } from "./AchievementCelebration";
-import { EndgameBadgesView } from "./EndgameBadgesView";
 import { EndgamesView } from "./EndgamesView";
 import { LandingView } from "./LandingView";
 import { OpeningsView } from "./OpeningsView";
@@ -22,7 +21,6 @@ const NAV: { id: NavId; label: string }[] = [
   { id: "play", label: "Play" },
   { id: "openings", label: "Openings" },
   { id: "endgames", label: "Endgames" },
-  { id: "endgame-badges", label: "Badges" },
   { id: "puzzles", label: "Puzzles" },
   { id: "profile", label: "Profile" },
   { id: "settings", label: "Settings" },
@@ -248,7 +246,6 @@ export function Shell() {
           {nav === "play" && <PlayView />}
           {nav === "openings" && <OpeningsView />}
           {nav === "endgames" && <EndgamesView />}
-          {nav === "endgame-badges" && <EndgameBadgesView />}
           {nav === "puzzles" && <PuzzlesView />}
           {nav === "profile" && <ProfileView />}
           {nav === "about" && <AboutView />}

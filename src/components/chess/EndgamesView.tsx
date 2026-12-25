@@ -2,18 +2,11 @@ import {
   ArrowLeft,
   BarChart3,
   BookOpen,
-  Crown,
-  Crosshair,
   Info,
   Lightbulb,
-  Layers,
-  Puzzle,
   RotateCcw,
-  Target,
-  Trophy,
   Undo2,
   X,
-  Zap,
   type LucideIcon,
 } from "lucide-react";
 import { Chess } from "chess.js";
@@ -25,6 +18,7 @@ import { dequeuePremove, dropAnsweredPremove, enqueuePremove, premoveLabel, type
 import { applyUciMove, fenOk, replay } from "@/lib/chess/rules";
 import { playTone, toneForSan } from "@/lib/chess/sound";
 import { allEndgames, useOe } from "@/lib/chess/store";
+import { assetUrl } from "@/lib/chess/asset-url";
 import { ENDGAME_FAMILIES, ENDGAME_SUBCATEGORY_MAP } from "@/lib/chess/endgame-taxonomy";
 import type { Difficulty, EndgameAttempt, EndgameFamily, EndgamePos, Prefs, Side } from "@/lib/chess/types";
 import { Board } from "./Board";
@@ -387,28 +381,25 @@ export function EndgamesView() {
                 <span>Endgame Mastery</span>
                 <span className="font-semibold text-ivory">{ENDGAME_RANKS[currentTier - 1]}</span>
               </div>
-              <div className="flex gap-1">
+              <div className="relative flex items-center justify-center gap-0 mx-2">
                 {ENDGAME_RANKS.map((rank, i) => {
                   const tier = i + 1;
-                  const filled = tier <= currentTier;
-                  const Icon: LucideIcon = {
-                    1: Puzzle,
-                    2: Target,
-                    3: BookOpen,
-                    4: Layers,
-                    5: Zap,
-                    6: Crown,
-                    7: Trophy,
-                  }[tier] ?? Trophy;
+                  const earned = tier <= currentTier;
+                  const current = tier === currentTier;
                   return (
-                    <div key={rank} className="flex-1 flex flex-col items-center gap-1">
-                      <div className={`h-10 w-10 rounded-full flex items-center justify-center text-[10px] font-bold border ${filled ? "bg-brass border-brass text-ink" : "bg-surface-2 border-line text-mist"}`}>
-                        <Icon className="h-5 w-5" aria-hidden />
-                      </div>
-                      <span className={`text-[9px] text-center leading-tight ${filled ? "text-brass" : "text-mist"}`}>{rank}</span>
+                    <div key={rank} className="relative z-10 flex flex-col items-center gap-1">
+                      <img
+                        src={assetUrl(`/endgame-badges/${tier}-${rank.toLowerCase()}.svg`)}
+                        alt={rank}
+                        className={`h-12 w-12 rounded-full border ${earned ? "border-brass" : "border-line"}`}
+                        loading="lazy"
+                      />
+                      <span className={`text-[9px] text-center leading-none ${earned ? "text-ivory" : "text-mist"}`}>{rank}</span>
                     </div>
                   );
                 })}
+                {/* Connecting line between badges */}
+                <div className="absolute -inset-x-1 top-1/2 h-[2px] bg-brass/30 z-0 pointer-events-none" />
               </div>
               <p className="mt-3 text-xs text-mist">
                 {(() => {
