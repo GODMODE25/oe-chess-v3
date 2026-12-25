@@ -2,11 +2,18 @@ import {
   ArrowLeft,
   BarChart3,
   BookOpen,
+  Crown,
+  Crosshair,
   Info,
   Lightbulb,
+  Layers,
+  Puzzle,
   RotateCcw,
+  Target,
+  Trophy,
   Undo2,
   X,
+  Zap,
   type LucideIcon,
 } from "lucide-react";
 import { Chess } from "chess.js";
@@ -228,6 +235,9 @@ export function EndgamesView() {
 
   const solvedCount = solvedIn(positions, stats);
 
+  const TIER_GOALS = [1, 5, 15, 40, 100, 250, 500];
+  const currentTier = TIER_GOALS.reduce((tier, goal) => (solvedCount >= goal ? tier + 1 : tier), 0) || 1;
+
   // The trainer is the full-screen, no-scroll surface; every browse view scrolls inside main.
   if (activeLesson) {
     return (
@@ -375,30 +385,38 @@ export function EndgamesView() {
             <div className="mt-4">
               <div className="flex items-center justify-between text-xs text-mist mb-1">
                 <span>Endgame Mastery</span>
-                <span className="font-semibold text-ivory">{ENDGAME_RANKS[Math.min(6, Math.floor((solvedCount / (positions.length || 1)) * 7))]}</span>
+                <span className="font-semibold text-ivory">{ENDGAME_RANKS[currentTier - 1]}</span>
               </div>
               <div className="flex gap-1">
                 {ENDGAME_RANKS.map((rank, i) => {
-                  const threshold = (i + 1) / 7;
-                  const filled = (solvedCount / (positions.length || 1)) >= threshold;
-                  const current = i === Math.min(6, Math.floor((solvedCount / (positions.length || 1)) * 7));
+                  const tier = i + 1;
+                  const filled = tier <= currentTier;
+                  const Icon: LucideIcon = {
+                    1: Puzzle,
+                    2: Target,
+                    3: BookOpen,
+                    4: Layers,
+                    5: Zap,
+                    6: Crown,
+                    7: Trophy,
+                  }[tier] ?? Trophy;
                   return (
                     <div key={rank} className="flex-1 flex flex-col items-center gap-1">
-                      <div className={`h-6 w-6 rounded-full flex items-center justify-center text-[10px] font-bold border ${filled ? "bg-brass text-ink border-brass" : current ? "bg-surface text-brass border-brass" : "bg-surface text-mist border-line"}`}>
-                        {i + 1}
+                      <div className={`h-10 w-10 rounded-full flex items-center justify-center text-[10px] font-bold border ${filled ? "bg-brass border-brass text-ink" : "bg-surface-2 border-line text-mist"}`}>
+                        <Icon className="h-5 w-5" aria-hidden />
                       </div>
-                      <span className={`text-[9px] text-center leading-tight ${filled ? "text-brass" : current ? "text-ivory" : "text-mist"}`}>{rank}</span>
+                      <span className={`text-[9px] text-center leading-tight ${filled ? "text-brass" : "text-mist"}`}>{rank}</span>
                     </div>
                   );
                 })}
               </div>
               <p className="mt-3 text-xs text-mist">
                 {(() => {
-                  const ratio = solvedCount / (positions.length || 1);
-                  const nextTier = Math.min(6, Math.floor(ratio * 7) + 1);
-                  if (nextTier >= 7) return "Max rank reached — Grandmaster!";
-                  const needed = Math.ceil((nextTier / 7) * positions.length);
-                  return `Solve ${needed - solvedCount} more position${needed - solvedCount === 1 ? "" : "s"} to reach ${ENDGAME_RANKS[nextTier]}.`;
+                  if (currentTier >= 7) return "Max rank reached — Grandmaster!";
+                  const nextGoal = TIER_GOALS[currentTier];
+                  const nextRank = ENDGAME_RANKS[currentTier];
+                  const remaining = nextGoal - solvedCount;
+                  return `Solve ${remaining} more position${remaining === 1 ? "" : "s"} to reach ${nextRank}.`;
                 })()}
               </p>
             </div>

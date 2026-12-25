@@ -6,7 +6,7 @@ export type Grade = "fail" | "slow" | "good" | "perfect";
 export type SyncStatus =
   "offline" | "signed-out" | "signed-in" | "syncing" | "up-to-date" | "conflict" | "error";
 export type NavId =
-  "home" | "play" | "openings" | "endgames" | "puzzles" | "profile" | "about" | "settings";
+  "home" | "play" | "openings" | "endgames" | "endgame-badges" | "puzzles" | "profile" | "about" | "settings";
 /** `theme` leaves the squares to whichever app theme is selected. */
 export type BoardTheme = "theme" | "walnut" | "ink" | "stone";
 export type PieceSet = "standard" | "merida" | "alpha" | "staunty" | "maestro";
