@@ -28,6 +28,12 @@ import { EvalBar } from "./EvalBar";
 import { seatRating, SeatColumn, type SeatChipProps } from "./SeatRail";
 import { Button, cn, CollapsiblePanel, Field, Meter, Panel, Pill, TextInput } from "./ui";
 import { useEngineAnalysis } from "@/lib/chess/use-engine-analysis";
+import {
+  ENDGAME_MASTERY_GOALS,
+  ENDGAME_MASTERY_RANKS,
+  endgameMasteryProgress,
+  endgameMasteryTier,
+} from "@/lib/chess/endgame-mastery";
 
 const NO_PREFS: Prefs = {};
 
@@ -53,8 +59,6 @@ function ActionButton({
 }
 
 const RANKS: Difficulty[] = ["beginner", "intermediate", "advanced", "expert"];
-const ENDGAME_RANKS = ["Beginner", "Novice", "Apprentice", "Intermediate", "Expert", "Master", "Grandmaster"];
-const TIER_GOALS = [1, 25, 100, 300, 750, 1500, 3000];
 /** The shelf order follows the sourced curriculum rather than a generated quota. */
 const GROUPS: Array<EndgameFamily | "custom"> = [...ENDGAME_FAMILIES.map((family) => family.id), "custom"];
 const GROUP_LABEL: Record<EndgameFamily | "custom", string> = {
@@ -230,7 +234,8 @@ export function EndgamesView() {
 
   const solvedCount = solvedIn(positions, stats);
 
-  const currentTier = TIER_GOALS.reduce((tier, goal) => (solvedCount >= goal ? tier + 1 : tier), 0) || 1;
+  const currentTier = endgameMasteryTier(solvedCount);
+  const masteryProgress = endgameMasteryProgress(solvedCount);
 
   // The trainer is the full-screen, no-scroll surface; every browse view scrolls inside main.
   if (activeLesson) {
@@ -377,37 +382,44 @@ export function EndgamesView() {
               <Meter value={pct(solvedCount, positions.length)} label="Solved" detail={`${solvedCount} of ${positions.length} banked`} />
             </div>
             <div className="mt-4">
-              <div className="flex items-center justify-between text-xs text-mist mb-1">
-                <span>Endgame Mastery</span>
-                <span className="font-semibold text-ivory">{ENDGAME_RANKS[currentTier - 1]}</span>
+              <div className="mb-2 flex flex-col items-center">
+                <span className="text-center text-xs text-mist">Endgame Mastery</span>
+                <span className="mt-1 text-center font-display text-2xl leading-tight text-ivory">{ENDGAME_MASTERY_RANKS[currentTier - 1]}</span>
               </div>
               <div className="scrollbar-hidden overflow-x-auto pb-1">
-                <div className="relative grid min-w-[28rem] grid-cols-7 px-1">
-                  {ENDGAME_RANKS.map((rank, i) => {
+                <div className="relative grid min-w-[28rem] grid-cols-7">
+                  {ENDGAME_MASTERY_RANKS.map((rank, i) => {
                     const tier = i + 1;
                     const earned = tier <= currentTier;
                     const current = tier === currentTier;
                     return (
                       <div key={rank} className="relative z-10 flex flex-col items-center gap-1">
-                        <img
-                          src={assetUrl(`/endgame-badges/${tier}-${rank.toLowerCase()}.svg`)}
-                          alt={rank}
-                          aria-current={current ? "step" : undefined}
-                          className={`h-12 w-12 rounded-full border ${earned ? "border-brass" : "border-line"}`}
-                          loading="lazy"
-                        />
+                        <span className="grid h-[4.5rem] w-[4.5rem] place-items-center">
+                          <img
+                            src={assetUrl(`/endgame-badges/${tier}-${rank.toLowerCase()}.svg`)}
+                            alt={rank}
+                            aria-current={current ? "step" : undefined}
+                            className={`rounded-full border transition-[width,height,filter] duration-300 ${current ? "h-[4.5rem] w-[4.5rem] border-brass drop-shadow-[0_0_10px_rgba(212,175,55,0.55)]" : `h-12 w-12 ${earned ? "border-brass" : "border-line"}`}`}
+                            loading="lazy"
+                          />
+                        </span>
                         <span className={`text-center text-[9px] leading-tight ${earned ? "text-ivory" : "text-mist"}`}>{rank}</span>
                       </div>
                     );
                   })}
-                  <div className="pointer-events-none absolute left-[7.14%] right-[7.14%] top-6 z-0 h-[2px] bg-brass/30" aria-hidden />
+                  <div className="pointer-events-none absolute left-[7.14%] right-[7.14%] top-9 z-0 h-[3px] rounded-full bg-brass/20" aria-hidden>
+                    <span
+                      className="block h-full rounded-full bg-brass shadow-[0_0_8px_rgba(212,175,55,0.7)] transition-[width] duration-500"
+                      style={{ width: `${masteryProgress}%` }}
+                    />
+                  </div>
                 </div>
               </div>
               <p className="mt-3 text-xs text-mist">
                 {(() => {
                   if (currentTier >= 7) return "Max rank reached — Grandmaster!";
-                  const nextGoal = TIER_GOALS[currentTier];
-                  const nextRank = ENDGAME_RANKS[currentTier];
+                  const nextGoal = ENDGAME_MASTERY_GOALS[currentTier - 1];
+                  const nextRank = ENDGAME_MASTERY_RANKS[currentTier];
                   const remaining = nextGoal - solvedCount;
                   return `Solve ${remaining} more position${remaining === 1 ? "" : "s"} to reach ${nextRank}.`;
                 })()}

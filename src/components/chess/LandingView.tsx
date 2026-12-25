@@ -1,6 +1,13 @@
 import { ArrowRight, BookOpen, Flag, Puzzle, Swords, type LucideIcon } from "lucide-react";
 import { assetUrl } from "@/lib/chess/asset-url";
-import { useOe } from "@/lib/chess/store";
+import {
+  ENDGAME_MASTERY_RANKS,
+  endgameHomeBadgeUrl,
+  endgameMasterySolvedCount,
+  endgameMasteryTier,
+} from "@/lib/chess/endgame-mastery";
+import { allEndgames, useOe } from "@/lib/chess/store";
+import { useMemo } from "react";
 import { PieceGlyph } from "./pieces";
 import { Button, Pill } from "./ui";
 
@@ -57,7 +64,16 @@ export function LandingView() {
   const streak = useOe((s) => s.profile.streak);
   const reviews = useOe((s) => s.reviews);
   const attempts = useOe((s) => s.attempts);
+  const customEndgames = useOe((s) => s.endgames);
   const patchPrefs = useOe((s) => s.patchPrefs);
+  const endgames = useMemo(() => allEndgames(customEndgames), [customEndgames]);
+  const solvedEndgameCount = useMemo(
+    () => endgameMasterySolvedCount(endgames, attempts),
+    [endgames, attempts],
+  );
+  const endgameTier = endgameMasteryTier(solvedEndgameCount);
+  const endgameIds = useMemo(() => new Set(endgames.map((position) => position.id)), [endgames]);
+  const hasPlayedEndgame = attempts.some((attempt) => endgameIds.has(attempt.endgameId));
   const now = Date.now();
   const weekAgo = now - 7 * 86_400_000;
   const due = reviews.filter((review) => review.reps > 0 && review.dueAt <= now).length;
@@ -97,7 +113,15 @@ export function LandingView() {
                 <span className="grid h-12 w-12 place-items-center rounded-xl border border-line bg-surface-2 text-brass">
                   <Icon className="h-6 w-6" strokeWidth={1.7} aria-hidden="true" />
                 </span>
-                <PieceGlyph type={mode.piece} color={mode.color} className="h-16 w-16 opacity-90 transition-transform duration-200 group-hover:-translate-y-1" />
+                {mode.id === "endgames" && hasPlayedEndgame ? (
+                  <img
+                    src={endgameHomeBadgeUrl(endgameTier, assetUrl)}
+                    alt={`${ENDGAME_MASTERY_RANKS[endgameTier - 1]} endgame badge`}
+                    className="h-20 w-20 object-contain drop-shadow-lg transition-transform duration-200 group-hover:-translate-y-1"
+                  />
+                ) : (
+                  <PieceGlyph type={mode.piece} color={mode.color} className="h-16 w-16 opacity-90 transition-transform duration-200 group-hover:-translate-y-1" />
+                )}
               </span>
               <span className="mt-6 flex items-center gap-2 font-display text-3xl">
                 {mode.title}
