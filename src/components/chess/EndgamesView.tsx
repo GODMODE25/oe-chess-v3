@@ -54,6 +54,7 @@ function ActionButton({
 
 const RANKS: Difficulty[] = ["beginner", "intermediate", "advanced", "expert"];
 const ENDGAME_RANKS = ["Beginner", "Novice", "Apprentice", "Intermediate", "Expert", "Master", "Grandmaster"];
+const TIER_GOALS = [1, 25, 100, 300, 750, 1500, 3000];
 /** The shelf order follows the sourced curriculum rather than a generated quota. */
 const GROUPS: Array<EndgameFamily | "custom"> = [...ENDGAME_FAMILIES.map((family) => family.id), "custom"];
 const GROUP_LABEL: Record<EndgameFamily | "custom", string> = {
@@ -229,7 +230,6 @@ export function EndgamesView() {
 
   const solvedCount = solvedIn(positions, stats);
 
-  const TIER_GOALS = [1, 5, 15, 40, 100, 250, 500];
   const currentTier = TIER_GOALS.reduce((tier, goal) => (solvedCount >= goal ? tier + 1 : tier), 0) || 1;
 
   // The trainer is the full-screen, no-scroll surface; every browse view scrolls inside main.
@@ -381,25 +381,27 @@ export function EndgamesView() {
                 <span>Endgame Mastery</span>
                 <span className="font-semibold text-ivory">{ENDGAME_RANKS[currentTier - 1]}</span>
               </div>
-              <div className="relative flex items-center justify-center gap-0 mx-2">
-                {ENDGAME_RANKS.map((rank, i) => {
-                  const tier = i + 1;
-                  const earned = tier <= currentTier;
-                  const current = tier === currentTier;
-                  return (
-                    <div key={rank} className="relative z-10 flex flex-col items-center gap-1">
-                      <img
-                        src={assetUrl(`/endgame-badges/${tier}-${rank.toLowerCase()}.svg`)}
-                        alt={rank}
-                        className={`h-12 w-12 rounded-full border ${earned ? "border-brass" : "border-line"}`}
-                        loading="lazy"
-                      />
-                      <span className={`text-[9px] text-center leading-none ${earned ? "text-ivory" : "text-mist"}`}>{rank}</span>
-                    </div>
-                  );
-                })}
-                {/* Connecting line between badges */}
-                <div className="absolute -inset-x-1 top-1/2 h-[2px] bg-brass/30 z-0 pointer-events-none" />
+              <div className="scrollbar-hidden overflow-x-auto pb-1">
+                <div className="relative grid min-w-[28rem] grid-cols-7 px-1">
+                  {ENDGAME_RANKS.map((rank, i) => {
+                    const tier = i + 1;
+                    const earned = tier <= currentTier;
+                    const current = tier === currentTier;
+                    return (
+                      <div key={rank} className="relative z-10 flex flex-col items-center gap-1">
+                        <img
+                          src={assetUrl(`/endgame-badges/${tier}-${rank.toLowerCase()}.svg`)}
+                          alt={rank}
+                          aria-current={current ? "step" : undefined}
+                          className={`h-12 w-12 rounded-full border ${earned ? "border-brass" : "border-line"}`}
+                          loading="lazy"
+                        />
+                        <span className={`text-center text-[9px] leading-tight ${earned ? "text-ivory" : "text-mist"}`}>{rank}</span>
+                      </div>
+                    );
+                  })}
+                  <div className="pointer-events-none absolute left-[7.14%] right-[7.14%] top-6 z-0 h-[2px] bg-brass/30" aria-hidden />
+                </div>
               </div>
               <p className="mt-3 text-xs text-mist">
                 {(() => {
