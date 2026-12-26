@@ -236,15 +236,16 @@ export function EndgamesView() {
 
   const currentTier = endgameMasteryTier(solvedCount);
   const masteryProgress = endgameMasteryProgress(solvedCount);
-  const leftBadgeTier = Math.max(1, currentTier - 1);
-  const rightBadgeTier = Math.min(7, currentTier + 1);
-  // Progress within the current tier: 0 at tier start, 1 at tier end.
-  const tierStart = currentTier === 1 ? 0 : ENDGAME_MASTERY_GOALS[currentTier - 2];
-  const tierEnd = ENDGAME_MASTERY_GOALS[currentTier - 1];
-  const withinTier = solvedCount >= tierStart && currentTier < ENDGAME_MASTERY_RANKS.length
-    ? Math.max(0, Math.min(1, (solvedCount - tierStart) / (tierEnd - tierStart)))
-    : 1;
-  const mobileBadgeProgress = currentTier >= ENDGAME_MASTERY_RANKS.length ? 100 : 50 + withinTier * 50;
+  const mobileBadgesRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const scroller = mobileBadgesRef.current;
+    if (!scroller || scroller.clientWidth === 0) return;
+    const currentEl = scroller.querySelector<HTMLElement>(`[data-tier="${currentTier}"]`);
+    if (!currentEl) return;
+    const maxScroll = scroller.scrollWidth - scroller.clientWidth;
+    let target = currentEl.offsetLeft - (scroller.clientWidth - currentEl.offsetWidth) / 2;
+    scroller.scrollLeft = Math.max(0, Math.min(target, maxScroll));
+  }, [currentTier]);
 
   // The trainer is the full-screen, no-scroll surface; every browse view scrolls inside main.
   if (activeLesson) {
@@ -286,7 +287,7 @@ export function EndgamesView() {
 
   return (
     <div className="h-full overflow-y-auto px-4 py-5 md:px-6 xl:h-auto xl:overflow-visible xl:p-0">
-      <div className="grid gap-4">
+      <div className="grid gap-4 grid-cols-1">
         {group && rank ? (
         <>
           <Panel>
@@ -380,7 +381,7 @@ export function EndgamesView() {
         </>
       ) : (
         <>
-          <Panel>
+          <Panel className="min-w-0">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
                 <h2 className="text-2xl">Endgames</h2>
@@ -425,33 +426,40 @@ export function EndgamesView() {
                   />
                 </div>
               </div>
-              {/* Mobile: 3-badge carousel centered on current tier, so the row
-                  always fits the screen without horizontal scrolling. */}
-              <div className="relative grid grid-cols-3 gap-1 md:hidden">
-                {[leftBadgeTier, currentTier, rightBadgeTier].map((tier, slot) => {
-                  const earned = tier <= currentTier;
-                  const current = tier === currentTier;
-                  const rank = ENDGAME_MASTERY_RANKS[tier - 1];
-                  return (
-                    <div key={`slot-${slot}-tier-${tier}`} className="relative z-10 flex flex-col items-center gap-1">
-                      <span className="grid h-[4.5rem] w-[4.5rem] place-items-center">
-                        <img
-                          src={assetUrl(`/endgame-badges/${tier}-${rank.toLowerCase()}.svg`)}
-                          alt={rank}
-                          aria-current={current ? "step" : undefined}
-                          className={`rounded-full border transition-[width,height,filter] duration-300 ${current ? "h-[4.5rem] w-[4.5rem] border-brass drop-shadow-[0_0_10px_rgba(212,175,55,0.55)]" : `h-12 w-12 ${earned ? "border-brass" : "border-line"}`}`}
-                          loading="lazy"
-                        />
-                      </span>
-                      <span className={`text-center text-[9px] leading-tight ${earned ? "text-ivory" : "text-mist"}`}>{rank}</span>
-                    </div>
-                  );
-                })}
-                <div className="pointer-events-none absolute left-1/6 right-1/6 top-9 z-0 h-[3px] rounded-full bg-brass/20" aria-hidden>
-                  <span
-                    className="block h-full rounded-full bg-brass shadow-[0_0_8px_rgba(212,175,55,0.7)] transition-[width] duration-500"
-                    style={{ width: `${mobileBadgeProgress}%` }}
-                  />
+              {/* Mobile: swipeable full progression row with all seven badges.
+                  Horizontal scrolling keeps everything on screen; the current
+                  tier auto-centers on mount and on every tier change. */}
+              <div className="scrollbar-hidden overflow-x-auto pb-2 md:hidden max-w-full snap-x snap-mandatory" ref={mobileBadgesRef}>
+                <div className="relative flex w-max gap-1">
+                  {ENDGAME_MASTERY_RANKS.map((rank, i) => {
+                    const tier = i + 1;
+                    const earned = tier <= currentTier;
+                    const current = tier === currentTier;
+                    return (
+                      <div
+                        key={rank}
+                        data-tier={tier}
+                        className="relative z-10 flex w-[4.5rem] shrink-0 snap-center flex-col items-center gap-1"
+                      >
+                        <span className="grid h-[4.5rem] w-[4.5rem] place-items-center">
+                          <img
+                            src={assetUrl(`/endgame-badges/${tier}-${rank.toLowerCase()}.svg`)}
+                            alt={rank}
+                            aria-current={current ? "step" : undefined}
+                            className={`rounded-full border transition-[width,height,filter] duration-300 ${current ? "h-[4.5rem] w-[4.5rem] border-brass drop-shadow-[0_0_10px_rgba(212,175,55,0.55)]" : `h-12 w-12 ${earned ? "border-brass" : "border-line"}`}`}
+                            loading="lazy"
+                          />
+                        </span>
+                        <span className={`text-center text-[9px] leading-tight ${earned ? "text-ivory" : "text-mist"}`}>{rank}</span>
+                      </div>
+                    );
+                  })}
+                  <div className="pointer-events-none absolute left-9 right-9 top-9 z-0 h-[3px] rounded-full bg-brass/20" aria-hidden>
+                    <span
+                      className="block h-full rounded-full bg-brass shadow-[0_0_8px_rgba(212,175,55,0.7)] transition-[width] duration-500"
+                      style={{ width: `${masteryProgress}%` }}
+                    />
+                  </div>
                 </div>
               </div>
               <p className="mt-3 text-xs text-mist">
